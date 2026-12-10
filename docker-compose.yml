@@ -1,0 +1,30 @@
+# Instancia MariaDB dedicada a Yujin Kikan (framework generico ERP/CRM).
+# Puerto 3308 en el host para NO colisionar con otras instancias MariaDB de la
+# maquina: ba-mariadb (3306, otra estirpe) y yujin-erp-db (3307, Demo ERP).
+# Base / usuario / volumen propios -> aislamiento total respecto de otros clientes.
+# En Google Cloud esto se reemplaza por Cloud SQL for MySQL; la app solo necesita
+# DATABASE_URL apuntando al destino (cero cambio de codigo).
+services:
+  db:
+    image: mariadb:10.11
+    container_name: yujin-kikan-db
+    restart: unless-stopped
+    ports:
+      - "3308:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: kikan_root_dev
+      MARIADB_DATABASE: yujin_kikan
+      MARIADB_USER: kikan
+      MARIADB_PASSWORD: kikan_dev_pw
+    volumes:
+      - yujin-kikan-db-data:/var/lib/mysql
+      # Las migraciones se cargan una vez al inicializar un volumen vacio.
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-uroot", "-pkikan_root_dev", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  yujin-kikan-db-data:

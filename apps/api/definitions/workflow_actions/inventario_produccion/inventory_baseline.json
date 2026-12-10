@@ -1,0 +1,62 @@
+{
+  "slug": "inventory_baseline",
+  "name_i18n": {
+    "es": "Checkpoint de inventario (baseline)",
+    "en": "Inventory checkpoint (baseline)",
+    "pt": "Inventory checkpoint (baseline)",
+    "fr": "Inventory checkpoint (baseline)",
+    "ja": "Inventory checkpoint (baseline)",
+    "zh": "Inventory checkpoint (baseline)",
+    "hi": "Inventory checkpoint (baseline)",
+    "ar": "Inventory checkpoint (baseline)",
+    "de": "Inventory checkpoint (baseline)",
+    "it": "Inventory checkpoint (baseline)"
+  },
+  "description_i18n": {
+    "es": "Materializa un baseline de stock por producto al cerrar una toma de inventario, con cutoff, para que el recalculo nocturno parta del ultimo inventario en vez de sumar todo el ledger.",
+    "en": "Materializes a per-product stock baseline when closing a stocktake, with a cutoff, so the nightly recompute starts from the last inventory instead of folding the whole ledger.",
+    "pt": "Inventory checkpoint (baseline)",
+    "fr": "Inventory checkpoint (baseline)",
+    "ja": "Inventory checkpoint (baseline)",
+    "zh": "Inventory checkpoint (baseline)",
+    "hi": "Inventory checkpoint (baseline)",
+    "ar": "Inventory checkpoint (baseline)",
+    "de": "Inventory checkpoint (baseline)",
+    "it": "Inventory checkpoint (baseline)"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "location_kind": {
+        "type": "string",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ],
+        "title": "Ubicacion del checkpoint"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "inventory_baseline",
+    "location_kind": "deposito"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_enter",
+  "icon_slug": "icon-flag"
+}

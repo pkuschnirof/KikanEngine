@@ -1,0 +1,46 @@
+{
+  "slug": "expiry_warning",
+  "name_i18n": {
+    "es": "Alerta vencimiento de lote",
+    "en": "Expiry warning",
+    "pt": "Expiry warning",
+    "fr": "Expiry warning",
+    "ja": "Expiry warning",
+    "zh": "Expiry warning",
+    "hi": "Expiry warning",
+    "ar": "Expiry warning",
+    "de": "Expiry warning",
+    "it": "Expiry warning"
+  },
+  "description_i18n": {
+    "es": "Alerta vencimiento de lote",
+    "en": "Expiry warning",
+    "pt": "Expiry warning",
+    "fr": "Expiry warning",
+    "ja": "Expiry warning",
+    "zh": "Expiry warning",
+    "hi": "Expiry warning",
+    "ar": "Expiry warning",
+    "de": "Expiry warning",
+    "it": "Expiry warning"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "email_send",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-clock-alert"
+}

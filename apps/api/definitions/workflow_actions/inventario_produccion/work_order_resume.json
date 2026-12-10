@@ -1,0 +1,46 @@
+{
+  "slug": "work_order_resume",
+  "name_i18n": {
+    "es": "Reanudar OT",
+    "en": "Resume work order",
+    "pt": "Resume work order",
+    "fr": "Resume work order",
+    "ja": "Resume work order",
+    "zh": "Resume work order",
+    "hi": "Resume work order",
+    "ar": "Resume work order",
+    "de": "Resume work order",
+    "it": "Resume work order"
+  },
+  "description_i18n": {
+    "es": "Reanudar OT",
+    "en": "Resume work order",
+    "pt": "Resume work order",
+    "fr": "Resume work order",
+    "ja": "Resume work order",
+    "zh": "Resume work order",
+    "hi": "Resume work order",
+    "ar": "Resume work order",
+    "de": "Resume work order",
+    "it": "Resume work order"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-play-circle"
+}

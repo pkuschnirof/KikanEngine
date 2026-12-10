@@ -1,0 +1,13 @@
+{
+  "channels": {
+    "movements": false,
+    "queue": false,
+    "orchestrator": false,
+    "sazanami": false,
+    "http": false,
+    "attention": false,
+    "telephony": false
+  },
+  "updated_at": "2026-12-10T21:51:20.592Z",
+  "updated_by": "administrador"
+}

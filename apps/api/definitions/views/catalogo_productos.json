@@ -1,0 +1,24 @@
+{
+  "slug": "catalogo_productos",
+  "title_i18n": { "es": "Catalogo de productos", "en": "Product catalog" },
+  "description_i18n": { "es": "Productos con su receta y cantidad de presentaciones.", "en": "Products with recipe and presentation count." },
+  "domain": "erp",
+  "module": "stock",
+  "base": "products",
+  "joins": [
+    { "alias": "receta", "table": "recipes", "on": { "local": "id", "foreign": "output_product_id" }, "single": true },
+    { "alias": "presentaciones", "table": "product_presentations", "on": { "local": "id", "foreign": "product_id" }, "single": false }
+  ],
+  "columns": [
+    { "key": "code", "source": "base", "label_i18n": { "es": "Codigo", "en": "Code" } },
+    { "key": "name", "source": "base", "label_i18n": { "es": "Nombre", "en": "Name" } },
+    { "key": "base_uom", "source": "base", "label_i18n": { "es": "Unidad", "en": "Unit" } },
+    { "key": "name", "source": "receta", "label_i18n": { "es": "Receta", "en": "Recipe" } },
+    { "key": "count", "source": "presentaciones", "agg": "count", "label_i18n": { "es": "Presentaciones", "en": "Presentations" } }
+  ],
+  "filters": [
+    { "key": "active", "source": "base", "op": "eq", "param": "active" },
+    { "key": "name", "source": "base", "op": "contains", "param": "q" }
+  ],
+  "sort": { "key": "name", "source": "base", "dir": "asc" }
+}

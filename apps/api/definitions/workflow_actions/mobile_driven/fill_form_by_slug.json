@@ -1,0 +1,58 @@
+{
+  "slug": "fill_form_by_slug",
+  "version": 1,
+  "name_i18n": {
+    "es": "Llenar formulario",
+    "en": "Fill form",
+    "pt": "Fill form",
+    "fr": "Fill form",
+    "ja": "Fill form",
+    "zh": "Fill form",
+    "hi": "Fill form",
+    "ar": "Fill form",
+    "de": "Fill form",
+    "it": "Fill form"
+  },
+  "description_i18n": {
+    "es": "Abre el form_template indicado y guarda la respuesta.",
+    "en": "Opens the form_template by slug and saves the response.",
+    "pt": "Opens the form_template by slug and saves the response.",
+    "fr": "Opens the form_template by slug and saves the response.",
+    "ja": "Opens the form_template by slug and saves the response.",
+    "zh": "Opens the form_template by slug and saves the response.",
+    "hi": "Opens the form_template by slug and saves the response.",
+    "ar": "Opens the form_template by slug and saves the response.",
+    "de": "Opens the form_template by slug and saves the response.",
+    "it": "Opens the form_template by slug and saves the response."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "fill_form",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "form_slug": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "form_slug"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "form",
+  "active": 1
+}

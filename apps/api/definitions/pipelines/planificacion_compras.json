@@ -1,0 +1,32 @@
+{
+  "slug": "planificacion_compras",
+  "module": "stock",
+  "entity_slug": "pipeline_runs",
+  "surface": "desktop",
+  "industry_tags": ["manufacturing", "procurement"],
+  "complexity": "advanced",
+  "icon": "icon-cart",
+  "kanji": "購",
+  "name_i18n": { "es": "Planificacion de compras", "en": "Purchase planning" },
+  "description_i18n": { "es": "Proyecta la compra de insumos del proximo periodo cruzando la estacionalidad (mismo mes de anios anteriores) con la tendencia reciente, descuenta stock en deposito y ordena por urgencia. Consulta del Gerente de Planta.", "en": "Projects next-period material purchases from seasonality plus recent trend, nets stock on hand, orders by urgency. Plant manager review." },
+  "stages": [
+    { "slug": "calculo", "stage_type": "active", "sort_order": 1, "color": "#c8a24a", "name_i18n": { "es": "Calculo", "en": "Computation" } },
+    { "slug": "revision", "stage_type": "active", "sort_order": 2, "color": "#5A66E8", "name_i18n": { "es": "Revision", "en": "Review" } },
+    { "slug": "emitido", "stage_type": "won", "sort_order": 3, "color": "#0F6E66", "name_i18n": { "es": "Emitido", "en": "Issued" } }
+  ],
+  "tasks": [
+    { "key": "revisar_sugerencia", "stage_slug": "revision", "sort_order": 1, "required": true, "assign_mode": "profile",
+      "exec_view": "review", "review_view": "purchase_suggestion", "validator": "validate_task",
+      "name_i18n": { "es": "Revisar la sugerencia de compra", "en": "Review the purchase suggestion" } }
+  ],
+  "workflow_actions": [
+    { "phase_key": "calculo", "event": "on_enter", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "purchase_planning", "month": "{run.target_month}", "seasonal_weight": "{run.seasonal_weight}", "safety_buffer": "{run.safety_buffer}" } }
+  ],
+  "required_entities": ["pipeline_runs", "inventory", "stock_movements", "recipes", "production_lots"],
+  "profiles": [
+    { "slug": "gerente_planta", "name_i18n": { "es": "Gerente de Planta", "en": "Plant Manager" }, "location_scope": "global",
+      "permissions": [ { "entity": "pipeline_runs", "verbs": ["create", "read", "update", "advance_stage"] }, { "entity": "inventory", "verbs": ["read"] } ] }
+  ],
+  "recommended_dashboards": ["compras"]
+}

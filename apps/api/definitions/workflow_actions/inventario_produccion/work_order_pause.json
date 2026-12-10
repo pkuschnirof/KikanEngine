@@ -1,0 +1,46 @@
+{
+  "slug": "work_order_pause",
+  "name_i18n": {
+    "es": "Pausar OT",
+    "en": "Pause work order",
+    "pt": "Pause work order",
+    "fr": "Pause work order",
+    "ja": "Pause work order",
+    "zh": "Pause work order",
+    "hi": "Pause work order",
+    "ar": "Pause work order",
+    "de": "Pause work order",
+    "it": "Pause work order"
+  },
+  "description_i18n": {
+    "es": "Pausar OT",
+    "en": "Pause work order",
+    "pt": "Pause work order",
+    "fr": "Pause work order",
+    "ja": "Pause work order",
+    "zh": "Pause work order",
+    "hi": "Pause work order",
+    "ar": "Pause work order",
+    "de": "Pause work order",
+    "it": "Pause work order"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-pause"
+}

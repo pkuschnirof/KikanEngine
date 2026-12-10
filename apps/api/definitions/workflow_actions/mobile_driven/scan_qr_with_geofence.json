@@ -1,0 +1,68 @@
+{
+  "slug": "scan_qr_with_geofence",
+  "version": 1,
+  "name_i18n": {
+    "es": "Escanear QR con geofence",
+    "en": "Scan QR with geofence",
+    "pt": "Scan QR with geofence",
+    "fr": "Scan QR with geofence",
+    "ja": "Scan QR with geofence",
+    "zh": "Scan QR with geofence",
+    "hi": "Scan QR with geofence",
+    "ar": "Scan QR with geofence",
+    "de": "Scan QR with geofence",
+    "it": "Scan QR with geofence"
+  },
+  "description_i18n": {
+    "es": "QR scan que solo se acepta si la ubicacion esta dentro del radio.",
+    "en": "QR scan only accepted if location is within radius of fence.",
+    "pt": "QR scan only accepted if location is within radius of fence.",
+    "fr": "QR scan only accepted if location is within radius of fence.",
+    "ja": "QR scan only accepted if location is within radius of fence.",
+    "zh": "QR scan only accepted if location is within radius of fence.",
+    "hi": "QR scan only accepted if location is within radius of fence.",
+    "ar": "QR scan only accepted if location is within radius of fence.",
+    "de": "QR scan only accepted if location is within radius of fence.",
+    "it": "QR scan only accepted if location is within radius of fence."
+  },
+  "sector_tags": [
+    "operations",
+    "logistics"
+  ],
+  "country_tags": [],
+  "action_type": "scan_qr",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "target_field": {
+        "type": "string"
+      },
+      "lat": {
+        "type": "number"
+      },
+      "lng": {
+        "type": "number"
+      },
+      "radius_m": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "target_field",
+      "lat",
+      "lng",
+      "radius_m"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "qr",
+  "active": 1
+}

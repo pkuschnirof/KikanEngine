@@ -1,0 +1,49 @@
+{
+  "slug": "etl_extract",
+  "name_i18n": {
+    "es": "ETL: extraer de una fuente",
+    "en": "ETL: extract from a source",
+    "pt": "ETL: extrair de uma fonte",
+    "fr": "ETL: extraire d'une source",
+    "ja": "ETL: extract",
+    "zh": "ETL: extract",
+    "hi": "ETL: extract",
+    "ar": "ETL: extract",
+    "de": "ETL: aus einer Quelle extrahieren",
+    "it": "ETL: estrai da una sorgente"
+  },
+  "description_i18n": {
+    "es": "Lee filas de un conector fuente y deja el lote en el contexto de la corrida para el paso siguiente. Encadenable con etl_transform y etl_load.",
+    "en": "Read rows from a source connector and leave the batch in the run context for the next step. Chains with etl_transform and etl_load."
+  },
+  "sector_tags": ["integration", "operations"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": ["source"],
+    "properties": {
+      "source": {
+        "type": "object",
+        "title": "Fuente (conector + opciones)",
+        "properties": {
+          "connector": { "type": "string", "title": "Conector fuente", "x_widget": "connector_source" }
+        }
+      },
+      "into": {
+        "type": "string",
+        "title": "Clave del lote en el contexto",
+        "default": "etl_rows"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "etl_extract",
+    "into": "etl_rows"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "icon_slug": "icon-download"
+}

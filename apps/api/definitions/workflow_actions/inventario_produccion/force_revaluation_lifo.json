@@ -1,0 +1,46 @@
+{
+  "slug": "force_revaluation_lifo",
+  "name_i18n": {
+    "es": "Forzar revalorizacion LIFO",
+    "en": "Force LIFO revaluation",
+    "pt": "Force LIFO revaluation",
+    "fr": "Force LIFO revaluation",
+    "ja": "Force LIFO revaluation",
+    "zh": "Force LIFO revaluation",
+    "hi": "Force LIFO revaluation",
+    "ar": "Force LIFO revaluation",
+    "de": "Force LIFO revaluation",
+    "it": "Force LIFO revaluation"
+  },
+  "description_i18n": {
+    "es": "Forzar revalorizacion LIFO",
+    "en": "Force LIFO revaluation",
+    "pt": "Force LIFO revaluation",
+    "fr": "Force LIFO revaluation",
+    "ja": "Force LIFO revaluation",
+    "zh": "Force LIFO revaluation",
+    "hi": "Force LIFO revaluation",
+    "ar": "Force LIFO revaluation",
+    "de": "Force LIFO revaluation",
+    "it": "Force LIFO revaluation"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-refresh"
+}

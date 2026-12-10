@@ -1,0 +1,38 @@
+{
+  "slug": "inventario",
+  "title_i18n": { "es": "Stock consolidado", "en": "Consolidated stock" },
+  "description_i18n": { "es": "Saldo por producto y ubicacion (deposito/fabrica/reparto + tipos extra). Cada celda es la SUMA del ledger append-only de movimientos de stock (fuente de la verdad), pivoteada por tipo de ubicacion.", "en": "Balance per product and location (warehouse/plant/dispatch + extra kinds). Each cell is the SUM of the append-only stock movements ledger, pivoted by location kind." },
+  "domain": "erp",
+  "module": "stock",
+  "base": "products",
+  "joins": [
+    { "alias": "mov", "table": "stock_movements", "on": { "local": "id", "foreign": "product_id" }, "single": false }
+  ],
+  "columns": [
+    { "key": "id", "source": "base", "agg": null, "label_i18n": { "es": "ID", "en": "ID" }, "type": "number" },
+    { "key": "name", "source": "base", "agg": null, "label_i18n": { "es": "Producto", "en": "Product" }, "type": "text" },
+    { "key": "code", "source": "base", "agg": null, "label_i18n": { "es": "Codigo", "en": "Code" }, "type": "text" },
+    { "key": "base_uom", "source": "base", "agg": null, "label_i18n": { "es": "Unidad", "en": "Unit" }, "type": "text" },
+    {
+      "pivot": true,
+      "source": "mov",
+      "pivot_on": "location_kind",
+      "agg": "sum",
+      "field": "qty",
+      "fixed_values": ["deposito", "fabrica", "reparto"],
+      "values_from": { "table": "locations", "field": "kind" },
+      "value_labels": {
+        "deposito": { "es": "Deposito", "en": "Warehouse" },
+        "fabrica": { "es": "Fabrica", "en": "Plant" },
+        "reparto": { "es": "Reparto", "en": "Dispatch" }
+      },
+      "label_i18n": { "es": "Por ubicacion", "en": "By location" }
+    },
+    { "key": "total", "source": "mov", "agg": "sum", "field": "qty", "label_i18n": { "es": "Total", "en": "Total" }, "type": "number" },
+    { "key": "reorder_point", "source": "base", "agg": null, "label_i18n": { "es": "Punto de repos.", "en": "Reorder point" }, "type": "number" }
+  ],
+  "filters": [
+    { "key": "name", "keys": ["name", "code"], "source": "base", "op": "contains", "param": "q", "const": null }
+  ],
+  "sort": null
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "campania_encuesta_whatsapp",
+  "name_i18n": { "es": "Campana: encuesta por WhatsApp", "en": "Campaign: survey by WhatsApp" },
+  "description_i18n": {
+    "es": "Envia una encuesta por WhatsApp a una lista de afiliados, tomando el documento desde el directorio de encuestas. Fuera de la ventana de 24hs usa la plantilla del documento. Las respuestas entran a la Mesa de Atencion.",
+    "en": "Sends a survey by WhatsApp to a list of recipients, taking the document from the surveys directory. Outside the 24h window it uses the document template. Replies land in the attention desk."
+  },
+  "domain": "crm",
+  "module": "campanias",
+  "trigger_type": "manual",
+  "trigger_config_json": {},
+  "chain_json": [
+    {
+      "action_type": "plugin",
+      "config_template": {
+        "plugin": "campaign_send",
+        "function": "encuestas",
+        "channel": "whatsapp_waba",
+        "document": "{trigger.document}",
+        "recipients": "{trigger.recipients}",
+        "campaign_id": "{trigger.schedule_id}"
+      },
+      "on_failure": "abort",
+      "retry_policy": { "max_attempts": 1 }
+    }
+  ],
+  "icon_slug": "icon-send",
+  "version": 1,
+  "active": true
+}

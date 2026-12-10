@@ -1,0 +1,61 @@
+{
+  "slug": "validate_task",
+  "name_i18n": {
+    "es": "Validar tarea",
+    "en": "Validate task",
+    "pt": "Validate task",
+    "fr": "Validate task",
+    "ja": "Validate task",
+    "zh": "Validate task",
+    "hi": "Validate task",
+    "ar": "Validate task",
+    "de": "Validate task",
+    "it": "Validate task"
+  },
+  "description_i18n": {
+    "es": "Validar tarea",
+    "en": "Validate task",
+    "pt": "Validate task",
+    "fr": "Validate task",
+    "ja": "Validate task",
+    "zh": "Validate task",
+    "hi": "Validate task",
+    "ar": "Validate task",
+    "de": "Validate task",
+    "it": "Validate task"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "required_fields": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Campos requeridos"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "validate_task"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-shield"
+}

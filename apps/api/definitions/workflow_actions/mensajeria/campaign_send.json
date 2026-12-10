@@ -1,0 +1,75 @@
+{
+  "slug": "campaign_send",
+  "name_i18n": {
+    "es": "Enviar campana (documento por funcion)",
+    "en": "Send campaign (document by function)",
+    "pt": "Enviar campanha (documento por funcao)",
+    "fr": "Envoyer une campagne (document par fonction)",
+    "it": "Invia campagna (documento per funzione)",
+    "de": "Kampagne senden (Dokument nach Funktion)",
+    "zh": "send campaign",
+    "ja": "send campaign",
+    "ar": "send campaign",
+    "hi": "send campaign"
+  },
+  "description_i18n": {
+    "es": "Toma el documento a enviar desde el directorio de su funcion (encuestas/informacion/promociones) y lo envia a una lista de afiliados por el canal elegido. Encadenable en sazanamis de campana. dry_run previsualiza sin enviar. Las respuestas entran a la Mesa de Atencion.",
+    "en": "Loads the document to send from its function directory (surveys/information/promotions) and sends it to a list of recipients over the chosen channel. Chainable in campaign sazanamis. dry_run previews without sending. Replies land in the attention desk."
+  },
+  "sector_tags": ["crm", "operations"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": ["function", "document", "channel"],
+    "properties": {
+      "function": {
+        "type": "string",
+        "title": "Funcion de campana",
+        "enum": ["encuestas", "informacion", "promociones"]
+      },
+      "document": {
+        "type": "string",
+        "title": "Documento (slug del directorio de la funcion)"
+      },
+      "channel": {
+        "type": "string",
+        "title": "Canal",
+        "enum": ["email", "whatsapp_waba", "simulacion"],
+        "default": "simulacion"
+      },
+      "recipients": {
+        "type": "array",
+        "title": "Afiliados (email/telefono)",
+        "items": { "type": "string" }
+      },
+      "recipients_from": {
+        "type": "string",
+        "title": "Lista desde el contexto (clave)"
+      },
+      "subject": {
+        "type": "string",
+        "title": "Asunto (pisa el del documento; solo email)"
+      },
+      "max_recipients": {
+        "type": "number",
+        "title": "Tope de destinatarios por corrida",
+        "default": 500
+      },
+      "dry_run": {
+        "type": "boolean",
+        "title": "Previsualizar sin enviar"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "campaign_send",
+    "function": "informacion",
+    "channel": "simulacion"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "icon_slug": "icon-send"
+}

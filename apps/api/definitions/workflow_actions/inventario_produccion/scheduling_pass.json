@@ -1,0 +1,46 @@
+{
+  "slug": "scheduling_pass",
+  "name_i18n": {
+    "es": "Pasada de scheduling",
+    "en": "Scheduling pass",
+    "pt": "Scheduling pass",
+    "fr": "Scheduling pass",
+    "ja": "Scheduling pass",
+    "zh": "Scheduling pass",
+    "hi": "Scheduling pass",
+    "ar": "Scheduling pass",
+    "de": "Scheduling pass",
+    "it": "Scheduling pass"
+  },
+  "description_i18n": {
+    "es": "Pasada de scheduling",
+    "en": "Scheduling pass",
+    "pt": "Scheduling pass",
+    "fr": "Scheduling pass",
+    "ja": "Scheduling pass",
+    "zh": "Scheduling pass",
+    "hi": "Scheduling pass",
+    "ar": "Scheduling pass",
+    "de": "Scheduling pass",
+    "it": "Scheduling pass"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-calendar-check"
+}

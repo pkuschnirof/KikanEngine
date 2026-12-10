@@ -1,0 +1,46 @@
+{
+  "slug": "capa_close",
+  "name_i18n": {
+    "es": "Cerrar CAPA",
+    "en": "Close CAPA",
+    "pt": "Close CAPA",
+    "fr": "Close CAPA",
+    "ja": "Close CAPA",
+    "zh": "Close CAPA",
+    "hi": "Close CAPA",
+    "ar": "Close CAPA",
+    "de": "Close CAPA",
+    "it": "Close CAPA"
+  },
+  "description_i18n": {
+    "es": "Cerrar CAPA",
+    "en": "Close CAPA",
+    "pt": "Close CAPA",
+    "fr": "Close CAPA",
+    "ja": "Close CAPA",
+    "zh": "Close CAPA",
+    "hi": "Close CAPA",
+    "ar": "Close CAPA",
+    "de": "Close CAPA",
+    "it": "Close CAPA"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "quality"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-check"
+}

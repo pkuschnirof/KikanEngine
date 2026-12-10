@@ -1,0 +1,46 @@
+{
+  "slug": "create_purchase_order_auto",
+  "name_i18n": {
+    "es": "Crear OC automatica",
+    "en": "Create auto purchase order",
+    "pt": "Create auto purchase order",
+    "fr": "Create auto purchase order",
+    "ja": "Create auto purchase order",
+    "zh": "Create auto purchase order",
+    "hi": "Create auto purchase order",
+    "ar": "Create auto purchase order",
+    "de": "Create auto purchase order",
+    "it": "Create auto purchase order"
+  },
+  "description_i18n": {
+    "es": "Crear OC automatica",
+    "en": "Create auto purchase order",
+    "pt": "Create auto purchase order",
+    "fr": "Create auto purchase order",
+    "ja": "Create auto purchase order",
+    "zh": "Create auto purchase order",
+    "hi": "Create auto purchase order",
+    "ar": "Create auto purchase order",
+    "de": "Create auto purchase order",
+    "it": "Create auto purchase order"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-shopping-cart"
+}

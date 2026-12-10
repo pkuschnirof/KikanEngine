@@ -1,0 +1,91 @@
+{
+  "slug": "scrap_record_reason",
+  "name_i18n": {
+    "es": "Registrar scrap con motivo",
+    "en": "Record scrap with reason",
+    "pt": "Record scrap with reason",
+    "fr": "Record scrap with reason",
+    "ja": "Record scrap with reason",
+    "zh": "Record scrap with reason",
+    "hi": "Record scrap with reason",
+    "ar": "Record scrap with reason",
+    "de": "Record scrap with reason",
+    "it": "Record scrap with reason"
+  },
+  "description_i18n": {
+    "es": "Registrar scrap con motivo",
+    "en": "Record scrap with reason",
+    "pt": "Record scrap with reason",
+    "fr": "Record scrap with reason",
+    "ja": "Record scrap with reason",
+    "zh": "Record scrap with reason",
+    "hi": "Record scrap with reason",
+    "ar": "Record scrap with reason",
+    "de": "Record scrap with reason",
+    "it": "Record scrap with reason"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "product_id",
+      "qty",
+      "cause"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "integer",
+        "title": "Producto (id)"
+      },
+      "location_kind": {
+        "type": "string",
+        "title": "Ubicacion",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ]
+      },
+      "qty": {
+        "type": "number",
+        "title": "Cantidad de merma"
+      },
+      "cause": {
+        "type": "string",
+        "title": "Causa",
+        "enum": [
+          "rotura",
+          "vencimiento",
+          "faltante",
+          "sobrante",
+          "error_carga",
+          "diferencia_peso",
+          "otro"
+        ]
+      },
+      "lot_id": {
+        "type": "integer",
+        "title": "Lote (id)"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "scrap_record"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-trash"
+}

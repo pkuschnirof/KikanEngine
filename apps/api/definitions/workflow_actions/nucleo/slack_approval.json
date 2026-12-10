@@ -1,0 +1,62 @@
+{
+  "slug": "slack_approval",
+  "name_i18n": {
+    "es": "Solicitar aprobacion (bandeja)",
+    "en": "Request approval",
+    "pt": "Request approval",
+    "fr": "Request approval",
+    "ja": "Request approval",
+    "zh": "Request approval",
+    "hi": "Request approval",
+    "ar": "Request approval",
+    "de": "Request approval",
+    "it": "Request approval"
+  },
+  "description_i18n": {
+    "es": "Solicitar aprobacion (bandeja)",
+    "en": "Request approval",
+    "pt": "Request approval",
+    "fr": "Request approval",
+    "ja": "Request approval",
+    "zh": "Request approval",
+    "hi": "Request approval",
+    "ar": "Request approval",
+    "de": "Request approval",
+    "it": "Request approval"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "slack_approval",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "approvers_profile"
+    ],
+    "properties": {
+      "approvers_profile": {
+        "type": "string",
+        "title": "Perfil aprobador"
+      },
+      "template_slug": {
+        "type": "string",
+        "title": "Plantilla del pedido"
+      }
+    }
+  },
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_enter",
+  "assign_mode_default": "profile",
+  "icon_slug": "icon-user-check"
+}

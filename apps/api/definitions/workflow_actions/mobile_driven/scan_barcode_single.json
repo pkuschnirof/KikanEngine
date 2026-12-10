@@ -1,0 +1,60 @@
+{
+  "slug": "scan_barcode_single",
+  "version": 1,
+  "name_i18n": {
+    "es": "Escanear codigo de barras",
+    "en": "Scan barcode (single)",
+    "pt": "Scan barcode (single)",
+    "fr": "Scan barcode (single)",
+    "ja": "Scan barcode (single)",
+    "zh": "Scan barcode (single)",
+    "hi": "Scan barcode (single)",
+    "ar": "Scan barcode (single)",
+    "de": "Scan barcode (single)",
+    "it": "Scan barcode (single)"
+  },
+  "description_i18n": {
+    "es": "Lee un codigo de barras y lo guarda en el campo target.",
+    "en": "Reads one barcode and saves it to the target field.",
+    "pt": "Reads one barcode and saves it to the target field.",
+    "fr": "Reads one barcode and saves it to the target field.",
+    "ja": "Reads one barcode and saves it to the target field.",
+    "zh": "Reads one barcode and saves it to the target field.",
+    "hi": "Reads one barcode and saves it to the target field.",
+    "ar": "Reads one barcode and saves it to the target field.",
+    "de": "Reads one barcode and saves it to the target field.",
+    "it": "Reads one barcode and saves it to the target field."
+  },
+  "sector_tags": [
+    "operations",
+    "inventory",
+    "logistics"
+  ],
+  "country_tags": [],
+  "action_type": "scan_barcode",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "target_field": {
+        "type": "string"
+      },
+      "format": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "barcode",
+  "active": 1
+}

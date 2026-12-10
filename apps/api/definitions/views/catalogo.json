@@ -1,0 +1,23 @@
+{
+  "slug": "catalogo",
+  "title_i18n": { "es": "Catalogo", "en": "Catalog" },
+  "description_i18n": { "es": "Catalogo unico de productos con roles (insumo/semielaborado/terminado), unidad base y punto de reposicion.", "en": "Single product catalog with roles (material/semi-finished/finished), base unit and reorder point." },
+  "domain": "erp",
+  "module": "stock",
+  "base": "products",
+  "joins": [],
+  "columns": [
+    { "key": "id", "source": "base", "agg": null, "label_i18n": { "es": "ID", "en": "ID" }, "type": "number" },
+    { "key": "name", "source": "base", "agg": null, "label_i18n": { "es": "Producto", "en": "Product" }, "type": "text" },
+    { "key": "code", "source": "base", "agg": null, "label_i18n": { "es": "Codigo", "en": "Code" }, "type": "text" },
+    { "key": "base_uom", "source": "base", "agg": null, "label_i18n": { "es": "Unidad", "en": "Unit" }, "type": "text" },
+    { "key": "is_material", "source": "base", "agg": null, "label_i18n": { "es": "Insumo", "en": "Material" }, "type": "bool" },
+    { "key": "is_semifinished", "source": "base", "agg": null, "label_i18n": { "es": "Semielaborado", "en": "Semi-finished" }, "type": "bool" },
+    { "key": "is_finished", "source": "base", "agg": null, "label_i18n": { "es": "Terminado", "en": "Finished" }, "type": "bool" },
+    { "key": "reorder_point", "source": "base", "agg": null, "label_i18n": { "es": "Punto de repos.", "en": "Reorder point" }, "type": "number" }
+  ],
+  "filters": [
+    { "key": "name", "keys": ["name", "code"], "source": "base", "op": "contains", "param": "q", "const": null }
+  ],
+  "sort": null
+}

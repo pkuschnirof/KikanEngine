@@ -1,0 +1,47 @@
+{
+  "slug": "importar_productos_csv",
+  "module": "sistema",
+  "entity_slug": "pipeline_runs",
+  "surface": "desktop",
+  "industry_tags": ["integration", "operations"],
+  "complexity": "basic",
+  "icon": "icon-upload",
+  "kanji": "取",
+  "name_i18n": {
+    "es": "Importar productos desde planilla (CSV)",
+    "en": "Import products from spreadsheet (CSV)"
+  },
+  "description_i18n": {
+    "es": "Toma una planilla CSV pegada (contexto csv_text), mapea las columnas al catalogo y hace upsert por codigo. Las columnas no mapeadas quedan como atributos. Usa las acciones ETL granulares (extract -> transform -> load); el mapeo es editable en el disenador.",
+    "en": "Takes a pasted CSV (csv_text context), maps columns to the catalog and upserts by code. Unmapped columns become attributes. Uses the granular ETL actions; the mapping is editable in the designer."
+  },
+  "launch": {
+    "context_fields": [
+      { "key": "csv_text", "required": true, "title_i18n": { "es": "Contenido CSV", "en": "CSV content" } }
+    ]
+  },
+  "stages": [
+    { "slug": "cargar", "stage_type": "active", "sort_order": 1, "color": "#c8a24a", "name_i18n": { "es": "Cargando", "en": "Loading" } },
+    { "slug": "importado", "stage_type": "won", "sort_order": 2, "color": "#0F6E66", "name_i18n": { "es": "Importado", "en": "Imported" } }
+  ],
+  "tasks": [],
+  "workflow_actions": [
+    { "phase_key": "cargar", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "etl_extract", "source": { "connector": "csv", "text": "{run.csv_text}" }, "into": "etl_rows" } },
+    { "phase_key": "cargar", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 20,
+      "config_json": { "plugin": "etl_transform", "from": "etl_rows", "into": "etl_rows",
+        "mapping": { "fields": [
+          { "from": "codigo", "to": "code" },
+          { "from": "nombre", "to": "name" },
+          { "from": "unidad", "to": "base_uom", "default": "u" }
+        ] } } },
+    { "phase_key": "cargar", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 30,
+      "config_json": { "plugin": "etl_load", "from": "etl_rows", "target": { "connector": "catalog_products", "key": "code" } } }
+  ],
+  "required_entities": ["pipeline_runs", "products"],
+  "profiles": [
+    { "slug": "administrador", "name_i18n": { "es": "Administrador", "en": "Administrator" },
+      "permissions": [ { "entity": "products", "verbs": ["create", "read", "update"] }, { "entity": "pipeline_runs", "verbs": ["create", "read", "update", "advance_stage"] } ] }
+  ],
+  "recommended_dashboards": ["sistema"]
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "upload_photo_single",
+  "version": 1,
+  "name_i18n": {
+    "es": "Subir foto",
+    "en": "Upload photo",
+    "pt": "Upload photo",
+    "fr": "Upload photo",
+    "ja": "Upload photo",
+    "zh": "Upload photo",
+    "hi": "Upload photo",
+    "ar": "Upload photo",
+    "de": "Upload photo",
+    "it": "Upload photo"
+  },
+  "description_i18n": {
+    "es": "Captura o selecciona una foto y la sube a S3.",
+    "en": "Captures or picks a photo and uploads it to S3.",
+    "pt": "Captures or picks a photo and uploads it to S3.",
+    "fr": "Captures or picks a photo and uploads it to S3.",
+    "ja": "Captures or picks a photo and uploads it to S3.",
+    "zh": "Captures or picks a photo and uploads it to S3.",
+    "hi": "Captures or picks a photo and uploads it to S3.",
+    "ar": "Captures or picks a photo and uploads it to S3.",
+    "de": "Captures or picks a photo and uploads it to S3.",
+    "it": "Captures or picks a photo and uploads it to S3."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "upload_photo",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "max_size_mb": {
+        "type": "number"
+      },
+      "target_field": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "camera",
+  "active": 1
+}

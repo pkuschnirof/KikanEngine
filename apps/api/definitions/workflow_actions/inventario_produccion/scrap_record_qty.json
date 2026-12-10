@@ -1,0 +1,77 @@
+{
+  "slug": "scrap_record_qty",
+  "name_i18n": {
+    "es": "Registrar scrap por cantidad",
+    "en": "Record scrap by quantity",
+    "pt": "Record scrap by quantity",
+    "fr": "Record scrap by quantity",
+    "ja": "Record scrap by quantity",
+    "zh": "Record scrap by quantity",
+    "hi": "Record scrap by quantity",
+    "ar": "Record scrap by quantity",
+    "de": "Record scrap by quantity",
+    "it": "Record scrap by quantity"
+  },
+  "description_i18n": {
+    "es": "Registrar scrap por cantidad",
+    "en": "Record scrap by quantity",
+    "pt": "Record scrap by quantity",
+    "fr": "Record scrap by quantity",
+    "ja": "Record scrap by quantity",
+    "zh": "Record scrap by quantity",
+    "hi": "Record scrap by quantity",
+    "ar": "Record scrap by quantity",
+    "de": "Record scrap by quantity",
+    "it": "Record scrap by quantity"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "product_id",
+      "qty"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "integer",
+        "title": "Producto (id)"
+      },
+      "location_kind": {
+        "type": "string",
+        "title": "Ubicacion",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ]
+      },
+      "qty": {
+        "type": "number",
+        "title": "Cantidad de merma"
+      },
+      "lot_id": {
+        "type": "integer",
+        "title": "Lote (id)"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "scrap_record"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-trash"
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "kit_assemble",
+  "name_i18n": {
+    "es": "Ensamblar kit",
+    "en": "Assemble kit",
+    "pt": "Assemble kit",
+    "fr": "Assemble kit",
+    "ja": "Assemble kit",
+    "zh": "Assemble kit",
+    "hi": "Assemble kit",
+    "ar": "Assemble kit",
+    "de": "Assemble kit",
+    "it": "Assemble kit"
+  },
+  "description_i18n": {
+    "es": "Ensamblar kit",
+    "en": "Assemble kit",
+    "pt": "Assemble kit",
+    "fr": "Assemble kit",
+    "ja": "Assemble kit",
+    "zh": "Assemble kit",
+    "hi": "Assemble kit",
+    "ar": "Assemble kit",
+    "de": "Assemble kit",
+    "it": "Assemble kit"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-package"
+}

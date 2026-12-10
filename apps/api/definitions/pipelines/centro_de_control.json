@@ -1,0 +1,45 @@
+{
+  "slug": "centro_de_control",
+  "entity_slug": "pipeline_runs",
+  "module": "sistema",
+  "industry_tags": [
+    "manufacturing"
+  ],
+  "complexity": "basic",
+  "icon": "icon-flow",
+  "kanji": "流",
+  "name_i18n": {
+    "es": "centro de control"
+  },
+  "description_i18n": {
+    "es": ""
+  },
+  "stages": [
+    {
+      "slug": "inicio",
+      "stage_type": "active",
+      "sort_order": 1,
+      "color": "#c8a24a",
+      "name_i18n": {
+        "es": "Inicio",
+        "en": "Start"
+      }
+    },
+    {
+      "slug": "hecho",
+      "stage_type": "won",
+      "sort_order": 2,
+      "color": "#0F6E66",
+      "name_i18n": {
+        "es": "Hecho",
+        "en": "Done"
+      }
+    }
+  ],
+  "tasks": [],
+  "workflow_actions": [],
+  "required_entities": [
+    "pipeline_runs"
+  ],
+  "profiles": []
+}

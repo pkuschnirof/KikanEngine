@@ -1,0 +1,58 @@
+{
+  "slug": "upload_photo_multi",
+  "version": 1,
+  "name_i18n": {
+    "es": "Subir multiples fotos",
+    "en": "Upload multiple photos",
+    "pt": "Upload multiple photos",
+    "fr": "Upload multiple photos",
+    "ja": "Upload multiple photos",
+    "zh": "Upload multiple photos",
+    "hi": "Upload multiple photos",
+    "ar": "Upload multiple photos",
+    "de": "Upload multiple photos",
+    "it": "Upload multiple photos"
+  },
+  "description_i18n": {
+    "es": "Permite subir hasta N fotos en una sola accion.",
+    "en": "Allows uploading up to N photos in one action.",
+    "pt": "Allows uploading up to N photos in one action.",
+    "fr": "Allows uploading up to N photos in one action.",
+    "ja": "Allows uploading up to N photos in one action.",
+    "zh": "Allows uploading up to N photos in one action.",
+    "hi": "Allows uploading up to N photos in one action.",
+    "ar": "Allows uploading up to N photos in one action.",
+    "de": "Allows uploading up to N photos in one action.",
+    "it": "Allows uploading up to N photos in one action."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "upload_photo",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "max_photos": {
+        "type": "integer"
+      },
+      "target_field": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "camera",
+  "active": 1
+}

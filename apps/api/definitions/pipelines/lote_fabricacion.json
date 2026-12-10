@@ -1,0 +1,89 @@
+{
+  "slug": "lote_fabricacion",
+  "module": "fabricacion",
+  "entity_slug": "pipeline_runs",
+  "surface": "mixed",
+  "industry_tags": ["manufacturing"],
+  "complexity": "advanced",
+  "icon": "icon-factory",
+  "kanji": "製",
+  "name_i18n": { "es": "Lote de fabricacion", "en": "Production lot" },
+  "description_i18n": { "es": "Ciclo del lote: planificacion, pedido de insumos al deposito (solo sale lo que el lote pide), inicio, asiento de desperdicios con aprobacion de mermas fuera de tolerancia, entrada de producto terminado y finalizacion.", "en": "Lot lifecycle: planning, request materials from warehouse (only what the lot needs leaves), start, scrap posting with out-of-tolerance approval, finished-goods intake and closeout." },
+  "stages": [
+    { "slug": "planificado", "stage_type": "active", "sort_order": 1, "color": "#888480", "name_i18n": { "es": "Planificado", "en": "Planned" } },
+    { "slug": "insumos_pedidos", "stage_type": "active", "sort_order": 2, "color": "#c8a24a", "name_i18n": { "es": "Insumos pedidos", "en": "Materials requested" } },
+    { "slug": "en_proceso", "stage_type": "active", "sort_order": 3, "color": "#5A66E8", "name_i18n": { "es": "En proceso", "en": "In process" } },
+    { "slug": "desperdicios", "stage_type": "active", "sort_order": 4, "color": "#9B6A05", "name_i18n": { "es": "Asiento de desperdicios", "en": "Scrap posting" } },
+    { "slug": "aprobacion_mermas", "stage_type": "active", "sort_order": 5, "color": "#943020", "name_i18n": { "es": "Aprobacion de mermas", "en": "Shrinkage approval" } },
+    { "slug": "producto_terminado", "stage_type": "active", "sort_order": 6, "color": "#1D9E94", "name_i18n": { "es": "Producto terminado", "en": "Finished goods" } },
+    { "slug": "finalizado", "stage_type": "won", "sort_order": 7, "color": "#0F6E66", "name_i18n": { "es": "Finalizado", "en": "Closed" } }
+  ],
+  "tasks": [
+    { "key": "planificar_lote", "stage_slug": "planificado", "sort_order": 1, "required": true, "assign_mode": "profile",
+      "exec_view": "form", "validator": "validate_lote_plan",
+      "name_i18n": { "es": "Planificar el lote (receta y cantidad)", "en": "Plan the lot (recipe and qty)" },
+      "fields": [
+        { "key": "lot_id", "type": "text", "required": true, "label_i18n": { "es": "Numero de lote", "en": "Lot number" } },
+        { "key": "product_id", "type": "select", "required": true, "source": "products", "label_i18n": { "es": "Insumo a consumir", "en": "Material to consume" } },
+        { "key": "qty_insumo", "type": "number", "required": true, "label_i18n": { "es": "Cantidad de insumo", "en": "Material quantity" } },
+        { "key": "pt_product_id", "type": "select", "required": true, "source": "products", "label_i18n": { "es": "Producto terminado", "en": "Finished product" } },
+        { "key": "pt_qty", "type": "number", "required": true, "label_i18n": { "es": "Cantidad a producir", "en": "Quantity to produce" } },
+        { "key": "tolerancia_pct", "type": "number", "required": false, "default": 5, "label_i18n": { "es": "Tolerancia de merma (%)", "en": "Scrap tolerance (%)" } }
+      ],
+      "guards": ["opposition"], "guard_config": { "location_kind": "fabrica" } },
+    { "key": "pedir_insumos", "stage_slug": "insumos_pedidos", "sort_order": 1, "required": true, "assign_mode": "profile",
+      "exec_view": "form", "validator": "validate_task",
+      "name_i18n": { "es": "Pedir insumos al deposito", "en": "Request materials from warehouse" },
+      "guards": ["opposition", "requires_production_lot"], "guard_config": { "location_kind": "fabrica" } },
+    { "key": "entregar_insumos", "stage_slug": "insumos_pedidos", "sort_order": 2, "required": true, "assign_mode": "profile", "mobile_action_type": "scan_barcode",
+      "exec_view": "scan", "validator": "validate_task",
+      "name_i18n": { "es": "Entregar insumos (solo lo que el lote pide)", "en": "Deliver materials (only what the lot needs)" },
+      "guards": ["opposition", "requires_production_lot"], "guard_config": { "location_kind": "deposito" } },
+    { "key": "iniciar_lote", "stage_slug": "en_proceso", "sort_order": 1, "required": true, "assign_mode": "profile",
+      "exec_view": "form", "validator": "validate_task",
+      "name_i18n": { "es": "Iniciar el lote", "en": "Start the lot" },
+      "guards": ["opposition"], "guard_config": { "location_kind": "fabrica" } },
+    { "key": "asentar_desperdicio", "stage_slug": "desperdicios", "sort_order": 1, "required": true, "assign_mode": "profile", "mobile_action_type": "fill_form",
+      "exec_view": "form", "validator": "validate_scrap",
+      "name_i18n": { "es": "Asentar desperdicios del lote", "en": "Post lot scrap" },
+      "fields": [
+        { "key": "merma_qty", "type": "number", "required": true, "label_i18n": { "es": "Cantidad de merma", "en": "Scrap quantity" } },
+        { "key": "merma_pct", "type": "number", "required": true, "label_i18n": { "es": "Merma (% del lote)", "en": "Scrap (% of lot)" } },
+        { "key": "merma_causa", "type": "select", "required": true, "label_i18n": { "es": "Causa de la merma", "en": "Scrap cause" },
+          "options": [
+            { "value": "rotura", "label_i18n": { "es": "Rotura", "en": "Breakage" } },
+            { "value": "vencimiento", "label_i18n": { "es": "Vencimiento", "en": "Expiry" } },
+            { "value": "diferencia_peso", "label_i18n": { "es": "Diferencia de peso", "en": "Weight difference" } },
+            { "value": "otro", "label_i18n": { "es": "Otro", "en": "Other" } }
+          ] }
+      ] },
+    { "key": "ingresar_pt", "stage_slug": "producto_terminado", "sort_order": 1, "required": true, "assign_mode": "profile", "mobile_action_type": "scan_barcode",
+      "exec_view": "scan", "validator": "validate_task",
+      "name_i18n": { "es": "Ingresar producto terminado a fabrica", "en": "Receive finished goods into factory" },
+      "guards": ["opposition"], "guard_config": { "location_kind": "fabrica" } }
+  ],
+  "workflow_actions": [
+    { "phase_key": "insumos_pedidos", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "transfer_stock_w2w", "product_id": "{run.product_id}", "from_kind": "deposito", "to_kind": "fabrica", "qty": "{run.qty_insumo}", "lot_id": "{run.lot_id}", "guards": ["requires_production_lot"] } },
+    { "phase_key": "desperdicios", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 5,
+      "config_json": { "plugin": "scrap_record", "product_id": "{run.product_id}", "location_kind": "fabrica", "qty": "{run.merma_qty}", "cause": "{run.merma_causa}", "lot_id": "{run.lot_id}" } },
+    { "phase_key": "desperdicios", "event": "on_complete", "action_type": "condition", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "if": "run.merma_pct > run.tolerancia_pct", "then_advance_to": "aprobacion_mermas", "else_advance_to": "producto_terminado" } },
+    { "phase_key": "aprobacion_mermas", "event": "on_enter", "action_type": "slack_approval", "assign_mode": "profile", "execution_order": 10,
+      "config_json": { "approvers_profile": "gerente_planta", "template_slug": "aprobacion_mermas_lote" } },
+    { "phase_key": "producto_terminado", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "receive_goods", "product_id": "{run.pt_product_id}", "qty": "{run.pt_qty}", "location_kind": "fabrica", "lot_id": "{run.lot_id}" } },
+    { "phase_key": "finalizado", "event": "on_enter", "action_type": "slack_notify", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "channel": "inbox", "template_slug": "lote_finalizado", "body": "Lote finalizado" } }
+  ],
+  "required_entities": ["pipeline_runs", "inventory", "stock_movements", "warehouses", "production_lots", "recipes"],
+  "profiles": [
+    { "slug": "encargado_fabrica", "name_i18n": { "es": "Encargado de Fabrica", "en": "Factory Manager" }, "location_scope": "fabrica",
+      "permissions": [ { "entity": "production_lots", "verbs": ["create", "read", "update"] }, { "entity": "pipeline_runs", "verbs": ["create", "read", "update", "advance_stage"] }, { "entity": "stock_movements", "verbs": ["read"] } ] },
+    { "slug": "encargado_deposito", "name_i18n": { "es": "Encargado de Deposito", "en": "Warehouse Manager" }, "location_scope": "deposito",
+      "permissions": [ { "entity": "stock_movements", "verbs": ["create", "read"] }, { "entity": "pipeline_runs", "verbs": ["read", "update"] } ] },
+    { "slug": "gerente_planta", "name_i18n": { "es": "Gerente de Planta", "en": "Plant Manager" }, "location_scope": "global",
+      "permissions": [ { "entity": "pipeline_runs", "verbs": ["read", "update", "approve"] } ] }
+  ],
+  "recommended_dashboards": ["fabricacion"]
+}

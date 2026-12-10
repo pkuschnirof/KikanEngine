@@ -1,0 +1,58 @@
+{
+  "slug": "ask_question_free_text",
+  "version": 1,
+  "name_i18n": {
+    "es": "Pregunta libre",
+    "en": "Free-text question",
+    "pt": "Free-text question",
+    "fr": "Free-text question",
+    "ja": "Free-text question",
+    "zh": "Free-text question",
+    "hi": "Free-text question",
+    "ar": "Free-text question",
+    "de": "Free-text question",
+    "it": "Free-text question"
+  },
+  "description_i18n": {
+    "es": "Pregunta sin restricciones; el usuario responde texto libre.",
+    "en": "Open-ended question; the user replies with free text.",
+    "pt": "Open-ended question; the user replies with free text.",
+    "fr": "Open-ended question; the user replies with free text.",
+    "ja": "Open-ended question; the user replies with free text.",
+    "zh": "Open-ended question; the user replies with free text.",
+    "hi": "Open-ended question; the user replies with free text.",
+    "ar": "Open-ended question; the user replies with free text.",
+    "de": "Open-ended question; the user replies with free text.",
+    "it": "Open-ended question; the user replies with free text."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "ask_question",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "question": {
+        "type": "string"
+      },
+      "user_id": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "question"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "question",
+  "active": 1
+}

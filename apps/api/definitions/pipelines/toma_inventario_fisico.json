@@ -1,0 +1,86 @@
+{
+  "slug": "toma_inventario_fisico",
+  "module": "stock",
+  "entity_slug": "pipeline_runs",
+  "surface": "mobile",
+  "industry_tags": ["manufacturing"],
+  "complexity": "advanced",
+  "icon": "icon-clipboard-list",
+  "kanji": "棚",
+  "name_i18n": { "es": "Toma de inventario fisico", "en": "Physical stocktake" },
+  "description_i18n": { "es": "Congela el deposito, conteo por escaneo producto por producto, reconciliacion contra inventario calculado, causa de cada diferencia, aprobacion del Gerente y ajuste con asiento firmado; luego descongela.", "en": "Freezes the warehouse, scan-count item by item, reconcile vs system, cause per difference, manager approval, signed adjustment, then unfreeze." },
+  "stages": [
+    { "slug": "congelado", "stage_type": "active", "sort_order": 1, "color": "#888480", "name_i18n": { "es": "Congelado", "en": "Frozen" } },
+    { "slug": "conteo", "stage_type": "active", "sort_order": 2, "color": "#c8a24a", "name_i18n": { "es": "En conteo", "en": "Counting" } },
+    { "slug": "reconciliacion", "stage_type": "active", "sort_order": 3, "color": "#D4950A", "name_i18n": { "es": "Reconciliacion", "en": "Reconciliation" } },
+    { "slug": "causa", "stage_type": "active", "sort_order": 4, "color": "#9B6A05", "name_i18n": { "es": "Causa de diferencias", "en": "Difference cause" } },
+    { "slug": "aprobacion", "stage_type": "active", "sort_order": 5, "color": "#5A66E8", "name_i18n": { "es": "Aprobacion de mermas", "en": "Shrinkage approval" } },
+    { "slug": "ajuste", "stage_type": "active", "sort_order": 6, "color": "#0F6E66", "name_i18n": { "es": "Ajuste", "en": "Adjustment" } },
+    { "slug": "cerrado", "stage_type": "won", "sort_order": 7, "color": "#0F6E66", "name_i18n": { "es": "Cerrado", "en": "Closed" } }
+  ],
+  "tasks": [
+    { "key": "congelar", "stage_slug": "congelado", "sort_order": 1, "required": true, "assign_mode": "profile",
+      "exec_view": "form", "validator": "validate_task",
+      "name_i18n": { "es": "Congelar movimientos del deposito", "en": "Freeze warehouse movements" },
+      "guards": ["opposition"], "guard_config": { "location_kind": "deposito" } },
+    { "key": "contar", "stage_slug": "conteo", "sort_order": 1, "required": true, "assign_mode": "profile", "mobile_action_type": "scan_barcode",
+      "exec_view": "count", "validator": "validate_stocktake_count",
+      "name_i18n": { "es": "Escanear y contar cada producto", "en": "Scan and count each product" },
+      "fields": [
+        { "key": "product_id", "type": "select", "required": true, "source": "products", "label_i18n": { "es": "Producto contado", "en": "Counted product" } },
+        { "key": "counted_qty", "type": "number", "required": true, "label_i18n": { "es": "Cantidad contada", "en": "Counted quantity" } },
+        { "key": "system_qty", "type": "number", "required": true, "label_i18n": { "es": "Cantidad segun sistema", "en": "System quantity" } }
+      ] },
+    { "key": "calcular_varianza", "stage_slug": "reconciliacion", "sort_order": 1, "required": true, "assign_mode": "automatic",
+      "name_i18n": { "es": "Calcular diferencia por producto", "en": "Compute difference per product" } },
+    { "key": "documentar_causa", "stage_slug": "causa", "sort_order": 1, "required": true, "assign_mode": "profile", "mobile_action_type": "fill_form",
+      "exec_view": "form", "validator": "validate_task",
+      "name_i18n": { "es": "Asignar causa a cada diferencia", "en": "Assign cause to each difference" },
+      "fields": [
+        { "key": "cause", "type": "select", "required": true, "label_i18n": { "es": "Causa de la diferencia", "en": "Difference cause" },
+          "options": [
+            { "value": "rotura", "label_i18n": { "es": "Rotura", "en": "Breakage" } },
+            { "value": "vencimiento", "label_i18n": { "es": "Vencimiento", "en": "Expiry" } },
+            { "value": "faltante", "label_i18n": { "es": "Faltante", "en": "Missing" } },
+            { "value": "sobrante", "label_i18n": { "es": "Sobrante", "en": "Surplus" } },
+            { "value": "error_carga", "label_i18n": { "es": "Error de carga", "en": "Data entry error" } },
+            { "value": "diferencia_peso", "label_i18n": { "es": "Diferencia de peso", "en": "Weight difference" } },
+            { "value": "otro", "label_i18n": { "es": "Otro", "en": "Other" } }
+          ] }
+      ] },
+    { "key": "asentar_ajuste", "stage_slug": "ajuste", "sort_order": 1, "required": true, "assign_mode": "automatic",
+      "name_i18n": { "es": "Asentar ajuste firmado", "en": "Record signed adjustment" } }
+  ],
+  "workflow_actions": [
+    { "phase_key": "congelado", "event": "on_enter", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "warehouse_freeze", "location_kind": "deposito" } },
+    { "phase_key": "reconciliacion", "event": "on_complete", "action_type": "condition", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "if": "run.tiene_diferencias == 1", "then_advance_to": "causa", "else_advance_to": "cerrado" } },
+    { "phase_key": "aprobacion", "event": "on_enter", "action_type": "slack_approval", "assign_mode": "profile", "execution_order": 10,
+      "config_json": { "approvers_profile": "gerente_planta", "template_slug": "aprobacion_mermas" } },
+    { "phase_key": "ajuste", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "adjust_stock", "product_id": "{run.product_id}", "location_kind": "deposito", "delta": "{run.delta}", "reason": "stocktake", "lot_id": "{run.lot_id}" } },
+    { "phase_key": "cerrado", "event": "on_enter", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "warehouse_unfreeze", "location_kind": "deposito" } },
+    { "phase_key": "cerrado", "event": "on_enter", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 20,
+      "config_json": { "plugin": "inventory_baseline", "location_kind": "deposito" } }
+  ],
+  "required_entities": ["pipeline_runs", "inventory", "stock_movements", "warehouses", "form_templates"],
+  "required_forms": [
+    { "slug": "stocktake_causa", "entity_slug": "pipeline_runs", "purpose": "workflow_fill",
+      "name_i18n": { "es": "Causa de diferencia", "en": "Difference cause" },
+      "stub_fields": [
+        { "key": "product_code", "type": "text", "required": true },
+        { "key": "counted_qty", "type": "number", "required": true },
+        { "key": "system_qty", "type": "number", "required": true },
+        { "key": "cause", "type": "select", "required": true, "source": { "type": "list", "list_slug": "stocktake_causes" } }
+      ] }
+  ],
+  "profiles": [
+    { "slug": "encargado_deposito", "name_i18n": { "es": "Encargado de Deposito", "en": "Warehouse Manager" }, "location_scope": "deposito",
+      "permissions": [ { "entity": "pipeline_runs", "verbs": ["create", "read", "update", "advance_stage"] }, { "entity": "inventory", "verbs": ["read"] }, { "entity": "stock_movements", "verbs": ["create", "read"] } ] },
+    { "slug": "gerente_planta", "name_i18n": { "es": "Gerente de Planta", "en": "Plant Manager" }, "location_scope": "global",
+      "permissions": [ { "entity": "pipeline_runs", "verbs": ["read", "update", "approve"] }, { "entity": "inventory", "verbs": ["read", "adjust"] } ] }
+  ],
+  "recommended_dashboards": ["inventario"]
+}

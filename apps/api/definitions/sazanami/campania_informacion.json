@@ -1,0 +1,31 @@
+{
+  "slug": "campania_informacion",
+  "name_i18n": { "es": "Campana: envio de informacion", "en": "Campaign: information broadcast" },
+  "description_i18n": {
+    "es": "Envia informacion (novedades, nuevos servicios) a una lista de afiliados por el canal elegido, tomando el documento desde el directorio de informacion. Las respuestas entran a la Mesa de Atencion.",
+    "en": "Sends information (news, new services) to a list of recipients over the chosen channel, taking the document from the information directory. Replies land in the attention desk."
+  },
+  "domain": "crm",
+  "module": "campanias",
+  "trigger_type": "manual",
+  "trigger_config_json": {},
+  "chain_json": [
+    {
+      "action_type": "plugin",
+      "config_template": {
+        "plugin": "campaign_send",
+        "function": "informacion",
+        "channel": "{trigger.channel}",
+        "document": "{trigger.document}",
+        "recipients": "{trigger.recipients}",
+        "subject": "{trigger.subject}",
+        "campaign_id": "{trigger.schedule_id}"
+      },
+      "on_failure": "abort",
+      "retry_policy": { "max_attempts": 1 }
+    }
+  ],
+  "icon_slug": "icon-send",
+  "version": 1,
+  "active": true
+}

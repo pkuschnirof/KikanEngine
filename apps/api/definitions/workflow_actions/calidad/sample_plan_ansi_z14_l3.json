@@ -1,0 +1,46 @@
+{
+  "slug": "sample_plan_ansi_z14_l3",
+  "name_i18n": {
+    "es": "Plan de muestreo ANSI Z14 L3",
+    "en": "ANSI Z14 sample plan L3",
+    "pt": "ANSI Z14 sample plan L3",
+    "fr": "ANSI Z14 sample plan L3",
+    "ja": "ANSI Z14 sample plan L3",
+    "zh": "ANSI Z14 sample plan L3",
+    "hi": "ANSI Z14 sample plan L3",
+    "ar": "ANSI Z14 sample plan L3",
+    "de": "ANSI Z14 sample plan L3",
+    "it": "ANSI Z14 sample plan L3"
+  },
+  "description_i18n": {
+    "es": "Plan de muestreo ANSI Z14 L3",
+    "en": "ANSI Z14 sample plan L3",
+    "pt": "ANSI Z14 sample plan L3",
+    "fr": "ANSI Z14 sample plan L3",
+    "ja": "ANSI Z14 sample plan L3",
+    "zh": "ANSI Z14 sample plan L3",
+    "hi": "ANSI Z14 sample plan L3",
+    "ar": "ANSI Z14 sample plan L3",
+    "de": "ANSI Z14 sample plan L3",
+    "it": "ANSI Z14 sample plan L3"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "quality"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-list"
+}

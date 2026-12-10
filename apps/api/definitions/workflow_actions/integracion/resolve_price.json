@@ -1,0 +1,54 @@
+{
+  "slug": "resolve_price",
+  "name_i18n": {
+    "es": "Resolver precio de lista vigente",
+    "en": "Resolve current price-list price",
+    "pt": "Resolver preco da lista vigente",
+    "fr": "Resoudre le prix de la liste en vigueur",
+    "ja": "Resolve current price-list price",
+    "zh": "Resolve current price-list price",
+    "hi": "Resolve current price-list price",
+    "ar": "Resolve current price-list price",
+    "de": "Aktuellen Preislistenpreis aufloesen",
+    "it": "Risolvi il prezzo del listino vigente"
+  },
+  "description_i18n": {
+    "es": "Estampa el precio de la version de lista vigente a la fecha en la transaccion. Fail-closed: sin precio no avanza.",
+    "en": "Stamps the current price-list version price onto the transaction. Fail-closed: no price, no advance."
+  },
+  "sector_tags": [
+    "integration",
+    "sales"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "list",
+      "product_id"
+    ],
+    "properties": {
+      "list": { "type": "string", "title": "Lista de precios (code o id)" },
+      "product_id": { "type": "integer", "title": "Producto (id)" },
+      "presentation_id": { "type": "integer", "title": "Presentacion (id, opcional)" },
+      "qty": { "type": "number", "title": "Cantidad (opcional, para el total de linea)" },
+      "at": { "type": "string", "title": "Fecha (ISO, opcional; default hoy)" },
+      "required": { "type": "boolean", "title": "Obligatorio (fail-closed)", "default": true }
+    }
+  },
+  "config_template_json": {
+    "plugin": "resolve_price"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-tag"
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "lot_traceability_query",
+  "name_i18n": {
+    "es": "Trazabilidad de lote",
+    "en": "Lot traceability query",
+    "pt": "Lot traceability query",
+    "fr": "Lot traceability query",
+    "ja": "Lot traceability query",
+    "zh": "Lot traceability query",
+    "hi": "Lot traceability query",
+    "ar": "Lot traceability query",
+    "de": "Lot traceability query",
+    "it": "Lot traceability query"
+  },
+  "description_i18n": {
+    "es": "Trazabilidad de lote",
+    "en": "Lot traceability query",
+    "pt": "Lot traceability query",
+    "fr": "Lot traceability query",
+    "ja": "Lot traceability query",
+    "zh": "Lot traceability query",
+    "hi": "Lot traceability query",
+    "ar": "Lot traceability query",
+    "de": "Lot traceability query",
+    "it": "Lot traceability query"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-search"
+}

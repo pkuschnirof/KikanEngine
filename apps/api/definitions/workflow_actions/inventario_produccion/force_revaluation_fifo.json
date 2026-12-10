@@ -1,0 +1,46 @@
+{
+  "slug": "force_revaluation_fifo",
+  "name_i18n": {
+    "es": "Forzar revalorizacion FIFO",
+    "en": "Force FIFO revaluation",
+    "pt": "Force FIFO revaluation",
+    "fr": "Force FIFO revaluation",
+    "ja": "Force FIFO revaluation",
+    "zh": "Force FIFO revaluation",
+    "hi": "Force FIFO revaluation",
+    "ar": "Force FIFO revaluation",
+    "de": "Force FIFO revaluation",
+    "it": "Force FIFO revaluation"
+  },
+  "description_i18n": {
+    "es": "Forzar revalorizacion FIFO",
+    "en": "Force FIFO revaluation",
+    "pt": "Force FIFO revaluation",
+    "fr": "Force FIFO revaluation",
+    "ja": "Force FIFO revaluation",
+    "zh": "Force FIFO revaluation",
+    "hi": "Force FIFO revaluation",
+    "ar": "Force FIFO revaluation",
+    "de": "Force FIFO revaluation",
+    "it": "Force FIFO revaluation"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-refresh"
+}

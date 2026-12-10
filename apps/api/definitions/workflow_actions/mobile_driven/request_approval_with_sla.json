@@ -1,0 +1,62 @@
+{
+  "slug": "request_approval_with_sla",
+  "version": 1,
+  "name_i18n": {
+    "es": "Solicitar aprobacion con SLA",
+    "en": "Request approval with SLA",
+    "pt": "Request approval with SLA",
+    "fr": "Request approval with SLA",
+    "ja": "Request approval with SLA",
+    "zh": "Request approval with SLA",
+    "hi": "Request approval with SLA",
+    "ar": "Request approval with SLA",
+    "de": "Request approval with SLA",
+    "it": "Request approval with SLA"
+  },
+  "description_i18n": {
+    "es": "Aprobacion con SLA en horas; vence si no responde.",
+    "en": "Approval with SLA hours; auto-fails if no response.",
+    "pt": "Approval with SLA hours; auto-fails if no response.",
+    "fr": "Approval with SLA hours; auto-fails if no response.",
+    "ja": "Approval with SLA hours; auto-fails if no response.",
+    "zh": "Approval with SLA hours; auto-fails if no response.",
+    "hi": "Approval with SLA hours; auto-fails if no response.",
+    "ar": "Approval with SLA hours; auto-fails if no response.",
+    "de": "Approval with SLA hours; auto-fails if no response.",
+    "it": "Approval with SLA hours; auto-fails if no response."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "request_approval",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "approver_user_id": {
+        "type": "integer"
+      },
+      "sla_hours": {
+        "type": "number"
+      },
+      "message": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "approver_user_id",
+      "sla_hours"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "check",
+  "active": 1
+}

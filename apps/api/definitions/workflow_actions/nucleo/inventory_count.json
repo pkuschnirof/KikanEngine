@@ -1,0 +1,65 @@
+{
+  "slug": "inventory_count",
+  "name_i18n": {
+    "es": "Conteo de inventario (mobile)",
+    "en": "Inventory count",
+    "pt": "Inventory count",
+    "fr": "Inventory count",
+    "ja": "Inventory count",
+    "zh": "Inventory count",
+    "hi": "Inventory count",
+    "ar": "Inventory count",
+    "de": "Inventory count",
+    "it": "Inventory count"
+  },
+  "description_i18n": {
+    "es": "Conteo de inventario (mobile)",
+    "en": "Inventory count",
+    "pt": "Inventory count",
+    "fr": "Inventory count",
+    "ja": "Inventory count",
+    "zh": "Inventory count",
+    "hi": "Inventory count",
+    "ar": "Inventory count",
+    "de": "Inventory count",
+    "it": "Inventory count"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "inventory_count",
+  "config_schema_json": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "profile": {
+        "type": "string",
+        "title": "Perfil que cuenta"
+      },
+      "location_kind": {
+        "type": "string",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ],
+        "title": "Ubicacion"
+      }
+    }
+  },
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_enter",
+  "assign_mode_default": "profile",
+  "icon_slug": "icon-list"
+}

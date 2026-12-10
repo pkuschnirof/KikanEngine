@@ -1,0 +1,7 @@
+{
+  "slug": "nuevo_servicio",
+  "title": "Nuevo servicio disponible",
+  "subject": "Novedades para vos",
+  "body": "Hola {name}! Sumamos un nuevo servicio pensado para vos. Si queres que te contemos como aprovecharlo, responde a este mensaje y un asesor te va a contactar.",
+  "template": { "name": "info_nuevo_servicio", "language": "es_AR" }
+}

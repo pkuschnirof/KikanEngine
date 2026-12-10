@@ -1,0 +1,31 @@
+{
+  "slug": "campania_encuesta_simulacion",
+  "name_i18n": { "es": "Campana: encuesta simulada", "en": "Campaign: simulated survey" },
+  "description_i18n": {
+    "es": "Envia una encuesta por el canal de simulacion a una lista de afiliados, tomando el documento desde el directorio de encuestas. Pensado para probar el circuito de punta a punta sin credenciales reales de email/WhatsApp. Las respuestas entran a la Mesa de Atencion.",
+    "en": "Sends a survey over the simulation channel to a list of recipients, taking the document from the surveys directory. Meant to test the end-to-end circuit without real email/WhatsApp credentials. Replies land in the attention desk."
+  },
+  "domain": "crm",
+  "module": "campanias",
+  "trigger_type": "manual",
+  "trigger_config_json": {},
+  "chain_json": [
+    {
+      "action_type": "plugin",
+      "config_template": {
+        "plugin": "campaign_send",
+        "function": "encuestas",
+        "channel": "simulacion",
+        "document": "{trigger.document}",
+        "recipients": "{trigger.recipients}",
+        "subject": "{trigger.subject}",
+        "campaign_id": "{trigger.schedule_id}"
+      },
+      "on_failure": "abort",
+      "retry_policy": { "max_attempts": 1 }
+    }
+  ],
+  "icon_slug": "icon-send",
+  "version": 1,
+  "active": true
+}

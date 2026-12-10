@@ -1,0 +1,59 @@
+{
+  "slug": "upload_document_pdf",
+  "version": 1,
+  "name_i18n": {
+    "es": "Subir documento PDF",
+    "en": "Upload PDF document",
+    "pt": "Upload PDF document",
+    "fr": "Upload PDF document",
+    "ja": "Upload PDF document",
+    "zh": "Upload PDF document",
+    "hi": "Upload PDF document",
+    "ar": "Upload PDF document",
+    "de": "Upload PDF document",
+    "it": "Upload PDF document"
+  },
+  "description_i18n": {
+    "es": "Subir un PDF firmado o escaneado.",
+    "en": "Upload a signed or scanned PDF.",
+    "pt": "Upload a signed or scanned PDF.",
+    "fr": "Upload a signed or scanned PDF.",
+    "ja": "Upload a signed or scanned PDF.",
+    "zh": "Upload a signed or scanned PDF.",
+    "hi": "Upload a signed or scanned PDF.",
+    "ar": "Upload a signed or scanned PDF.",
+    "de": "Upload a signed or scanned PDF.",
+    "it": "Upload a signed or scanned PDF."
+  },
+  "sector_tags": [
+    "legal",
+    "compliance"
+  ],
+  "country_tags": [],
+  "action_type": "upload_photo",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "max_size_mb": {
+        "type": "number"
+      },
+      "target_field": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "file",
+  "active": 1
+}

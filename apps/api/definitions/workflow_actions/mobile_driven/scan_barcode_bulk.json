@@ -1,0 +1,59 @@
+{
+  "slug": "scan_barcode_bulk",
+  "version": 1,
+  "name_i18n": {
+    "es": "Escanear codigos de barras (bulk)",
+    "en": "Scan barcodes (bulk)",
+    "pt": "Scan barcodes (bulk)",
+    "fr": "Scan barcodes (bulk)",
+    "ja": "Scan barcodes (bulk)",
+    "zh": "Scan barcodes (bulk)",
+    "hi": "Scan barcodes (bulk)",
+    "ar": "Scan barcodes (bulk)",
+    "de": "Scan barcodes (bulk)",
+    "it": "Scan barcodes (bulk)"
+  },
+  "description_i18n": {
+    "es": "Permite escanear N codigos consecutivos en una sesion.",
+    "en": "Allows scanning N codes back-to-back in one session.",
+    "pt": "Allows scanning N codes back-to-back in one session.",
+    "fr": "Allows scanning N codes back-to-back in one session.",
+    "ja": "Allows scanning N codes back-to-back in one session.",
+    "zh": "Allows scanning N codes back-to-back in one session.",
+    "hi": "Allows scanning N codes back-to-back in one session.",
+    "ar": "Allows scanning N codes back-to-back in one session.",
+    "de": "Allows scanning N codes back-to-back in one session.",
+    "it": "Allows scanning N codes back-to-back in one session."
+  },
+  "sector_tags": [
+    "inventory",
+    "logistics"
+  ],
+  "country_tags": [],
+  "action_type": "scan_barcode",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "target_field": {
+        "type": "string"
+      },
+      "max_codes": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "barcode",
+  "active": 1
+}

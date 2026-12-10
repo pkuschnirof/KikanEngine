@@ -1,0 +1,27 @@
+{
+  "slug": "crm_create_order",
+  "name_i18n": { "es": "Crear pedido de venta", "en": "Create sales order" },
+  "description_i18n": { "es": "Crea el pedido (cliente + lineas), resuelve el precio de la lista vigente, computa el total y deja las banderas de credito/descuento en el contexto.", "en": "Creates the order (customer + lines), resolves the active list price, computes the total and leaves credit/discount flags in the context." },
+  "sector_tags": ["crm", "sales"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "customer_id": { "type": "integer", "title": "Cliente (id)" },
+      "product_id": { "type": "integer", "title": "Producto (id)" },
+      "qty": { "type": "number", "title": "Cantidad" },
+      "unit_price": { "type": "number", "title": "Precio unitario (opcional)" },
+      "discount_pct": { "type": "number", "title": "Descuento (%)" },
+      "price_list": { "type": "string", "title": "Lista de precios (codigo)" },
+      "max_discount_pct": { "type": "number", "title": "Tolerancia de descuento (%)" }
+    }
+  },
+  "config_template_json": { "plugin": "crm_create_order", "price_list": "minorista", "max_discount_pct": 15 },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-cart"
+}

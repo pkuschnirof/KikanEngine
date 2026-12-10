@@ -1,0 +1,38 @@
+{
+  "slug": "validate_scrap",
+  "name_i18n": {
+    "es": "Validar asiento de merma",
+    "en": "Validate scrap posting",
+    "pt": "Validar lancamento de refugo",
+    "fr": "Valider l'ecriture de rebut",
+    "ja": "Validate scrap posting",
+    "zh": "Validate scrap posting",
+    "hi": "Validate scrap posting",
+    "ar": "Validate scrap posting",
+    "de": "Ausschussbuchung validieren",
+    "it": "Valida registrazione dello scarto"
+  },
+  "description_i18n": {
+    "es": "Valida el asiento de desperdicios de un lote: cantidad y porcentaje de merma numericos no negativos, y causa elegida.",
+    "en": "Validates a lot scrap posting: non-negative numeric scrap quantity and percentage, and a chosen cause.",
+    "pt": "Valida o lancamento de refugo de um lote.",
+    "fr": "Valide l'ecriture de rebut d'un lot.",
+    "ja": "Validate scrap posting",
+    "zh": "Validate scrap posting",
+    "hi": "Validate scrap posting",
+    "ar": "Validate scrap posting",
+    "de": "Validiert die Ausschussbuchung einer Charge.",
+    "it": "Valida la registrazione dello scarto di un lotto."
+  },
+  "sector_tags": ["manufacturing", "operations"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": { "type": "object", "required": [], "properties": {} },
+  "config_template_json": { "plugin": "validate_scrap" },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-shield"
+}

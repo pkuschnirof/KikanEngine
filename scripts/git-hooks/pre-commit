@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# AUD-COD-01: hasta ahora nada corria antes de un commit -- todo dependia de acordarse de correr
+# la bateria a mano. Este hook corre el LINTER (rapido, segundos) sobre los archivos JS/JSX en
+# staging. La bateria completa de tests (varios minutos) NO se mete aca a proposito -- bloquear
+# cada commit local con 3+ minutos de tests es mas friccion que valor; sigue siendo obligatoria
+# antes de hacer push (practica ya vigente del proyecto).
+set -eo pipefail
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACM -- '*.js' '*.jsx' | grep -v '^apps/api/definitions/' || true)
+if [ -z "$STAGED" ]; then
+  exit 0
+fi
+
+echo "[pre-commit] Lint sobre $(echo "$STAGED" | wc -l | tr -d ' ') archivo(s)..."
+npx eslint $STAGED

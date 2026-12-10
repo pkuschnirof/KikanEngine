@@ -1,0 +1,46 @@
+{
+  "slug": "request_preventive_action",
+  "name_i18n": {
+    "es": "Pedir accion preventiva",
+    "en": "Request preventive action",
+    "pt": "Request preventive action",
+    "fr": "Request preventive action",
+    "ja": "Request preventive action",
+    "zh": "Request preventive action",
+    "hi": "Request preventive action",
+    "ar": "Request preventive action",
+    "de": "Request preventive action",
+    "it": "Request preventive action"
+  },
+  "description_i18n": {
+    "es": "Pedir accion preventiva",
+    "en": "Request preventive action",
+    "pt": "Request preventive action",
+    "fr": "Request preventive action",
+    "ja": "Request preventive action",
+    "zh": "Request preventive action",
+    "hi": "Request preventive action",
+    "ar": "Request preventive action",
+    "de": "Request preventive action",
+    "it": "Request preventive action"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "quality"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "request_approval",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-shield"
+}

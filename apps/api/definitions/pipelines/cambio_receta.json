@@ -1,0 +1,43 @@
+{
+  "slug": "cambio_receta",
+  "module": "fabricacion",
+  "entity_slug": "pipeline_runs",
+  "surface": "desktop",
+  "industry_tags": ["manufacturing"],
+  "complexity": "advanced",
+  "icon": "icon-beaker",
+  "kanji": "方",
+  "launch": { "requires": "product", "editor": "recetas", "allow_new": true },
+  "name_i18n": { "es": "Cambio de receta", "en": "Recipe change" },
+  "description_i18n": { "es": "Propone una nueva version de receta sin pisar la vigente; detecta impacto en cadena (semielaborados y productos finales) y lotes abiertos; el Gerente aprueba antes de activar.", "en": "Proposes a new recipe version without overwriting the active one; detects cascading impact on semi-finished and final products and open lots; manager approves before activation." },
+  "stages": [
+    { "slug": "propuesta", "stage_type": "active", "sort_order": 1, "color": "#888480", "name_i18n": { "es": "Propuesta", "en": "Proposed" } },
+    { "slug": "impacto", "stage_type": "active", "sort_order": 2, "color": "#D4950A", "name_i18n": { "es": "Analisis de impacto", "en": "Impact analysis" } },
+    { "slug": "aprobacion", "stage_type": "active", "sort_order": 3, "color": "#5A66E8", "name_i18n": { "es": "Aprobacion", "en": "Approval" } },
+    { "slug": "vigente", "stage_type": "won", "sort_order": 4, "color": "#0F6E66", "name_i18n": { "es": "Vigente", "en": "Active" } }
+  ],
+  "tasks": [
+    { "key": "editar_receta", "stage_slug": "propuesta", "sort_order": 1, "required": true, "assign_mode": "profile",
+      "exec_view": "recipe_editor", "validator": "validate_recipe_edit",
+      "name_i18n": { "es": "Editar la receta (version nueva)", "en": "Edit the recipe (new version)" } },
+    { "key": "revisar_impacto", "stage_slug": "impacto", "sort_order": 1, "required": true, "assign_mode": "profile",
+      "exec_view": "review", "review_view": "recipe_impact", "validator": "validate_task",
+      "name_i18n": { "es": "Revisar el impacto detectado", "en": "Review the detected impact" } }
+  ],
+  "workflow_actions": [
+    { "phase_key": "impacto", "event": "on_enter", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "bom_impact", "recipe_id": "{run.recipe_id}" } },
+    { "phase_key": "aprobacion", "event": "on_enter", "action_type": "slack_approval", "assign_mode": "profile", "execution_order": 10,
+      "config_json": { "approvers_profile": "gerente_planta", "template_slug": "aprobacion_cambio_receta", "approval_view": "recipe_change" } },
+    { "phase_key": "vigente", "event": "on_enter", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "activate_recipe_version", "recipe_id": "{run.recipe_id}", "version": "{run.new_version}", "proposed_items": "{run.proposed_items}", "proposed_yield": "{run.proposed_yield}", "proposed_name": "{run.proposed_name}" } }
+  ],
+  "required_entities": ["pipeline_runs", "recipes", "products", "production_lots"],
+  "profiles": [
+    { "slug": "encargado_fabrica", "name_i18n": { "es": "Encargado de Fabrica", "en": "Factory Manager" }, "location_scope": "fabrica",
+      "permissions": [ { "entity": "recipes", "verbs": ["create", "read", "update"] }, { "entity": "pipeline_runs", "verbs": ["create", "read", "update", "advance_stage"] } ] },
+    { "slug": "gerente_planta", "name_i18n": { "es": "Gerente de Planta", "en": "Plant Manager" }, "location_scope": "global",
+      "permissions": [ { "entity": "pipeline_runs", "verbs": ["read", "update", "approve"] }, { "entity": "recipes", "verbs": ["read", "approve"] } ] }
+  ],
+  "recommended_dashboards": ["fabricacion"]
+}

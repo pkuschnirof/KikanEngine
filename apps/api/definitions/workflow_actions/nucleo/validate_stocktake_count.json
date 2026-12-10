@@ -1,0 +1,38 @@
+{
+  "slug": "validate_stocktake_count",
+  "name_i18n": {
+    "es": "Validar conteo de inventario",
+    "en": "Validate stocktake count",
+    "pt": "Validar contagem de inventario",
+    "fr": "Valider le comptage d'inventaire",
+    "ja": "Validate stocktake count",
+    "zh": "Validate stocktake count",
+    "hi": "Validate stocktake count",
+    "ar": "Validate stocktake count",
+    "de": "Inventurzaehlung validieren",
+    "it": "Valida conteggio dell'inventario"
+  },
+  "description_i18n": {
+    "es": "Valida el conteo de un producto en la toma de inventario: producto elegido y cantidades contada y de sistema numericas.",
+    "en": "Validates a product count in a stocktake: chosen product and numeric counted and system quantities.",
+    "pt": "Valida a contagem de um produto na tomada de inventario.",
+    "fr": "Valide le comptage d'un produit lors d'un inventaire.",
+    "ja": "Validate stocktake count",
+    "zh": "Validate stocktake count",
+    "hi": "Validate stocktake count",
+    "ar": "Validate stocktake count",
+    "de": "Validiert die Zaehlung eines Produkts bei der Inventur.",
+    "it": "Valida il conteggio di un prodotto durante l'inventario."
+  },
+  "sector_tags": ["manufacturing", "operations"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": { "type": "object", "required": [], "properties": {} },
+  "config_template_json": { "plugin": "validate_stocktake_count" },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-shield"
+}

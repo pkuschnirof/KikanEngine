@@ -1,0 +1,54 @@
+{
+  "slug": "etl_load",
+  "name_i18n": {
+    "es": "ETL: cargar en un destino",
+    "en": "ETL: load into a target",
+    "pt": "ETL: carregar em um destino",
+    "fr": "ETL: charger dans une cible",
+    "ja": "ETL: load",
+    "zh": "ETL: load",
+    "hi": "ETL: load",
+    "ar": "ETL: load",
+    "de": "ETL: in ein Ziel laden",
+    "it": "ETL: carica in una destinazione"
+  },
+  "description_i18n": {
+    "es": "Escribe el lote transformado en un conector destino (upsert por clave). dry_run previsualiza sin escribir. Ultimo paso del ETL granular.",
+    "en": "Write the transformed batch into a target connector (upsert by key). dry_run previews without writing. Last step of the granular ETL."
+  },
+  "sector_tags": ["integration", "operations"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": ["target"],
+    "properties": {
+      "from": {
+        "type": "string",
+        "title": "Clave del lote a cargar",
+        "default": "etl_rows"
+      },
+      "target": {
+        "type": "object",
+        "title": "Destino (conector + clave de upsert)",
+        "properties": {
+          "connector": { "type": "string", "title": "Conector destino", "x_widget": "connector_sink" },
+          "key": { "type": "string", "title": "Clave de upsert" }
+        }
+      },
+      "dry_run": {
+        "type": "boolean",
+        "title": "Previsualizar sin escribir"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "etl_load",
+    "from": "etl_rows"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "icon_slug": "icon-upload"
+}

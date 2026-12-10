@@ -1,0 +1,31 @@
+{
+  "slug": "campania_encuesta_email",
+  "name_i18n": { "es": "Campana: encuesta por email", "en": "Campaign: survey by email" },
+  "description_i18n": {
+    "es": "Envia una encuesta por email a una lista de afiliados, tomando el documento desde el directorio de encuestas. Las respuestas entran a la Mesa de Atencion.",
+    "en": "Sends a survey by email to a list of recipients, taking the document from the surveys directory. Replies land in the attention desk."
+  },
+  "domain": "crm",
+  "module": "campanias",
+  "trigger_type": "manual",
+  "trigger_config_json": {},
+  "chain_json": [
+    {
+      "action_type": "plugin",
+      "config_template": {
+        "plugin": "campaign_send",
+        "function": "encuestas",
+        "channel": "email",
+        "document": "{trigger.document}",
+        "recipients": "{trigger.recipients}",
+        "subject": "{trigger.subject}",
+        "campaign_id": "{trigger.schedule_id}"
+      },
+      "on_failure": "abort",
+      "retry_policy": { "max_attempts": 1 }
+    }
+  ],
+  "icon_slug": "icon-send",
+  "version": 1,
+  "active": true
+}

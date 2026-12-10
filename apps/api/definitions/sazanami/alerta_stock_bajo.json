@@ -1,0 +1,15 @@
+{
+  "slug": "alerta_stock_bajo",
+  "name_i18n": { "es": "Alerta de stock bajo", "en": "Low-stock alert" },
+  "description_i18n": { "es": "Cuando el saldo de un insumo cae por debajo de su punto de reposicion, corre el chequeo de reposicion y avisa para disparar la planificacion de compras.", "en": "When a material balance drops below its reorder point, runs the reorder check and notifies to trigger purchase planning." },
+  "industry_tags": ["manufacturing"],
+  "trigger_type": "stock_changed",
+  "trigger_config_json": { "entity_filter": [ { "field": "below_reorder", "op": "eq", "value": 1 } ], "min_interval_ms": 60000 },
+  "chain_json": [
+    { "action_type": "plugin", "config_template": { "plugin": "reorder_check", "product_id": "{trigger.entity.product_id}" }, "on_failure": "continue" },
+    { "action_type": "notify", "config_template": { "channel": "inbox", "template_slug": "stock_bajo", "body": "Stock bajo detectado" }, "on_failure": "continue" }
+  ],
+  "icon_slug": "wave-great",
+  "version": 1,
+  "active": true
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "validate_lote_plan",
+  "name_i18n": {
+    "es": "Validar planificacion de lote",
+    "en": "Validate lot plan",
+    "pt": "Validar planejamento de lote",
+    "fr": "Valider la planification du lot",
+    "ja": "Validate lot plan",
+    "zh": "Validate lot plan",
+    "hi": "Validate lot plan",
+    "ar": "Validate lot plan",
+    "de": "Chargenplanung validieren",
+    "it": "Valida pianificazione del lotto"
+  },
+  "description_i18n": {
+    "es": "Valida la planificacion de un lote al completar el step: insumo y cantidad, y producto terminado y cantidad, mayores que cero.",
+    "en": "Validates a lot plan when completing the step: material and quantity, and finished product and quantity, greater than zero.",
+    "pt": "Valida o planejamento de um lote ao concluir o passo.",
+    "fr": "Valide la planification d'un lot lors de la finalisation de l'etape.",
+    "ja": "Validate lot plan",
+    "zh": "Validate lot plan",
+    "hi": "Validate lot plan",
+    "ar": "Validate lot plan",
+    "de": "Validiert die Chargenplanung beim Abschluss des Schritts.",
+    "it": "Valida la pianificazione di un lotto al completamento dello step."
+  },
+  "sector_tags": ["manufacturing", "operations"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": { "type": "object", "required": [], "properties": {} },
+  "config_template_json": { "plugin": "validate_lote_plan" },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-shield"
+}

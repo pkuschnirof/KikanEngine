@@ -1,0 +1,46 @@
+{
+  "slug": "open_inspection",
+  "name_i18n": {
+    "es": "Abrir inspeccion",
+    "en": "Open inspection",
+    "pt": "Open inspection",
+    "fr": "Open inspection",
+    "ja": "Open inspection",
+    "zh": "Open inspection",
+    "hi": "Open inspection",
+    "ar": "Open inspection",
+    "de": "Open inspection",
+    "it": "Open inspection"
+  },
+  "description_i18n": {
+    "es": "Abrir inspeccion",
+    "en": "Open inspection",
+    "pt": "Open inspection",
+    "fr": "Open inspection",
+    "ja": "Open inspection",
+    "zh": "Open inspection",
+    "hi": "Open inspection",
+    "ar": "Open inspection",
+    "de": "Open inspection",
+    "it": "Open inspection"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "quality"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "open_inspection",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-clipboard"
+}

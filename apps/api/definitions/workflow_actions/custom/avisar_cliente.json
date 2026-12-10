@@ -1,0 +1,11 @@
+{
+  "slug": "avisar_cliente",
+  "name_i18n": {
+    "es": "Avisar_Cliente"
+  },
+  "action_type": "notify",
+  "default_event": "on_enter",
+  "assign_mode_default": "automatic",
+  "config_schema_json": {},
+  "active": true
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "receive_goods",
+  "name_i18n": {
+    "es": "Recibir mercaderia",
+    "en": "Receive goods",
+    "pt": "Receive goods",
+    "fr": "Receive goods",
+    "ja": "Receive goods",
+    "zh": "Receive goods",
+    "hi": "Receive goods",
+    "ar": "Receive goods",
+    "de": "Receive goods",
+    "it": "Receive goods"
+  },
+  "description_i18n": {
+    "es": "Recibir mercaderia",
+    "en": "Receive goods",
+    "pt": "Receive goods",
+    "fr": "Receive goods",
+    "ja": "Receive goods",
+    "zh": "Receive goods",
+    "hi": "Receive goods",
+    "ar": "Receive goods",
+    "de": "Receive goods",
+    "it": "Receive goods"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "product_id",
+      "qty"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "integer",
+        "title": "Producto (id)"
+      },
+      "qty": {
+        "type": "integer",
+        "title": "Cantidad"
+      },
+      "location_kind": {
+        "type": "string",
+        "title": "Ubicacion",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ]
+      },
+      "lot_id": {
+        "type": "integer",
+        "title": "Lote (id)"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "receive_goods"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-package"
+}

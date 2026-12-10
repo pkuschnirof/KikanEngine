@@ -1,0 +1,58 @@
+{
+  "slug": "upload_photo_with_thumbnail",
+  "version": 1,
+  "name_i18n": {
+    "es": "Subir foto + thumbnail",
+    "en": "Upload photo + thumbnail",
+    "pt": "Upload photo + thumbnail",
+    "fr": "Upload photo + thumbnail",
+    "ja": "Upload photo + thumbnail",
+    "zh": "Upload photo + thumbnail",
+    "hi": "Upload photo + thumbnail",
+    "ar": "Upload photo + thumbnail",
+    "de": "Upload photo + thumbnail",
+    "it": "Upload photo + thumbnail"
+  },
+  "description_i18n": {
+    "es": "Sube la foto y genera thumbnail para preview rapido.",
+    "en": "Uploads the photo and generates a thumbnail for quick preview.",
+    "pt": "Uploads the photo and generates a thumbnail for quick preview.",
+    "fr": "Uploads the photo and generates a thumbnail for quick preview.",
+    "ja": "Uploads the photo and generates a thumbnail for quick preview.",
+    "zh": "Uploads the photo and generates a thumbnail for quick preview.",
+    "hi": "Uploads the photo and generates a thumbnail for quick preview.",
+    "ar": "Uploads the photo and generates a thumbnail for quick preview.",
+    "de": "Uploads the photo and generates a thumbnail for quick preview.",
+    "it": "Uploads the photo and generates a thumbnail for quick preview."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "upload_photo",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "target_field": {
+        "type": "string"
+      },
+      "thumbnail_size": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "camera",
+  "active": 1
+}

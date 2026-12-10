@@ -1,0 +1,75 @@
+{
+  "slug": "etl_sync",
+  "name_i18n": {
+    "es": "ETL: extraer, transformar y cargar",
+    "en": "ETL: extract, transform, load",
+    "pt": "ETL: extrair, transformar e carregar",
+    "fr": "ETL: extraire, transformer, charger",
+    "ja": "ETL: extract, transform, load",
+    "zh": "ETL: extract, transform, load",
+    "hi": "ETL: extract, transform, load",
+    "ar": "ETL: extract, transform, load",
+    "de": "ETL: extrahieren, transformieren, laden",
+    "it": "ETL: estrai, trasforma, carica"
+  },
+  "description_i18n": {
+    "es": "Lee de un conector fuente, mapea los campos y carga en un conector destino. Encadenable en kawas y sazanamis.",
+    "en": "Read from a source connector, map fields and load into a target connector. Chainable in kawas and sazanamis."
+  },
+  "sector_tags": [
+    "integration",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "source",
+      "mapping",
+      "target"
+    ],
+    "properties": {
+      "source": {
+        "type": "object",
+        "title": "Fuente (conector + opciones)",
+        "properties": {
+          "connector": { "type": "string", "title": "Conector fuente", "x_widget": "connector_source" }
+        }
+      },
+      "mapping": {
+        "type": "object",
+        "title": "Mapeo de campos",
+        "properties": {
+          "fields": { "type": "array", "title": "Campos (from/to/type/const/default)", "x_widget": "field_mapping" }
+        }
+      },
+      "target": {
+        "type": "object",
+        "title": "Destino (conector + clave de upsert)",
+        "properties": {
+          "connector": { "type": "string", "title": "Conector destino", "x_widget": "connector_sink" },
+          "key": { "type": "string", "title": "Clave de upsert" }
+        }
+      },
+      "dry_run": {
+        "type": "boolean",
+        "title": "Previsualizar sin escribir"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "etl_sync"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-refresh"
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "adjust_stock_with_reason",
+  "name_i18n": {
+    "es": "Ajuste stock con motivo",
+    "en": "Adjust stock with reason",
+    "pt": "Adjust stock with reason",
+    "fr": "Adjust stock with reason",
+    "ja": "Adjust stock with reason",
+    "zh": "Adjust stock with reason",
+    "hi": "Adjust stock with reason",
+    "ar": "Adjust stock with reason",
+    "de": "Adjust stock with reason",
+    "it": "Adjust stock with reason"
+  },
+  "description_i18n": {
+    "es": "Ajuste stock con motivo",
+    "en": "Adjust stock with reason",
+    "pt": "Adjust stock with reason",
+    "fr": "Adjust stock with reason",
+    "ja": "Adjust stock with reason",
+    "zh": "Adjust stock with reason",
+    "hi": "Adjust stock with reason",
+    "ar": "Adjust stock with reason",
+    "de": "Adjust stock with reason",
+    "it": "Adjust stock with reason"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "product_id",
+      "delta",
+      "reason"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "integer",
+        "title": "Producto (id)"
+      },
+      "location_kind": {
+        "type": "string",
+        "title": "Ubicacion",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ]
+      },
+      "delta": {
+        "type": "number",
+        "title": "Ajuste (+/-)"
+      },
+      "reason": {
+        "type": "string",
+        "title": "Motivo"
+      },
+      "lot_id": {
+        "type": "integer",
+        "title": "Lote (id)"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "adjust_stock"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-edit"
+}

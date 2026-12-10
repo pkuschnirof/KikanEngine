@@ -1,0 +1,46 @@
+{
+  "slug": "capa_open",
+  "name_i18n": {
+    "es": "Abrir CAPA",
+    "en": "Open CAPA",
+    "pt": "Open CAPA",
+    "fr": "Open CAPA",
+    "ja": "Open CAPA",
+    "zh": "Open CAPA",
+    "hi": "Open CAPA",
+    "ar": "Open CAPA",
+    "de": "Open CAPA",
+    "it": "Open CAPA"
+  },
+  "description_i18n": {
+    "es": "Abrir CAPA",
+    "en": "Open CAPA",
+    "pt": "Open CAPA",
+    "fr": "Open CAPA",
+    "ja": "Open CAPA",
+    "zh": "Open CAPA",
+    "hi": "Open CAPA",
+    "ar": "Open CAPA",
+    "de": "Open CAPA",
+    "it": "Open CAPA"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "quality"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "init_pipeline",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-clipboard-list"
+}

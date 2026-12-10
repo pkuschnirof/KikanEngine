@@ -1,0 +1,46 @@
+{
+  "slug": "conditional_inspection",
+  "name_i18n": {
+    "es": "Aprobar condicional",
+    "en": "Conditional approval",
+    "pt": "Conditional approval",
+    "fr": "Conditional approval",
+    "ja": "Conditional approval",
+    "zh": "Conditional approval",
+    "hi": "Conditional approval",
+    "ar": "Conditional approval",
+    "de": "Conditional approval",
+    "it": "Conditional approval"
+  },
+  "description_i18n": {
+    "es": "Aprobar condicional",
+    "en": "Conditional approval",
+    "pt": "Conditional approval",
+    "fr": "Conditional approval",
+    "ja": "Conditional approval",
+    "zh": "Conditional approval",
+    "hi": "Conditional approval",
+    "ar": "Conditional approval",
+    "de": "Conditional approval",
+    "it": "Conditional approval"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "quality"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-alert-circle"
+}

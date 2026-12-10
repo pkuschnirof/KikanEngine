@@ -1,0 +1,21 @@
+{
+  "name": "@yujin-erp/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Yujin ERP API - motor kawa/sazanami declarativo (Node), portado de crm_desa.",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "multer": "^2.3.0",
+    "mysql2": "^3.11.0"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "scan_qr_single",
+  "version": 1,
+  "name_i18n": {
+    "es": "Escanear QR",
+    "en": "Scan QR",
+    "pt": "Scan QR",
+    "fr": "Scan QR",
+    "ja": "Scan QR",
+    "zh": "Scan QR",
+    "hi": "Scan QR",
+    "ar": "Scan QR",
+    "de": "Scan QR",
+    "it": "Scan QR"
+  },
+  "description_i18n": {
+    "es": "Lee un codigo QR y lo guarda en el campo target.",
+    "en": "Reads one QR code and saves it to the target field.",
+    "pt": "Reads one QR code and saves it to the target field.",
+    "fr": "Reads one QR code and saves it to the target field.",
+    "ja": "Reads one QR code and saves it to the target field.",
+    "zh": "Reads one QR code and saves it to the target field.",
+    "hi": "Reads one QR code and saves it to the target field.",
+    "ar": "Reads one QR code and saves it to the target field.",
+    "de": "Reads one QR code and saves it to the target field.",
+    "it": "Reads one QR code and saves it to the target field."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "scan_qr",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "target_field": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "qr",
+  "active": 1
+}

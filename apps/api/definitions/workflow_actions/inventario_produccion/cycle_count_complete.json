@@ -1,0 +1,46 @@
+{
+  "slug": "cycle_count_complete",
+  "name_i18n": {
+    "es": "Completar conteo ciclico",
+    "en": "Complete cycle count",
+    "pt": "Complete cycle count",
+    "fr": "Complete cycle count",
+    "ja": "Complete cycle count",
+    "zh": "Complete cycle count",
+    "hi": "Complete cycle count",
+    "ar": "Complete cycle count",
+    "de": "Complete cycle count",
+    "it": "Complete cycle count"
+  },
+  "description_i18n": {
+    "es": "Completar conteo ciclico",
+    "en": "Complete cycle count",
+    "pt": "Complete cycle count",
+    "fr": "Complete cycle count",
+    "ja": "Complete cycle count",
+    "zh": "Complete cycle count",
+    "hi": "Complete cycle count",
+    "ar": "Complete cycle count",
+    "de": "Complete cycle count",
+    "it": "Complete cycle count"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-check"
+}

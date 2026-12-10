@@ -1,0 +1,59 @@
+{
+  "slug": "mrp_alert",
+  "name_i18n": {
+    "es": "Alerta MRP",
+    "en": "MRP alert",
+    "pt": "MRP alert",
+    "fr": "MRP alert",
+    "ja": "MRP alert",
+    "zh": "MRP alert",
+    "hi": "MRP alert",
+    "ar": "MRP alert",
+    "de": "MRP alert",
+    "it": "MRP alert"
+  },
+  "description_i18n": {
+    "es": "Alerta MRP",
+    "en": "MRP alert",
+    "pt": "MRP alert",
+    "fr": "MRP alert",
+    "ja": "MRP alert",
+    "zh": "MRP alert",
+    "hi": "MRP alert",
+    "ar": "MRP alert",
+    "de": "MRP alert",
+    "it": "MRP alert"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "integer",
+        "title": "Producto (id)"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "mrp_alert"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-bell"
+}

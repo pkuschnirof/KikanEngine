@@ -1,0 +1,58 @@
+{
+  "slug": "venta",
+  "domain": "crm",
+  "module": "venta",
+  "entity_slug": "pipeline_runs",
+  "surface": "desktop",
+  "industry_tags": ["crm", "sales"],
+  "complexity": "advanced",
+  "icon": "icon-cart",
+  "kanji": "売",
+  "name_i18n": { "es": "Venta", "en": "Sale" },
+  "description_i18n": { "es": "Ciclo de venta: el Vendedor arma el pedido (cliente + productos, precio de la lista vigente); si supera el limite de credito del cliente o la tolerancia de descuento, el Gerente Comercial aprueba desde su cola; se confirma, el Coordinador coordina la entrega y se cierra como entregado.", "en": "Sale lifecycle: the rep builds the order (customer + products, price from the active list); if it exceeds the customer credit limit or the discount tolerance, the Sales Manager approves from the queue; then confirm, the coordinator schedules delivery and it closes as delivered." },
+  "stages": [
+    { "slug": "borrador", "stage_type": "active", "sort_order": 1, "color": "#888480", "name_i18n": { "es": "Borrador", "en": "Draft" } },
+    { "slug": "aprobacion_credito", "stage_type": "active", "sort_order": 2, "color": "#5A66E8", "name_i18n": { "es": "Aprobacion de credito", "en": "Credit approval" } },
+    { "slug": "confirmado", "stage_type": "active", "sort_order": 3, "color": "#c8a24a", "name_i18n": { "es": "Confirmado", "en": "Confirmed" } },
+    { "slug": "entregado", "stage_type": "won", "sort_order": 4, "color": "#0F6E66", "name_i18n": { "es": "Entregado", "en": "Delivered" } }
+  ],
+  "tasks": [
+    { "key": "armar_pedido", "stage_slug": "borrador", "sort_order": 1, "required": true, "assign_mode": "profile", "assigned_profile": "vendedor",
+      "exec_view": "form", "validator": "validate_crm_order",
+      "name_i18n": { "es": "Armar el pedido (cliente y productos)", "en": "Build the order (customer and products)" },
+      "fields": [
+        { "key": "customer_id", "type": "select", "required": true, "source": "crm_customers", "label_i18n": { "es": "Cliente", "en": "Customer" } },
+        { "key": "product_id", "type": "select", "required": true, "source": "products", "label_i18n": { "es": "Producto", "en": "Product" } },
+        { "key": "qty", "type": "number", "required": true, "label_i18n": { "es": "Cantidad", "en": "Quantity" } },
+        { "key": "unit_price", "type": "number", "required": false, "label_i18n": { "es": "Precio unitario (si no hay lista de precios)", "en": "Unit price (if no price list)" } },
+        { "key": "discount_pct", "type": "number", "required": false, "default": 0, "label_i18n": { "es": "Descuento (%)", "en": "Discount (%)" } }
+      ] },
+    { "key": "coordinar_entrega", "stage_slug": "confirmado", "sort_order": 1, "required": true, "assign_mode": "profile", "assigned_profile": "coordinador_comercial",
+      "exec_view": "form", "validator": "validate_task",
+      "name_i18n": { "es": "Coordinar la entrega", "en": "Coordinate delivery" } }
+  ],
+  "workflow_actions": [
+    { "phase_key": "borrador", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 5,
+      "config_json": { "plugin": "crm_create_order", "customer_id": "{run.customer_id}", "product_id": "{run.product_id}", "qty": "{run.qty}", "unit_price": "{run.unit_price}", "discount_pct": "{run.discount_pct}", "price_list": "minorista", "max_discount_pct": 15 } },
+    { "phase_key": "borrador", "event": "on_complete", "action_type": "condition", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "if": "run.needs_approval == 1", "then_advance_to": "aprobacion_credito", "else_advance_to": "confirmado" } },
+    { "phase_key": "aprobacion_credito", "event": "on_enter", "action_type": "slack_approval", "assign_mode": "profile", "execution_order": 10,
+      "config_json": { "approvers_profile": "gerente_comercial", "template_slug": "aprobacion_credito_venta", "approval_view": "crm_order_credit" } },
+    { "phase_key": "confirmado", "event": "on_enter", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 5,
+      "config_json": { "plugin": "crm_confirm_order", "order_id": "{run.order_id}" } },
+    { "phase_key": "entregado", "event": "on_enter", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 5,
+      "config_json": { "plugin": "crm_close_order", "order_id": "{run.order_id}" } },
+    { "phase_key": "entregado", "event": "on_enter", "action_type": "slack_notify", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "channel": "inbox", "template_slug": "venta_entregada", "body": "Venta entregada" } }
+  ],
+  "required_entities": ["pipeline_runs", "crm_customers", "crm_orders", "crm_order_items", "products"],
+  "profiles": [
+    { "slug": "vendedor", "name_i18n": { "es": "Vendedor", "en": "Sales rep" }, "location_scope": "global",
+      "permissions": [ { "entity": "crm_orders", "verbs": ["create", "read", "update"] }, { "entity": "pipeline_runs", "verbs": ["create", "read", "update", "advance_stage"] } ] },
+    { "slug": "coordinador_comercial", "name_i18n": { "es": "Coordinador Comercial", "en": "Sales Coordinator" }, "location_scope": "global",
+      "permissions": [ { "entity": "crm_orders", "verbs": ["read", "update"] }, { "entity": "pipeline_runs", "verbs": ["read", "update", "advance_stage"] } ] },
+    { "slug": "gerente_comercial", "name_i18n": { "es": "Gerente Comercial", "en": "Sales Manager" }, "location_scope": "global",
+      "permissions": [ { "entity": "pipeline_runs", "verbs": ["read", "update", "approve"] }, { "entity": "crm_orders", "verbs": ["read", "approve"] } ] }
+  ],
+  "recommended_dashboards": ["crm"]
+}

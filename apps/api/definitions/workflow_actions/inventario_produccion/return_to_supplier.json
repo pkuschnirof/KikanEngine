@@ -1,0 +1,46 @@
+{
+  "slug": "return_to_supplier",
+  "name_i18n": {
+    "es": "Devolver al proveedor",
+    "en": "Return to supplier",
+    "pt": "Return to supplier",
+    "fr": "Return to supplier",
+    "ja": "Return to supplier",
+    "zh": "Return to supplier",
+    "hi": "Return to supplier",
+    "ar": "Return to supplier",
+    "de": "Return to supplier",
+    "it": "Return to supplier"
+  },
+  "description_i18n": {
+    "es": "Devolver al proveedor",
+    "en": "Return to supplier",
+    "pt": "Return to supplier",
+    "fr": "Return to supplier",
+    "ja": "Return to supplier",
+    "zh": "Return to supplier",
+    "hi": "Return to supplier",
+    "ar": "Return to supplier",
+    "de": "Return to supplier",
+    "it": "Return to supplier"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-arrow-up-circle"
+}

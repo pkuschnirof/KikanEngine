@@ -1,0 +1,59 @@
+{
+  "slug": "navigate_to_gps_address",
+  "version": 1,
+  "name_i18n": {
+    "es": "Navegar a direccion",
+    "en": "Navigate to address",
+    "pt": "Navigate to address",
+    "fr": "Navigate to address",
+    "ja": "Navigate to address",
+    "zh": "Navigate to address",
+    "hi": "Navigate to address",
+    "ar": "Navigate to address",
+    "de": "Navigate to address",
+    "it": "Navigate to address"
+  },
+  "description_i18n": {
+    "es": "Abre la app de mapas con la direccion provista.",
+    "en": "Opens the map app with the given address.",
+    "pt": "Opens the map app with the given address.",
+    "fr": "Opens the map app with the given address.",
+    "ja": "Opens the map app with the given address.",
+    "zh": "Opens the map app with the given address.",
+    "hi": "Opens the map app with the given address.",
+    "ar": "Opens the map app with the given address.",
+    "de": "Opens the map app with the given address.",
+    "it": "Opens the map app with the given address."
+  },
+  "sector_tags": [
+    "logistics",
+    "field_service"
+  ],
+  "country_tags": [],
+  "action_type": "navigate_to",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "address": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "address"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "map",
+  "active": 1
+}

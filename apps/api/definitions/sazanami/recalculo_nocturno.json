@@ -1,0 +1,14 @@
+{
+  "slug": "recalculo_nocturno",
+  "name_i18n": { "es": "Recalculo nocturno de inventario", "en": "Nightly inventory recompute" },
+  "description_i18n": { "es": "Cada noche rearma la foto de stock sumando de cero los asientos firmados; si la foto se despego del libro, gana el libro y queda anotada la diferencia.", "en": "Each night rebuilds the stock snapshot by summing signed movements from zero; if the snapshot diverged from the ledger, the ledger wins and the delta is logged." },
+  "industry_tags": ["manufacturing"],
+  "trigger_type": "schedule_cron",
+  "trigger_config_json": { "cron_expr": "0 2 * * *" },
+  "chain_json": [
+    { "action_type": "plugin", "config_template": { "plugin": "inventory_snapshot" }, "on_failure": "abort", "retry_policy": { "max_attempts": 2, "backoff_sec": 5, "mode": "exp" } }
+  ],
+  "icon_slug": "moon-half",
+  "version": 1,
+  "active": true
+}

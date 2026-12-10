@@ -1,0 +1,7 @@
+{
+  "slug": "aviso_renovacion_2027",
+  "title": "Aviso de renovacion 2027",
+  "subject": "Renova tu membresia 2027",
+  "body": "Hola {name}! Ya podes renovar tu membresia para el 2027. Si confirmas antes del vencimiento accedes a 10% de descuento de contado o 3 cuotas sin interes, y mantenes el 100% de tu antiguedad. Responde este mensaje con SI para renovar o contanos si tenes alguna duda, te ayudamos enseguida.",
+  "template": { "name": "demo_crm_renovacion_2027", "language": "es_AR" }
+}

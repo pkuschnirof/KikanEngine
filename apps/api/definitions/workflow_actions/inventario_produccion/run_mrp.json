@@ -1,0 +1,46 @@
+{
+  "slug": "run_mrp",
+  "name_i18n": {
+    "es": "Correr MRP",
+    "en": "Run MRP",
+    "pt": "Run MRP",
+    "fr": "Run MRP",
+    "ja": "Run MRP",
+    "zh": "Run MRP",
+    "hi": "Run MRP",
+    "ar": "Run MRP",
+    "de": "Run MRP",
+    "it": "Run MRP"
+  },
+  "description_i18n": {
+    "es": "Correr MRP",
+    "en": "Run MRP",
+    "pt": "Run MRP",
+    "fr": "Run MRP",
+    "ja": "Run MRP",
+    "zh": "Run MRP",
+    "hi": "Run MRP",
+    "ar": "Run MRP",
+    "de": "Run MRP",
+    "it": "Run MRP"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-cpu"
+}

@@ -1,0 +1,7 @@
+{
+  "slug": "descuento_temporada",
+  "title": "Descuento de temporada",
+  "subject": "Un beneficio exclusivo para vos",
+  "body": "Hola {name}! Por tiempo limitado tenes un descuento especial en tu proxima compra. Responde a este mensaje si queres que te reservemos el beneficio y coordinemos la entrega.",
+  "template": { "name": "promo_descuento_temporada", "language": "es_AR" }
+}

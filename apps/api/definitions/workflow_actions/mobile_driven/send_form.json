@@ -1,0 +1,70 @@
+{
+  "slug": "send_form",
+  "version": 1,
+  "name_i18n": {
+    "es": "Enviar formulario",
+    "en": "Send form",
+    "pt": "Enviar formulario",
+    "fr": "Envoyer formulaire",
+    "ja": "フォーム送信",
+    "zh": "发送表单",
+    "hi": "फ़ॉर्म भेजें",
+    "ar": "إرسال النموذج",
+    "de": "Formular senden",
+    "it": "Invia modulo"
+  },
+  "description_i18n": {
+    "es": "Envia un link al form_template indicado al destinatario (email/SMS/WhatsApp). El user externo lo completa y la respuesta queda en form_responses.",
+    "en": "Sends a link to the indicated form_template to the recipient (email/SMS/WhatsApp). The external user fills it and the response lands in form_responses.",
+    "pt": "Envia um link do formulario ao destinatario.",
+    "fr": "Envoie un lien du formulaire au destinataire.",
+    "ja": "受信者にフォームへのリンクを送信。",
+    "zh": "向收件人发送表单链接。",
+    "hi": "प्राप्तकर्ता को फॉर्म लिंक भेजें।",
+    "ar": "إرسال رابط النموذج إلى المستلم.",
+    "de": "Sendet dem Empfaenger einen Formular-Link.",
+    "it": "Invia un link del modulo al destinatario."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "send_form",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "form_slug": { "type": "string" },
+      "recipient_resolver": {
+        "type": "string",
+        "enum": [
+          "deal.contact_email",
+          "deal.company_email",
+          "task.proveedor.email",
+          "task.assigned_user.email",
+          "deal.advisor.email",
+          "static",
+          "config"
+        ]
+      },
+      "static_address": { "type": "string" },
+      "channel": {
+        "type": "string",
+        "enum": ["email", "sms", "whatsapp"],
+        "default": "email"
+      },
+      "subject_i18n_key": { "type": "string" },
+      "body_i18n_key": { "type": "string" }
+    },
+    "required": ["form_slug", "recipient_resolver"]
+  },
+  "config_template_json": {
+    "channel": "email",
+    "recipient_resolver": "deal.contact_email"
+  },
+  "supported_phases": ["any"],
+  "supported_tasks": ["any"],
+  "default_event": "on_enter",
+  "assign_mode_default": "automatic",
+  "icon_slug": "envelope-letter",
+  "active": 1
+}

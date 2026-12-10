@@ -1,0 +1,46 @@
+{
+  "slug": "return_from_customer",
+  "name_i18n": {
+    "es": "Devolucion de cliente",
+    "en": "Return from customer",
+    "pt": "Return from customer",
+    "fr": "Return from customer",
+    "ja": "Return from customer",
+    "zh": "Return from customer",
+    "hi": "Return from customer",
+    "ar": "Return from customer",
+    "de": "Return from customer",
+    "it": "Return from customer"
+  },
+  "description_i18n": {
+    "es": "Devolucion de cliente",
+    "en": "Return from customer",
+    "pt": "Return from customer",
+    "fr": "Return from customer",
+    "ja": "Return from customer",
+    "zh": "Return from customer",
+    "hi": "Return from customer",
+    "ar": "Return from customer",
+    "de": "Return from customer",
+    "it": "Return from customer"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-rotate-ccw"
+}

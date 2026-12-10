@@ -1,0 +1,21 @@
+{
+  "slug": "crm_confirm_order",
+  "name_i18n": { "es": "Confirmar pedido de venta", "en": "Confirm sales order" },
+  "description_i18n": { "es": "Confirma el pedido de venta (borrador -> confirmado). Lee el id del pedido del contexto.", "en": "Confirms the sales order (draft -> confirmed). Reads the order id from the context." },
+  "sector_tags": ["crm", "sales"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "order_id": { "type": "integer", "title": "Pedido (id)" }
+    }
+  },
+  "config_template_json": { "plugin": "crm_confirm_order", "order_id": "{run.order_id}" },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_enter",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-check"
+}

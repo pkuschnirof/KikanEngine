@@ -1,0 +1,21 @@
+{
+  "slug": "crm_close_order",
+  "name_i18n": { "es": "Cerrar pedido (entregado)", "en": "Close order (delivered)" },
+  "description_i18n": { "es": "Cierra el pedido de venta como entregado (confirmado -> entregado). Lee el id del pedido del contexto.", "en": "Closes the sales order as delivered (confirmed -> delivered). Reads the order id from the context." },
+  "sector_tags": ["crm", "sales"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "order_id": { "type": "integer", "title": "Pedido (id)" }
+    }
+  },
+  "config_template_json": { "plugin": "crm_close_order", "order_id": "{run.order_id}" },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_enter",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-truck"
+}

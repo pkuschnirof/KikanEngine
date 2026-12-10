@@ -1,0 +1,14 @@
+{
+  "slug": "satisfaccion_renovacion_2027",
+  "title": "Encuesta de satisfaccion - renovacion 2027",
+  "subject": "Tu opinion nos ayuda a mejorar",
+  "body": "Hola {name}! Antes de tu renovacion 2027 nos gustaria conocer tu opinion sobre la prestacion. Responde con 5 numeros del 1 (muy insatisfecho) al 5 (muy satisfecho), separados por coma, en este orden: 1) Atencion del personal 2) Instalaciones y equipamiento 3) Variedad de horarios y clases 4) Relacion precio-beneficio de tu plan 5) Que tan probable es que nos recomiendes. Ejemplo: 5,4,5,3,5. Gracias por tu tiempo!",
+  "template": { "name": "demo_crm_encuesta_renovacion_2027", "language": "es_AR" },
+  "survey_points": [
+    { "key": "atencion_personal", "label": "Atencion del personal" },
+    { "key": "instalaciones", "label": "Instalaciones y equipamiento" },
+    { "key": "horarios_clases", "label": "Variedad de horarios y clases" },
+    { "key": "precio_beneficio", "label": "Relacion precio-beneficio del plan" },
+    { "key": "recomendacion", "label": "Probabilidad de recomendarnos" }
+  ]
+}

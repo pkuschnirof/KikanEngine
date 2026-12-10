@@ -1,0 +1,46 @@
+{
+  "slug": "adjust_stock_batch",
+  "name_i18n": {
+    "es": "Ajuste stock en lote",
+    "en": "Adjust stock batch",
+    "pt": "Adjust stock batch",
+    "fr": "Adjust stock batch",
+    "ja": "Adjust stock batch",
+    "zh": "Adjust stock batch",
+    "hi": "Adjust stock batch",
+    "ar": "Adjust stock batch",
+    "de": "Adjust stock batch",
+    "it": "Adjust stock batch"
+  },
+  "description_i18n": {
+    "es": "Ajuste stock en lote",
+    "en": "Adjust stock batch",
+    "pt": "Adjust stock batch",
+    "fr": "Adjust stock batch",
+    "ja": "Adjust stock batch",
+    "zh": "Adjust stock batch",
+    "hi": "Adjust stock batch",
+    "ar": "Adjust stock batch",
+    "de": "Adjust stock batch",
+    "it": "Adjust stock batch"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-list"
+}

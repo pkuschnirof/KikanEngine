@@ -1,0 +1,7 @@
+{
+  "slug": "aviso_renovacion_anual",
+  "title": "Aviso de renovacion anual",
+  "subject": "Tu renovacion anual esta cerca",
+  "body": "Hola {name}! Tu membresia vence pronto. Si renovas antes del vencimiento accedes a 10% de descuento de contado o 3 cuotas sin interes, y mantenes el 100% de tu antiguedad. Responde este mensaje para renovar o si tenes alguna duda, te ayudamos enseguida.",
+  "template": { "name": "demo_crm_renovacion_anual", "language": "es_AR" }
+}

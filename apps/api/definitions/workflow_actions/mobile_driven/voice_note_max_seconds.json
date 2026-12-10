@@ -1,0 +1,59 @@
+{
+  "slug": "voice_note_max_seconds",
+  "version": 1,
+  "name_i18n": {
+    "es": "Nota de voz max segundos",
+    "en": "Voice note max seconds",
+    "pt": "Voice note max seconds",
+    "fr": "Voice note max seconds",
+    "ja": "Voice note max seconds",
+    "zh": "Voice note max seconds",
+    "hi": "Voice note max seconds",
+    "ar": "Voice note max seconds",
+    "de": "Voice note max seconds",
+    "it": "Voice note max seconds"
+  },
+  "description_i18n": {
+    "es": "Limita la duracion de la grabacion.",
+    "en": "Caps the recording duration.",
+    "pt": "Caps the recording duration.",
+    "fr": "Caps the recording duration.",
+    "ja": "Caps the recording duration.",
+    "zh": "Caps the recording duration.",
+    "hi": "Caps the recording duration.",
+    "ar": "Caps the recording duration.",
+    "de": "Caps the recording duration.",
+    "it": "Caps the recording duration."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "voice_note",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "max_seconds": {
+        "type": "integer"
+      },
+      "target_field": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "max_seconds",
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "mic",
+  "active": 1
+}

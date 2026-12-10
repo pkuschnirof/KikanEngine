@@ -1,0 +1,58 @@
+{
+  "slug": "upload_video_single",
+  "version": 1,
+  "name_i18n": {
+    "es": "Subir video",
+    "en": "Upload video",
+    "pt": "Upload video",
+    "fr": "Upload video",
+    "ja": "Upload video",
+    "zh": "Upload video",
+    "hi": "Upload video",
+    "ar": "Upload video",
+    "de": "Upload video",
+    "it": "Upload video"
+  },
+  "description_i18n": {
+    "es": "Graba o selecciona un video y lo sube a S3.",
+    "en": "Records or picks a video and uploads it to S3.",
+    "pt": "Records or picks a video and uploads it to S3.",
+    "fr": "Records or picks a video and uploads it to S3.",
+    "ja": "Records or picks a video and uploads it to S3.",
+    "zh": "Records or picks a video and uploads it to S3.",
+    "hi": "Records or picks a video and uploads it to S3.",
+    "ar": "Records or picks a video and uploads it to S3.",
+    "de": "Records or picks a video and uploads it to S3.",
+    "it": "Records or picks a video and uploads it to S3."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "upload_video",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "max_size_mb": {
+        "type": "number"
+      },
+      "target_field": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "video",
+  "active": 1
+}

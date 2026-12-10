@@ -1,0 +1,7 @@
+{
+  "slug": "satisfaccion",
+  "title": "Encuesta de satisfaccion",
+  "subject": "Tu opinion nos importa",
+  "body": "Hola {name}! Queremos conocer tu experiencia. En una escala del 1 al 5, como calificarias nuestra atencion? Responde a este mensaje con tu puntaje y, si queres, un comentario. Gracias por ayudarnos a mejorar.",
+  "template": { "name": "encuesta_satisfaccion", "language": "es_AR" }
+}

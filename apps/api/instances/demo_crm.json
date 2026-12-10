@@ -1,0 +1,19 @@
+{
+  "client_slug": "demo_crm",
+  "display_name": "Demo CRM",
+  "vertical": "crm",
+  "environment": "uat",
+  "enabled_modules": [
+    "mensajeria",
+    "sistema"
+  ],
+  "brand": {
+    "name": "Demo CRM",
+    "primary": "#3b7ea1",
+    "bg": "#141414"
+  },
+  "channels": [
+    "whatsapp",
+    "email"
+  ]
+}

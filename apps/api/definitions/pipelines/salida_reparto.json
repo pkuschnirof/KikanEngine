@@ -1,0 +1,36 @@
+{
+  "slug": "salida_reparto",
+  "module": "stock",
+  "entity_slug": "pipeline_runs",
+  "surface": "mobile",
+  "industry_tags": ["manufacturing", "logistics"],
+  "complexity": "basic",
+  "icon": "icon-truck",
+  "kanji": "配",
+  "name_i18n": { "es": "Salida de producto terminado a reparto", "en": "Finished goods to dispatch" },
+  "description_i18n": { "es": "El Encargado de Reparto escanea el producto terminado que sale y firma el remito; genera asiento de salida.", "en": "Dispatch manager scans outgoing finished goods and signs the delivery note; emits an outbound movement." },
+  "stages": [
+    { "slug": "preparado", "stage_type": "active", "sort_order": 1, "color": "#c8a24a", "name_i18n": { "es": "Preparado", "en": "Prepared" } },
+    { "slug": "despachado", "stage_type": "won", "sort_order": 2, "color": "#0F6E66", "name_i18n": { "es": "Despachado", "en": "Dispatched" } }
+  ],
+  "tasks": [
+    { "key": "escanear_pt", "stage_slug": "preparado", "sort_order": 1, "required": true, "assign_mode": "profile", "mobile_action_type": "scan_barcode",
+      "exec_view": "scan", "validator": "validate_task",
+      "name_i18n": { "es": "Escanear cada producto que sale", "en": "Scan each outgoing product" },
+      "validate": { "required_fields": ["code"] },
+      "guards": ["opposition"], "guard_config": { "location_kind": "reparto" } },
+    { "key": "firmar_remito", "stage_slug": "preparado", "sort_order": 2, "required": true, "assign_mode": "profile", "mobile_action_type": "capture_signature",
+      "exec_view": "sign", "validator": "validate_task",
+      "name_i18n": { "es": "Firmar el remito", "en": "Sign the delivery note" } }
+  ],
+  "workflow_actions": [
+    { "phase_key": "preparado", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "transfer_stock_w2w", "product_id": "{run.product_id}", "from_kind": "fabrica", "to_kind": "reparto", "qty": "{run.qty}", "lot_id": "{run.lot_id}" } }
+  ],
+  "required_entities": ["pipeline_runs", "inventory", "stock_movements"],
+  "profiles": [
+    { "slug": "encargado_reparto", "name_i18n": { "es": "Encargado de Reparto", "en": "Dispatch Manager" }, "location_scope": "reparto",
+      "permissions": [ { "entity": "stock_movements", "verbs": ["create", "read"] }, { "entity": "pipeline_runs", "verbs": ["create", "read", "update", "advance_stage"] } ] }
+  ],
+  "recommended_dashboards": ["reparto"]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "yujin-kikan",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Yujin Kikan -- motor generico ERP/CRM. Modelo declarativo kawa/sazanami (portado de crm_desa a Node) para Google Cloud. Una instancia por cliente, mismo codigo. Monorepo.",
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "apps/mobile",
+    "packages/branding"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace apps/api run dev",
+    "test": "npm --workspace apps/api test",
+    "test:web": "npm --workspace apps/web test",
+    "test:mobile": "npm --workspace apps/mobile test",
+    "test:all": "npm --workspace apps/api test && npm --workspace apps/web test && npm --workspace apps/mobile test",
+    "build:web": "npm --workspace apps/web run build",
+    "build:mobile": "npm --workspace apps/mobile run build",
+    "db:schema": "echo Ejecutar db/migrations/*.sql sobre MariaDB en orden",
+    "db:backup": "bash scripts/db/backup.sh",
+    "db:restore": "bash scripts/db/restore.sh",
+    "start:supervised": "node scripts/supervisor.mjs",
+    "lint": "eslint apps",
+    "prepare": "node scripts/git-hooks/install.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "eslint": "^9.13.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "globals": "^15.11.0"
+  }
+}

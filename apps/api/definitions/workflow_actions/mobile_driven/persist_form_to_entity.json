@@ -1,0 +1,48 @@
+{
+  "slug": "persist_form_to_entity",
+  "version": 1,
+  "name_i18n": {
+    "es": "Persistir formulario a entidad",
+    "en": "Persist form to entity",
+    "pt": "Persistir formulario a entidade",
+    "fr": "Persister formulaire vers entite",
+    "ja": "フォームをエンティティに保存",
+    "zh": "将表单持久化到实体",
+    "hi": "फॉर्म को इकाई में सहेजें",
+    "ar": "حفظ النموذج إلى الكيان",
+    "de": "Formular in Entitaet speichern",
+    "it": "Salva modulo in entita"
+  },
+  "description_i18n": {
+    "es": "Toma una respuesta de form_template y la inserta/actualiza en la entidad declarada por entity_slug, correlacionando field.key con columna de tabla.",
+    "en": "Takes a form_template response and inserts/updates it into the declared entity_slug, mapping field.key to table column.",
+    "pt": "Insere/atualiza resposta na entidade declarada.",
+    "fr": "Insere/met a jour la reponse dans l'entite declaree.",
+    "ja": "宣言されたエンティティに回答を挿入/更新。",
+    "zh": "将响应插入/更新到声明的实体。",
+    "hi": "घोषित इकाई में प्रतिक्रिया डालें/अपडेट करें।",
+    "ar": "إدراج/تحديث الإجابة في الكيان المعلن.",
+    "de": "Antwort in deklarierte Entitaet einfuegen/aktualisieren.",
+    "it": "Inserisce/aggiorna la risposta nell'entita dichiarata."
+  },
+  "sector_tags": ["all"],
+  "country_tags": [],
+  "action_type": "persist_form_to_entity",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "response_id":  { "type": "string" },
+      "entity_slug":  { "type": "string" },
+      "mode":         { "type": "string", "enum": ["insert", "update", "upsert"], "default": "insert" },
+      "match_keys":   { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["entity_slug"]
+  },
+  "config_template_json": { "mode": "insert" },
+  "supported_phases": ["any"],
+  "supported_tasks":  ["any"],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "document-page",
+  "active": 1
+}

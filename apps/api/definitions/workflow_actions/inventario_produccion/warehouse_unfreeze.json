@@ -1,0 +1,64 @@
+{
+  "slug": "warehouse_unfreeze",
+  "name_i18n": {
+    "es": "Desfreezar almacen",
+    "en": "Unfreeze warehouse",
+    "pt": "Unfreeze warehouse",
+    "fr": "Unfreeze warehouse",
+    "ja": "Unfreeze warehouse",
+    "zh": "Unfreeze warehouse",
+    "hi": "Unfreeze warehouse",
+    "ar": "Unfreeze warehouse",
+    "de": "Unfreeze warehouse",
+    "it": "Unfreeze warehouse"
+  },
+  "description_i18n": {
+    "es": "Desfreezar almacen",
+    "en": "Unfreeze warehouse",
+    "pt": "Unfreeze warehouse",
+    "fr": "Unfreeze warehouse",
+    "ja": "Unfreeze warehouse",
+    "zh": "Unfreeze warehouse",
+    "hi": "Unfreeze warehouse",
+    "ar": "Unfreeze warehouse",
+    "de": "Unfreeze warehouse",
+    "it": "Unfreeze warehouse"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "location_kind"
+    ],
+    "properties": {
+      "location_kind": {
+        "type": "string",
+        "title": "Ubicacion",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ]
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "warehouse_unfreeze"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-play-circle"
+}

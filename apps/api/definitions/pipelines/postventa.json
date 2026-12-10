@@ -1,0 +1,63 @@
+{
+  "slug": "postventa",
+  "domain": "crm",
+  "module": "postventa",
+  "entity_slug": "pipeline_runs",
+  "surface": "desktop",
+  "industry_tags": ["crm", "service"],
+  "complexity": "intermediate",
+  "icon": "icon-lifebuoy",
+  "kanji": "応",
+  "name_i18n": { "es": "Postventa", "en": "After-sales" },
+  "description_i18n": { "es": "Gestion de reclamos, garantias, devoluciones y consultas: el Coordinador registra el caso; si implica reembolso o es una devolucion, el Gerente Comercial aprueba desde su cola; luego se resuelve y se cierra.", "en": "Claims, warranty, returns and inquiries: the coordinator logs the case; if it involves a refund or is a return, the Sales Manager approves from the queue; then it is resolved and closed." },
+  "stages": [
+    { "slug": "registrado", "stage_type": "active", "sort_order": 1, "color": "#888480", "name_i18n": { "es": "Registrado", "en": "Logged" } },
+    { "slug": "aprobacion", "stage_type": "active", "sort_order": 2, "color": "#5A66E8", "name_i18n": { "es": "Aprobacion", "en": "Approval" } },
+    { "slug": "resolucion", "stage_type": "active", "sort_order": 3, "color": "#c8a24a", "name_i18n": { "es": "Resolucion", "en": "Resolution" } },
+    { "slug": "cerrado", "stage_type": "won", "sort_order": 4, "color": "#0F6E66", "name_i18n": { "es": "Cerrado", "en": "Closed" } }
+  ],
+  "tasks": [
+    { "key": "registrar_caso", "stage_slug": "registrado", "sort_order": 1, "required": true, "assign_mode": "profile", "assigned_profile": "coordinador_comercial",
+      "exec_view": "form", "validator": "validate_crm_case",
+      "name_i18n": { "es": "Registrar el caso", "en": "Log the case" },
+      "fields": [
+        { "key": "customer_id", "type": "select", "required": true, "source": "crm_customers", "label_i18n": { "es": "Cliente", "en": "Customer" } },
+        { "key": "case_type", "type": "select", "required": true, "label_i18n": { "es": "Tipo de caso", "en": "Case type" },
+          "options": [
+            { "value": "reclamo", "label_i18n": { "es": "Reclamo", "en": "Claim" } },
+            { "value": "garantia", "label_i18n": { "es": "Garantia", "en": "Warranty" } },
+            { "value": "devolucion", "label_i18n": { "es": "Devolucion", "en": "Return" } },
+            { "value": "consulta", "label_i18n": { "es": "Consulta", "en": "Inquiry" } }
+          ] },
+        { "key": "refund_amount", "type": "number", "required": false, "default": 0, "label_i18n": { "es": "Monto de reembolso", "en": "Refund amount" } },
+        { "key": "description", "type": "text", "required": true, "label_i18n": { "es": "Descripcion", "en": "Description" } }
+      ] },
+    { "key": "resolver_caso", "stage_slug": "resolucion", "sort_order": 1, "required": true, "assign_mode": "profile", "assigned_profile": "coordinador_comercial",
+      "exec_view": "form", "validator": "validate_task",
+      "name_i18n": { "es": "Resolver el caso", "en": "Resolve the case" },
+      "fields": [
+        { "key": "resolution", "type": "text", "required": true, "label_i18n": { "es": "Resolucion", "en": "Resolution" } }
+      ],
+      "validate": { "required_fields": ["resolution"] } }
+  ],
+  "workflow_actions": [
+    { "phase_key": "registrado", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 5,
+      "config_json": { "plugin": "crm_open_case", "customer_id": "{run.customer_id}", "case_type": "{run.case_type}", "refund_amount": "{run.refund_amount}", "description": "{run.description}", "order_id": "{run.order_id}", "max_refund_auto": 0 } },
+    { "phase_key": "registrado", "event": "on_complete", "action_type": "condition", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "if": "run.needs_approval == 1", "then_advance_to": "aprobacion", "else_advance_to": "resolucion" } },
+    { "phase_key": "aprobacion", "event": "on_enter", "action_type": "slack_approval", "assign_mode": "profile", "execution_order": 10,
+      "config_json": { "approvers_profile": "gerente_comercial", "template_slug": "aprobacion_caso_postventa", "approval_view": "crm_case_resolution" } },
+    { "phase_key": "resolucion", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 5,
+      "config_json": { "plugin": "crm_resolve_case", "case_id": "{run.case_id}", "resolution": "{run.resolution}" } },
+    { "phase_key": "cerrado", "event": "on_enter", "action_type": "slack_notify", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "channel": "inbox", "template_slug": "caso_cerrado", "body": "Caso de postventa cerrado" } }
+  ],
+  "required_entities": ["pipeline_runs", "crm_customers", "crm_cases"],
+  "profiles": [
+    { "slug": "coordinador_comercial", "name_i18n": { "es": "Coordinador Comercial", "en": "Sales Coordinator" }, "location_scope": "global",
+      "permissions": [ { "entity": "crm_cases", "verbs": ["create", "read", "update"] }, { "entity": "pipeline_runs", "verbs": ["create", "read", "update", "advance_stage"] } ] },
+    { "slug": "gerente_comercial", "name_i18n": { "es": "Gerente Comercial", "en": "Sales Manager" }, "location_scope": "global",
+      "permissions": [ { "entity": "pipeline_runs", "verbs": ["read", "update", "approve"] }, { "entity": "crm_cases", "verbs": ["read", "approve"] } ] }
+  ],
+  "recommended_dashboards": ["crm"]
+}

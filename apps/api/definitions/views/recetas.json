@@ -1,0 +1,25 @@
+{
+  "slug": "recetas",
+  "title_i18n": { "es": "Recetas", "en": "Recipes" },
+  "description_i18n": { "es": "Formula (BOM) de cada producto: producto de salida, rinde, cantidad de componentes y version vigente.", "en": "Recipe (BOM) per product: output product, yield, component count and active version." },
+  "domain": "erp",
+  "module": "fabricacion",
+  "base": "recipes",
+  "joins": [
+    { "alias": "out", "table": "products", "on": { "local": "output_product_id", "foreign": "id" }, "single": true },
+    { "alias": "comp", "table": "recipe_items", "on": { "local": "id", "foreign": "recipe_id" }, "single": false }
+  ],
+  "columns": [
+    { "key": "id", "source": "base", "agg": null, "label_i18n": { "es": "ID", "en": "ID" }, "type": "number" },
+    { "key": "output_product_id", "source": "base", "agg": null, "label_i18n": { "es": "Producto de salida (id)", "en": "Output product (id)" }, "type": "number" },
+    { "key": "name", "source": "base", "agg": null, "label_i18n": { "es": "Receta", "en": "Recipe" }, "type": "text" },
+    { "key": "yield_qty", "source": "base", "agg": null, "label_i18n": { "es": "Rinde", "en": "Yield" }, "type": "number" },
+    { "key": "version", "source": "base", "agg": null, "label_i18n": { "es": "Version", "en": "Version" }, "type": "number" },
+    { "key": "active_version", "source": "base", "agg": null, "label_i18n": { "es": "Version vigente", "en": "Active version" }, "type": "number" },
+    { "key": "name", "source": "out", "agg": null, "label_i18n": { "es": "Producto de salida", "en": "Output product" }, "type": "text" },
+    { "key": "code", "source": "out", "agg": null, "label_i18n": { "es": "Codigo", "en": "Code" }, "type": "text" },
+    { "key": "count", "source": "comp", "agg": "count", "label_i18n": { "es": "Componentes", "en": "Components" }, "type": "number" }
+  ],
+  "filters": [],
+  "sort": null
+}

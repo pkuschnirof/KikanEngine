@@ -1,0 +1,47 @@
+{
+  "slug": "validate_form_response",
+  "version": 1,
+  "name_i18n": {
+    "es": "Validar respuesta de formulario",
+    "en": "Validate form response",
+    "pt": "Validar resposta do formulario",
+    "fr": "Valider reponse formulaire",
+    "ja": "フォーム回答を検証",
+    "zh": "验证表单响应",
+    "hi": "फॉर्म प्रतिक्रिया मान्य करें",
+    "ar": "التحقق من إجابة النموذج",
+    "de": "Formular-Antwort validieren",
+    "it": "Valida risposta modulo"
+  },
+  "description_i18n": {
+    "es": "Valida una respuesta de form_template contra reglas declaradas en schema_json (regex, min/max, condicionales). Falla la action si la validacion no pasa.",
+    "en": "Validates a form_template response against schema_json rules (regex, min/max, conditional visibility). Fails the action when validation does not pass.",
+    "pt": "Valida resposta contra schema.",
+    "fr": "Valide reponse contre schema.",
+    "ja": "スキーマに対してレスポンスを検証。",
+    "zh": "针对架构验证响应。",
+    "hi": "स्कीमा के विरुद्ध प्रतिक्रिया मान्य करें।",
+    "ar": "التحقق من الإجابة وفق المخطط.",
+    "de": "Antwort gegen Schema validieren.",
+    "it": "Convalida risposta rispetto allo schema."
+  },
+  "sector_tags": ["all"],
+  "country_tags": [],
+  "action_type": "validate_form_response",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "form_slug":     { "type": "string" },
+      "response_id":   { "type": "string" },
+      "fail_on_error": { "type": "boolean", "default": true }
+    },
+    "required": ["form_slug"]
+  },
+  "config_template_json": { "fail_on_error": true },
+  "supported_phases": ["any"],
+  "supported_tasks":  ["any"],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "scroll-rolled",
+  "active": 1
+}

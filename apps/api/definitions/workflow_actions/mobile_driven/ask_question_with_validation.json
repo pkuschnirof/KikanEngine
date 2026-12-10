@@ -1,0 +1,62 @@
+{
+  "slug": "ask_question_with_validation",
+  "version": 1,
+  "name_i18n": {
+    "es": "Pregunta con validacion",
+    "en": "Validated question",
+    "pt": "Validated question",
+    "fr": "Validated question",
+    "ja": "Validated question",
+    "zh": "Validated question",
+    "hi": "Validated question",
+    "ar": "Validated question",
+    "de": "Validated question",
+    "it": "Validated question"
+  },
+  "description_i18n": {
+    "es": "Pregunta cuya respuesta debe matchear regex o pattern.",
+    "en": "Question whose answer must match a regex pattern.",
+    "pt": "Question whose answer must match a regex pattern.",
+    "fr": "Question whose answer must match a regex pattern.",
+    "ja": "Question whose answer must match a regex pattern.",
+    "zh": "Question whose answer must match a regex pattern.",
+    "hi": "Question whose answer must match a regex pattern.",
+    "ar": "Question whose answer must match a regex pattern.",
+    "de": "Question whose answer must match a regex pattern.",
+    "it": "Question whose answer must match a regex pattern."
+  },
+  "sector_tags": [
+    "all"
+  ],
+  "country_tags": [],
+  "action_type": "ask_question",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "question": {
+        "type": "string"
+      },
+      "validation_regex": {
+        "type": "string"
+      },
+      "error_message": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "question",
+      "validation_regex"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "question",
+  "active": 1
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@yujin-erp/mobile",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --import tsx --test test/login.test.js test/worklist.test.js test/approvals.test.js test/signature.test.js test/nac3-contract.test.js test/mesa.test.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "global-jsdom": "^25.0.0",
+    "jsdom": "^25.0.1",
+    "tsx": "^4.19.2",
+    "vite": "^5.4.11"
+  }
+}

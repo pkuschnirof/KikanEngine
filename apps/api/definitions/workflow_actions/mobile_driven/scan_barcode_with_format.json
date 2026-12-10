@@ -1,0 +1,59 @@
+{
+  "slug": "scan_barcode_with_format",
+  "version": 1,
+  "name_i18n": {
+    "es": "Escanear codigo con formato",
+    "en": "Scan barcode with format",
+    "pt": "Scan barcode with format",
+    "fr": "Scan barcode with format",
+    "ja": "Scan barcode with format",
+    "zh": "Scan barcode with format",
+    "hi": "Scan barcode with format",
+    "ar": "Scan barcode with format",
+    "de": "Scan barcode with format",
+    "it": "Scan barcode with format"
+  },
+  "description_i18n": {
+    "es": "Restringe el scan a un formato especifico (EAN-13, UPC, Code128).",
+    "en": "Restricts the scan to one specific format (EAN-13, UPC, Code128).",
+    "pt": "Restricts the scan to one specific format (EAN-13, UPC, Code128).",
+    "fr": "Restricts the scan to one specific format (EAN-13, UPC, Code128).",
+    "ja": "Restricts the scan to one specific format (EAN-13, UPC, Code128).",
+    "zh": "Restricts the scan to one specific format (EAN-13, UPC, Code128).",
+    "hi": "Restricts the scan to one specific format (EAN-13, UPC, Code128).",
+    "ar": "Restricts the scan to one specific format (EAN-13, UPC, Code128).",
+    "de": "Restricts the scan to one specific format (EAN-13, UPC, Code128).",
+    "it": "Restricts the scan to one specific format (EAN-13, UPC, Code128)."
+  },
+  "sector_tags": [
+    "inventory"
+  ],
+  "country_tags": [],
+  "action_type": "scan_barcode",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "target_field": {
+        "type": "string"
+      },
+      "format": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target_field",
+      "format"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "barcode",
+  "active": 1
+}

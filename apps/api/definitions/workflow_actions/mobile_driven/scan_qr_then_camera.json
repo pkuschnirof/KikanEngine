@@ -1,0 +1,59 @@
+{
+  "slug": "scan_qr_then_camera",
+  "version": 1,
+  "name_i18n": {
+    "es": "QR luego foto",
+    "en": "QR then camera",
+    "pt": "QR then camera",
+    "fr": "QR then camera",
+    "ja": "QR then camera",
+    "zh": "QR then camera",
+    "hi": "QR then camera",
+    "ar": "QR then camera",
+    "de": "QR then camera",
+    "it": "QR then camera"
+  },
+  "description_i18n": {
+    "es": "Escanea QR y a continuacion abre la camara para foto.",
+    "en": "Scans a QR then opens the camera for a photo.",
+    "pt": "Scans a QR then opens the camera for a photo.",
+    "fr": "Scans a QR then opens the camera for a photo.",
+    "ja": "Scans a QR then opens the camera for a photo.",
+    "zh": "Scans a QR then opens the camera for a photo.",
+    "hi": "Scans a QR then opens the camera for a photo.",
+    "ar": "Scans a QR then opens the camera for a photo.",
+    "de": "Scans a QR then opens the camera for a photo.",
+    "it": "Scans a QR then opens the camera for a photo."
+  },
+  "sector_tags": [
+    "operations"
+  ],
+  "country_tags": [],
+  "action_type": "scan_qr",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "qr_target_field": {
+        "type": "string"
+      },
+      "photo_target_field": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "qr_target_field",
+      "photo_target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "qr",
+  "active": 1
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "record_finding_major",
+  "name_i18n": {
+    "es": "Registrar hallazgo mayor",
+    "en": "Record major finding",
+    "pt": "Record major finding",
+    "fr": "Record major finding",
+    "ja": "Record major finding",
+    "zh": "Record major finding",
+    "hi": "Record major finding",
+    "ar": "Record major finding",
+    "de": "Record major finding",
+    "it": "Record major finding"
+  },
+  "description_i18n": {
+    "es": "Registrar hallazgo mayor",
+    "en": "Record major finding",
+    "pt": "Record major finding",
+    "fr": "Record major finding",
+    "ja": "Record major finding",
+    "zh": "Record major finding",
+    "hi": "Record major finding",
+    "ar": "Record major finding",
+    "de": "Record major finding",
+    "it": "Record major finding"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "quality"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-alert-triangle"
+}

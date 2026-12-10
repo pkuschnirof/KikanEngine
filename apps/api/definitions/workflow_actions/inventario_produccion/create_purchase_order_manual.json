@@ -1,0 +1,46 @@
+{
+  "slug": "create_purchase_order_manual",
+  "name_i18n": {
+    "es": "Crear OC manual",
+    "en": "Create manual purchase order",
+    "pt": "Create manual purchase order",
+    "fr": "Create manual purchase order",
+    "ja": "Create manual purchase order",
+    "zh": "Create manual purchase order",
+    "hi": "Create manual purchase order",
+    "ar": "Create manual purchase order",
+    "de": "Create manual purchase order",
+    "it": "Create manual purchase order"
+  },
+  "description_i18n": {
+    "es": "Crear OC manual",
+    "en": "Create manual purchase order",
+    "pt": "Create manual purchase order",
+    "fr": "Create manual purchase order",
+    "ja": "Create manual purchase order",
+    "zh": "Create manual purchase order",
+    "hi": "Create manual purchase order",
+    "ar": "Create manual purchase order",
+    "de": "Create manual purchase order",
+    "it": "Create manual purchase order"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-shopping-cart"
+}

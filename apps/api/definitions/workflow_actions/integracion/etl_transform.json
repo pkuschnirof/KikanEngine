@@ -1,0 +1,55 @@
+{
+  "slug": "etl_transform",
+  "name_i18n": {
+    "es": "ETL: transformar (mapeo de campos)",
+    "en": "ETL: transform (field mapping)",
+    "pt": "ETL: transformar (mapeamento de campos)",
+    "fr": "ETL: transformer (mappage de champs)",
+    "ja": "ETL: transform",
+    "zh": "ETL: transform",
+    "hi": "ETL: transform",
+    "ar": "ETL: transform",
+    "de": "ETL: transformieren (Feldzuordnung)",
+    "it": "ETL: trasforma (mappatura campi)"
+  },
+  "description_i18n": {
+    "es": "Mapea el lote de la fuente al esquema destino con un mapping declarativo (from/to/type/const/default). Las columnas no mapeadas van a atributos. Encadenable entre etl_extract y etl_load.",
+    "en": "Map the source batch to the target schema with a declarative mapping. Unmapped columns become attributes. Chains between etl_extract and etl_load."
+  },
+  "sector_tags": ["integration", "operations"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": ["mapping"],
+    "properties": {
+      "from": {
+        "type": "string",
+        "title": "Clave del lote de entrada",
+        "default": "etl_rows"
+      },
+      "mapping": {
+        "type": "object",
+        "title": "Mapeo de campos",
+        "properties": {
+          "fields": { "type": "array", "title": "Campos (from/to/type/const/default)", "x_widget": "field_mapping" }
+        }
+      },
+      "into": {
+        "type": "string",
+        "title": "Clave del lote de salida",
+        "default": "etl_rows"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "etl_transform",
+    "from": "etl_rows",
+    "into": "etl_rows"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "icon_slug": "icon-shuffle"
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "request_id_verification",
+  "version": 1,
+  "name_i18n": {
+    "es": "Solicitar verificacion de ID",
+    "en": "Request ID verification",
+    "pt": "Request ID verification",
+    "fr": "Request ID verification",
+    "ja": "Request ID verification",
+    "zh": "Request ID verification",
+    "hi": "Request ID verification",
+    "ar": "Request ID verification",
+    "de": "Request ID verification",
+    "it": "Request ID verification"
+  },
+  "description_i18n": {
+    "es": "Pide al usuario que se verifique con su documento.",
+    "en": "Asks the user to verify identity with their ID.",
+    "pt": "Asks the user to verify identity with their ID.",
+    "fr": "Asks the user to verify identity with their ID.",
+    "ja": "Asks the user to verify identity with their ID.",
+    "zh": "Asks the user to verify identity with their ID.",
+    "hi": "Asks the user to verify identity with their ID.",
+    "ar": "Asks the user to verify identity with their ID.",
+    "de": "Asks the user to verify identity with their ID.",
+    "it": "Asks the user to verify identity with their ID."
+  },
+  "sector_tags": [
+    "compliance",
+    "kyc"
+  ],
+  "country_tags": [],
+  "action_type": "ask_question",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "id_type": {
+        "type": "string"
+      },
+      "country": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id_type"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "badge",
+  "active": 1
+}

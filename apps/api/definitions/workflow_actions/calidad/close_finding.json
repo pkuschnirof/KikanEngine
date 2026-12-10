@@ -1,0 +1,46 @@
+{
+  "slug": "close_finding",
+  "name_i18n": {
+    "es": "Cerrar hallazgo",
+    "en": "Close finding",
+    "pt": "Close finding",
+    "fr": "Close finding",
+    "ja": "Close finding",
+    "zh": "Close finding",
+    "hi": "Close finding",
+    "ar": "Close finding",
+    "de": "Close finding",
+    "it": "Close finding"
+  },
+  "description_i18n": {
+    "es": "Cerrar hallazgo",
+    "en": "Close finding",
+    "pt": "Close finding",
+    "fr": "Close finding",
+    "ja": "Close finding",
+    "zh": "Close finding",
+    "hi": "Close finding",
+    "ar": "Close finding",
+    "de": "Close finding",
+    "it": "Close finding"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "quality"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-check-square"
+}

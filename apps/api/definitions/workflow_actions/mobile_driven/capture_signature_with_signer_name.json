@@ -1,0 +1,54 @@
+{
+  "slug": "capture_signature_with_signer_name",
+  "version": 1,
+  "name_i18n": {
+    "es": "Capturar firma con nombre",
+    "en": "Capture signature with name",
+    "pt": "Capture signature with name",
+    "fr": "Capture signature with name",
+    "ja": "Capture signature with name",
+    "zh": "Capture signature with name",
+    "hi": "Capture signature with name",
+    "ar": "Capture signature with name",
+    "de": "Capture signature with name",
+    "it": "Capture signature with name"
+  },
+  "description_i18n": {
+    "es": "Firma on-screen mas el nombre del firmante.",
+    "en": "On-screen signature plus signer name.",
+    "pt": "On-screen signature plus signer name.",
+    "fr": "On-screen signature plus signer name.",
+    "ja": "On-screen signature plus signer name.",
+    "zh": "On-screen signature plus signer name.",
+    "hi": "On-screen signature plus signer name.",
+    "ar": "On-screen signature plus signer name.",
+    "de": "On-screen signature plus signer name.",
+    "it": "On-screen signature plus signer name."
+  },
+  "sector_tags": [
+    "legal",
+    "operations"
+  ],
+  "country_tags": [],
+  "action_type": "capture_signature",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "signer_name_field": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "signature",
+  "active": 1
+}

@@ -1,0 +1,77 @@
+{
+  "slug": "adjust_stock_single",
+  "name_i18n": {
+    "es": "Ajuste stock simple",
+    "en": "Adjust stock single",
+    "pt": "Adjust stock single",
+    "fr": "Adjust stock single",
+    "ja": "Adjust stock single",
+    "zh": "Adjust stock single",
+    "hi": "Adjust stock single",
+    "ar": "Adjust stock single",
+    "de": "Adjust stock single",
+    "it": "Adjust stock single"
+  },
+  "description_i18n": {
+    "es": "Ajuste stock simple",
+    "en": "Adjust stock single",
+    "pt": "Adjust stock single",
+    "fr": "Adjust stock single",
+    "ja": "Adjust stock single",
+    "zh": "Adjust stock single",
+    "hi": "Adjust stock single",
+    "ar": "Adjust stock single",
+    "de": "Adjust stock single",
+    "it": "Adjust stock single"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "product_id",
+      "delta"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "integer",
+        "title": "Producto (id)"
+      },
+      "location_kind": {
+        "type": "string",
+        "title": "Ubicacion",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ]
+      },
+      "delta": {
+        "type": "number",
+        "title": "Ajuste (+/-)"
+      },
+      "lot_id": {
+        "type": "integer",
+        "title": "Lote (id)"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "adjust_stock"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-edit"
+}

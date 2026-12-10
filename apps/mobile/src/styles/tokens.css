@@ -1,0 +1,40 @@
+/* Tokens de branding Yujin Kikan (tema DEFAULT) derivados de packages/branding/tokens.json.
+   Todo valor de marca vive aqui como CSS custom property para ser configurable
+   por tenant. Los componentes NO deben hardcodear hex; siempre usan var(--...). */
+:root {
+  /* color */
+  --bg-page: #161412;
+  --bg-surface: #211d19;
+  --accent: #c8a24a;
+  --accent-gradient: linear-gradient(90deg, #7a5a24, #c8a24a, #f0e0b8);
+  --text-primary: #f3ead6;
+  --text-secondary: #b8ac92;
+  --border: #3a332b;
+
+  /* scrollbars: 30% mas angostas que el default del navegador, colorimetria de marca */
+  --scrollbar-size: 12px;
+  --scrollbar-track: var(--bg-surface);
+  --scrollbar-thumb: var(--border);
+  --scrollbar-thumb-hover: var(--accent);
+
+  /* radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* elevation */
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  /* type */
+  --font-sans: "DM Sans", Inter, system-ui, sans-serif;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 14px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+
+  /* assets */
+  --logo-url: url("/branding/yujin-mark.svg");
+}

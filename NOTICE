@@ -1,0 +1,19 @@
+Kikan Engine
+Generic ERP/CRM engine: declarative business model and rules runtime.
+
+Copyright 2026 Pablo Kuschniroff
+Published under the name Yujin (rpaforce.com).
+
+Licensed under the Apache License, Version 2.0. See the LICENSE file in
+this distribution, or http://www.apache.org/licenses/LICENSE-2.0
+
+This product includes software developed by Pablo Kuschniroff.
+
+Section 4(d) of the License requires a Derivative Work to reproduce the
+attribution above in its own NOTICE file, in its documentation, or
+within a display it generates.
+
+This distribution does not bundle any model-provider transport. The
+modules that called external inference services were removed; their
+public contracts are unchanged and degrade explicitly when no provider
+is present.

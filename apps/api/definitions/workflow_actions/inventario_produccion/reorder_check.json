@@ -1,0 +1,59 @@
+{
+  "slug": "reorder_check",
+  "name_i18n": {
+    "es": "Chequeo de reposicion",
+    "en": "Reorder point check",
+    "pt": "Reorder point check",
+    "fr": "Reorder point check",
+    "ja": "Reorder point check",
+    "zh": "Reorder point check",
+    "hi": "Reorder point check",
+    "ar": "Reorder point check",
+    "de": "Reorder point check",
+    "it": "Reorder point check"
+  },
+  "description_i18n": {
+    "es": "Chequeo de reposicion",
+    "en": "Reorder point check",
+    "pt": "Reorder point check",
+    "fr": "Reorder point check",
+    "ja": "Reorder point check",
+    "zh": "Reorder point check",
+    "hi": "Reorder point check",
+    "ar": "Reorder point check",
+    "de": "Reorder point check",
+    "it": "Reorder point check"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "product_id"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "integer",
+        "title": "Producto (id)"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "reorder_check"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-refresh"
+}

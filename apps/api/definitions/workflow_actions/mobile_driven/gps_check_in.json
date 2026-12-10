@@ -1,0 +1,54 @@
+{
+  "slug": "gps_check_in",
+  "version": 1,
+  "name_i18n": {
+    "es": "Check-in GPS",
+    "en": "GPS check-in",
+    "pt": "GPS check-in",
+    "fr": "GPS check-in",
+    "ja": "GPS check-in",
+    "zh": "GPS check-in",
+    "hi": "GPS check-in",
+    "ar": "GPS check-in",
+    "de": "GPS check-in",
+    "it": "GPS check-in"
+  },
+  "description_i18n": {
+    "es": "Marca check-in con GPS + timestamp.",
+    "en": "Marks check-in with GPS + timestamp.",
+    "pt": "Marks check-in with GPS + timestamp.",
+    "fr": "Marks check-in with GPS + timestamp.",
+    "ja": "Marks check-in with GPS + timestamp.",
+    "zh": "Marks check-in with GPS + timestamp.",
+    "hi": "Marks check-in with GPS + timestamp.",
+    "ar": "Marks check-in with GPS + timestamp.",
+    "de": "Marks check-in with GPS + timestamp.",
+    "it": "Marks check-in with GPS + timestamp."
+  },
+  "sector_tags": [
+    "field_service",
+    "logistics"
+  ],
+  "country_tags": [],
+  "action_type": "assign_destination",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": []
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "login",
+  "active": 1
+}

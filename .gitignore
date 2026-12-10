@@ -1,0 +1,46 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+
+# Entorno / secretos (el .env.example SI se versiona)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs y temporales
+*.log
+npm-debug.log*
+logs/
+tmp/
+.tmp/
+
+# Datos de runtime / volúmenes locales
+*.sqlite
+*.sqlite3
+
+# Backups de la base real (AUD-CONT-01): contienen datos de clientes, no se versionan.
+backups/
+
+# Estado de runtime de la Mesa de Atencion (la politica default vive en codigo; estos archivos
+# son override local por despliegue -- nacen prudentes/vacios si no existen). No versionar su churn.
+apps/api/definitions/attention_config.json
+apps/api/definitions/attention_rules.json
+apps/api/definitions/channels_config.json
+apps/api/definitions/media_config.json
+apps/api/definitions/telephony_config.json
+apps/api/definitions/meta_webhook_config.json
+
+# SO / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Lanzador local de Forge (start-api.cmd trae API keys del motor en texto plano). Nunca versionar.
+.yujin-forge/

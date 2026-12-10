@@ -1,0 +1,56 @@
+{
+  "slug": "upload_photo_with_exif",
+  "version": 1,
+  "name_i18n": {
+    "es": "Subir foto preservando EXIF",
+    "en": "Upload photo with EXIF",
+    "pt": "Upload photo with EXIF",
+    "fr": "Upload photo with EXIF",
+    "ja": "Upload photo with EXIF",
+    "zh": "Upload photo with EXIF",
+    "hi": "Upload photo with EXIF",
+    "ar": "Upload photo with EXIF",
+    "de": "Upload photo with EXIF",
+    "it": "Upload photo with EXIF"
+  },
+  "description_i18n": {
+    "es": "Sube la foto sin strippear metadata EXIF (GPS, timestamp).",
+    "en": "Uploads the photo keeping EXIF metadata (GPS, timestamp).",
+    "pt": "Uploads the photo keeping EXIF metadata (GPS, timestamp).",
+    "fr": "Uploads the photo keeping EXIF metadata (GPS, timestamp).",
+    "ja": "Uploads the photo keeping EXIF metadata (GPS, timestamp).",
+    "zh": "Uploads the photo keeping EXIF metadata (GPS, timestamp).",
+    "hi": "Uploads the photo keeping EXIF metadata (GPS, timestamp).",
+    "ar": "Uploads the photo keeping EXIF metadata (GPS, timestamp).",
+    "de": "Uploads the photo keeping EXIF metadata (GPS, timestamp).",
+    "it": "Uploads the photo keeping EXIF metadata (GPS, timestamp)."
+  },
+  "sector_tags": [
+    "compliance",
+    "field_service"
+  ],
+  "country_tags": [],
+  "action_type": "upload_photo",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "target_field": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "camera",
+  "active": 1
+}

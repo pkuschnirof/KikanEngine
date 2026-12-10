@@ -1,0 +1,64 @@
+{
+  "slug": "warehouse_freeze_inbound",
+  "name_i18n": {
+    "es": "Freezar entradas de almacen",
+    "en": "Freeze warehouse inbound",
+    "pt": "Freeze warehouse inbound",
+    "fr": "Freeze warehouse inbound",
+    "ja": "Freeze warehouse inbound",
+    "zh": "Freeze warehouse inbound",
+    "hi": "Freeze warehouse inbound",
+    "ar": "Freeze warehouse inbound",
+    "de": "Freeze warehouse inbound",
+    "it": "Freeze warehouse inbound"
+  },
+  "description_i18n": {
+    "es": "Freezar entradas de almacen",
+    "en": "Freeze warehouse inbound",
+    "pt": "Freeze warehouse inbound",
+    "fr": "Freeze warehouse inbound",
+    "ja": "Freeze warehouse inbound",
+    "zh": "Freeze warehouse inbound",
+    "hi": "Freeze warehouse inbound",
+    "ar": "Freeze warehouse inbound",
+    "de": "Freeze warehouse inbound",
+    "it": "Freeze warehouse inbound"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "location_kind"
+    ],
+    "properties": {
+      "location_kind": {
+        "type": "string",
+        "title": "Ubicacion",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ]
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "warehouse_freeze"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-pause-circle"
+}

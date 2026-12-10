@@ -1,0 +1,53 @@
+{
+  "slug": "validate_recipe_edit",
+  "name_i18n": {
+    "es": "Validar receta editada",
+    "en": "Validate edited recipe",
+    "pt": "Validar receita editada",
+    "fr": "Valider la recette modifiee",
+    "ja": "Validate edited recipe",
+    "zh": "Validate edited recipe",
+    "hi": "Validate edited recipe",
+    "ar": "Validate edited recipe",
+    "de": "Bearbeitetes Rezept validieren",
+    "it": "Valida ricetta modificata"
+  },
+  "description_i18n": {
+    "es": "Valida la integridad de la formula propuesta al completar el step de edicion de receta: al menos un componente, rinde y cantidades mayores que cero, y sin auto-ciclo.",
+    "en": "Validates the integrity of the proposed formula when completing the recipe edit step: at least one component, positive yield and quantities, and no self-cycle.",
+    "pt": "Valida a integridade da formula proposta ao concluir o passo de edicao de receita.",
+    "fr": "Valide l'integrite de la formule proposee lors de la finalisation de l'etape d'edition de recette.",
+    "ja": "Validate edited recipe",
+    "zh": "Validate edited recipe",
+    "hi": "Validate edited recipe",
+    "ar": "Validate edited recipe",
+    "de": "Validiert die Integritaet der vorgeschlagenen Rezeptur.",
+    "it": "Valida l'integrita della formula proposta."
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+  },
+  "config_template_json": {
+    "plugin": "validate_recipe_edit"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-shield"
+}

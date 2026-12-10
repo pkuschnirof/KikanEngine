@@ -1,0 +1,17 @@
+{
+  "client_slug": "demo_erp",
+  "display_name": "Demo ERP",
+  "vertical": "erp",
+  "environment": "prd",
+  "enabled_modules": [
+    "stock",
+    "fabricacion",
+    "sistema"
+  ],
+  "brand": {
+    "name": "Demo ERP",
+    "primary": "#c6a15b",
+    "bg": "#141414"
+  },
+  "channels": []
+}

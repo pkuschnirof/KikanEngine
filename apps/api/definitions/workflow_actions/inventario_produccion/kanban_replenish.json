@@ -1,0 +1,46 @@
+{
+  "slug": "kanban_replenish",
+  "name_i18n": {
+    "es": "Reposicion kanban",
+    "en": "Kanban replenish",
+    "pt": "Kanban replenish",
+    "fr": "Kanban replenish",
+    "ja": "Kanban replenish",
+    "zh": "Kanban replenish",
+    "hi": "Kanban replenish",
+    "ar": "Kanban replenish",
+    "de": "Kanban replenish",
+    "it": "Kanban replenish"
+  },
+  "description_i18n": {
+    "es": "Reposicion kanban",
+    "en": "Kanban replenish",
+    "pt": "Kanban replenish",
+    "fr": "Kanban replenish",
+    "ja": "Kanban replenish",
+    "zh": "Kanban replenish",
+    "hi": "Kanban replenish",
+    "ar": "Kanban replenish",
+    "de": "Kanban replenish",
+    "it": "Kanban replenish"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-refresh-cw"
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "bom_explode",
+  "name_i18n": {
+    "es": "Explotar BOM",
+    "en": "Explode BOM",
+    "pt": "Explode BOM",
+    "fr": "Explode BOM",
+    "ja": "Explode BOM",
+    "zh": "Explode BOM",
+    "hi": "Explode BOM",
+    "ar": "Explode BOM",
+    "de": "Explode BOM",
+    "it": "Explode BOM"
+  },
+  "description_i18n": {
+    "es": "Explotar BOM",
+    "en": "Explode BOM",
+    "pt": "Explode BOM",
+    "fr": "Explode BOM",
+    "ja": "Explode BOM",
+    "zh": "Explode BOM",
+    "hi": "Explode BOM",
+    "ar": "Explode BOM",
+    "de": "Explode BOM",
+    "it": "Explode BOM"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-list-tree"
+}

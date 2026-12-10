@@ -1,0 +1,25 @@
+{
+  "name": "@yujin-erp/web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --import tsx --test test/login.test.js test/navigation.test.js test/pipelines.test.js test/approvals.test.js test/admin.test.js test/reads.test.js test/masterdata.test.js test/nac3-contract.test.js test/designer.test.js test/designer-canvas.test.js test/scheduler.test.js test/trace.test.js test/worklist.test.js test/improvements.test.js test/recipes-editor.test.js test/worklist-taskform.test.js test/system.test.js test/ui-round.test.js test/console-uis.test.js test/capabilities.test.js test/views.test.js test/catalog.test.js test/mesa.test.js test/mesa-metrics.test.js test/campanias.test.js test/i18n.test.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "global-jsdom": "^25.0.0",
+    "jsdom": "^25.0.1",
+    "tsx": "^4.19.2",
+    "vite": "^5.4.11"
+  }
+}

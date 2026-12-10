@@ -1,0 +1,86 @@
+{
+  "slug": "transfer_stock_w2w",
+  "name_i18n": {
+    "es": "Transferir stock A->B",
+    "en": "Transfer stock W2W",
+    "pt": "Transfer stock W2W",
+    "fr": "Transfer stock W2W",
+    "ja": "Transfer stock W2W",
+    "zh": "Transfer stock W2W",
+    "hi": "Transfer stock W2W",
+    "ar": "Transfer stock W2W",
+    "de": "Transfer stock W2W",
+    "it": "Transfer stock W2W"
+  },
+  "description_i18n": {
+    "es": "Transferir stock A->B",
+    "en": "Transfer stock W2W",
+    "pt": "Transfer stock W2W",
+    "fr": "Transfer stock W2W",
+    "ja": "Transfer stock W2W",
+    "zh": "Transfer stock W2W",
+    "hi": "Transfer stock W2W",
+    "ar": "Transfer stock W2W",
+    "de": "Transfer stock W2W",
+    "it": "Transfer stock W2W"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "product_id",
+      "qty"
+    ],
+    "properties": {
+      "product_id": {
+        "type": "integer",
+        "title": "Producto (id)"
+      },
+      "from_kind": {
+        "type": "string",
+        "title": "Desde",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ]
+      },
+      "to_kind": {
+        "type": "string",
+        "title": "Hacia",
+        "enum": [
+          "deposito",
+          "fabrica",
+          "reparto"
+        ]
+      },
+      "qty": {
+        "type": "integer",
+        "title": "Cantidad"
+      },
+      "lot_id": {
+        "type": "integer",
+        "title": "Lote (id)"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "transfer_stock_w2w"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-arrow-right"
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "capture_inspection_photo_set",
+  "version": 1,
+  "name_i18n": {
+    "es": "Capturar set de fotos de inspeccion",
+    "en": "Capture inspection photo set",
+    "pt": "Capture inspection photo set",
+    "fr": "Capture inspection photo set",
+    "ja": "Capture inspection photo set",
+    "zh": "Capture inspection photo set",
+    "hi": "Capture inspection photo set",
+    "ar": "Capture inspection photo set",
+    "de": "Capture inspection photo set",
+    "it": "Capture inspection photo set"
+  },
+  "description_i18n": {
+    "es": "Tres fotos minimas con label predefinido (frente/dorso/detalle).",
+    "en": "At least three labeled photos (front/back/detail).",
+    "pt": "At least three labeled photos (front/back/detail).",
+    "fr": "At least three labeled photos (front/back/detail).",
+    "ja": "At least three labeled photos (front/back/detail).",
+    "zh": "At least three labeled photos (front/back/detail).",
+    "hi": "At least three labeled photos (front/back/detail).",
+    "ar": "At least three labeled photos (front/back/detail).",
+    "de": "At least three labeled photos (front/back/detail).",
+    "it": "At least three labeled photos (front/back/detail)."
+  },
+  "sector_tags": [
+    "quality",
+    "compliance"
+  ],
+  "country_tags": [],
+  "action_type": "upload_photo",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "labels": {
+        "type": "array"
+      },
+      "min_photos": {
+        "type": "integer"
+      },
+      "target_field": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "labels",
+      "target_field"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "camera",
+  "active": 1
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "entrada_insumos_deposito",
+  "entity_slug": "pipeline_runs",
+  "module": "stock",
+  "surface": "mobile",
+  "industry_tags": ["manufacturing"],
+  "complexity": "basic",
+  "icon": "icon-package",
+  "kanji": "入",
+  "name_i18n": { "es": "Entrada de insumos a deposito", "en": "Inbound to warehouse" },
+  "description_i18n": { "es": "Cada bulto entra leido por el celular; el Encargado de Deposito no deja entrar nada sin escanear. Genera asiento de stock firmado.", "en": "Every item scanned on entry; warehouse manager lets nothing in without a scan. Emits a signed stock movement." },
+  "stages": [
+    { "slug": "recepcion", "stage_type": "active", "sort_order": 1, "color": "#c8a24a", "name_i18n": { "es": "Recepcion", "en": "Receiving" } },
+    { "slug": "registrado", "stage_type": "won", "sort_order": 2, "color": "#0F6E66", "name_i18n": { "es": "Registrado", "en": "Recorded" } }
+  ],
+  "tasks": [
+    { "key": "escanear_bulto", "stage_slug": "recepcion", "sort_order": 1, "required": true, "assign_mode": "profile", "mobile_action_type": "scan_barcode",
+      "exec_view": "scan", "validator": "validate_task",
+      "name_i18n": { "es": "Escanear cada bulto que entra", "en": "Scan each incoming item" },
+      "validate": { "required_fields": ["code"] },
+      "guards": ["opposition"], "guard_config": { "location_kind": "deposito" } },
+    { "key": "firmar_recepcion", "stage_slug": "recepcion", "sort_order": 2, "required": true, "assign_mode": "profile", "mobile_action_type": "capture_signature",
+      "exec_view": "sign", "validator": "validate_task",
+      "name_i18n": { "es": "Firmar la recepcion", "en": "Sign the receipt" } }
+  ],
+  "workflow_actions": [
+    { "phase_key": "recepcion", "event": "on_complete", "action_type": "plugin", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "plugin": "receive_goods", "product_id": "{run.product_id}", "qty": "{run.qty}", "location_kind": "deposito", "lot_id": "{run.lot_id}", "guards": ["opposition"], "location_kind_guard": "deposito" } },
+    { "phase_key": "registrado", "event": "on_enter", "action_type": "slack_notify", "assign_mode": "automatic", "execution_order": 10,
+      "config_json": { "channel": "inbox", "template_slug": "entrada_registrada", "body": "Entrada registrada a deposito" } }
+  ],
+  "required_entities": ["pipeline_runs", "inventory", "stock_movements", "warehouses"],
+  "profiles": [
+    { "slug": "encargado_deposito", "name_i18n": { "es": "Encargado de Deposito", "en": "Warehouse Manager" },
+      "location_scope": "deposito",
+      "permissions": [ { "entity": "stock_movements", "verbs": ["create", "read"] }, { "entity": "inventory", "verbs": ["read"] }, { "entity": "pipeline_runs", "verbs": ["create", "read", "update", "advance_stage"] } ] }
+  ],
+  "recommended_dashboards": ["inventario"]
+}

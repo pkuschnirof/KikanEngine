@@ -1,0 +1,80 @@
+{
+  "slug": "enqueue_task",
+  "name_i18n": {
+    "es": "Encolar tarea manual",
+    "en": "Enqueue task",
+    "pt": "Enqueue task",
+    "fr": "Enqueue task",
+    "ja": "Enqueue task",
+    "zh": "Enqueue task",
+    "hi": "Enqueue task",
+    "ar": "Enqueue task",
+    "de": "Enqueue task",
+    "it": "Enqueue task"
+  },
+  "description_i18n": {
+    "es": "Encolar tarea manual",
+    "en": "Enqueue task",
+    "pt": "Enqueue task",
+    "fr": "Enqueue task",
+    "ja": "Enqueue task",
+    "zh": "Enqueue task",
+    "hi": "Enqueue task",
+    "ar": "Enqueue task",
+    "de": "Enqueue task",
+    "it": "Enqueue task"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "task_key"
+    ],
+    "properties": {
+      "task_key": {
+        "type": "string",
+        "title": "Tarea (key)"
+      },
+      "surface": {
+        "type": "string",
+        "enum": [
+          "desktop",
+          "mobile"
+        ],
+        "title": "Superficie"
+      },
+      "kind": {
+        "type": "string",
+        "title": "Tipo de form"
+      },
+      "title": {
+        "type": "string",
+        "title": "Titulo visible"
+      },
+      "assigned_profile": {
+        "type": "string",
+        "title": "Perfil asignado"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "enqueue_task"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_enter",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-inbox"
+}

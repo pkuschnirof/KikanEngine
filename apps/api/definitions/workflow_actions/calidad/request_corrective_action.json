@@ -1,0 +1,46 @@
+{
+  "slug": "request_corrective_action",
+  "name_i18n": {
+    "es": "Pedir accion correctiva",
+    "en": "Request corrective action",
+    "pt": "Request corrective action",
+    "fr": "Request corrective action",
+    "ja": "Request corrective action",
+    "zh": "Request corrective action",
+    "hi": "Request corrective action",
+    "ar": "Request corrective action",
+    "de": "Request corrective action",
+    "it": "Request corrective action"
+  },
+  "description_i18n": {
+    "es": "Pedir accion correctiva",
+    "en": "Request corrective action",
+    "pt": "Request corrective action",
+    "fr": "Request corrective action",
+    "ja": "Request corrective action",
+    "zh": "Request corrective action",
+    "hi": "Request corrective action",
+    "ar": "Request corrective action",
+    "de": "Request corrective action",
+    "it": "Request corrective action"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "quality"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "request_approval",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-tool"
+}

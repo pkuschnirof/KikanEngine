@@ -1,0 +1,82 @@
+/* Tokens de marca Yujin Kikan (tema DEFAULT del motor) sobre el LENGUAJE VISUAL sumi-e Yujin.
+   Colorimetria: carbon + dorado Yujin. Estetica: tinta sobre carbon,
+   tipografia serif Noto Serif JP para display, acentos tipo petalo (indigo/coral/
+   ambar/teal, tomados del logo Yujin) y reglas finas doradas. Todo configurable por
+   tenant; los componentes NUNCA hardcodean hex: usan var(--...). */
+:root {
+  /* ---- superficies (carbon sumi) ---- */
+  --bg-page: #14110d;
+  --bg-surface: #1c1813;
+  --bg-raised: #241f18;
+  --bg-sunken: #100d0a;
+
+  /* ---- dorado Yujin (acento primario) ---- */
+  --accent: #c8a24a;
+  --accent-soft: #a5843a;
+  --accent-bright: #f0e0b8;
+  --accent-gradient: linear-gradient(90deg, #7a5a24, #c8a24a, #f0e0b8);
+  --accent-wash: rgba(200, 162, 74, 0.10);
+  --accent-wash-strong: rgba(200, 162, 74, 0.16);
+
+  /* ---- tinta / texto (pergamino calido) ---- */
+  --text-primary: #f3ead6;
+  --text-secondary: #b8ac92;
+  --text-faint: #7c7361;
+  --ink: #1a1815;
+
+  /* ---- bordes / reglas finas (hairlines sumi-e) ---- */
+  --border: #362f26;
+  --hairline: rgba(200, 162, 74, 0.22);
+  --hairline-strong: rgba(200, 162, 74, 0.42);
+
+  /* ---- petalos sumi-e (paleta de acento secundaria, del logo Yujin) ---- */
+  --sumi-indigo: #5a66e8;
+  --sumi-coral: #b34030;
+  --sumi-amber: #d4993a;
+  --sumi-teal: #1d9e75;
+  --sumi-plum: #8d6ea8;
+
+  /* estados */
+  --ok: #1d9e75;
+  --warn: #d4993a;
+  --danger: #b34030;
+  --danger-wash: rgba(179, 64, 48, 0.16);
+
+  /* scrollbars: 30% mas angostas que el default del navegador (~17px -> 12px).
+     El thumb usa la colorimetria de marca (dorado atenuado sobre carbon). */
+  --scrollbar-size: 12px;
+  --scrollbar-track: var(--bg-sunken);
+  --scrollbar-thumb: var(--accent-wash-strong);
+  --scrollbar-thumb-hover: var(--hairline-strong);
+
+  /* radios */
+  --radius-sm: 4px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+
+  /* elevacion */
+  --shadow-md: 0 6px 22px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+
+  /* tipografia */
+  --font-display: "Noto Serif JP", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", Inter, system-ui, sans-serif;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 14px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 30px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 600;
+
+  /* assets */
+  --logo-url: url("/branding/yujin-mark.svg");
+
+  /* textura washi: grano sutil de papel sobre el carbon */
+  --washi:
+    radial-gradient(circle at 18% 12%, rgba(200, 162, 74, 0.05), transparent 42%),
+    radial-gradient(circle at 82% 84%, rgba(90, 102, 232, 0.045), transparent 46%);
+}

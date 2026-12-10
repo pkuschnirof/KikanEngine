@@ -1,0 +1,16 @@
+{
+  "slug": "validate_crm_case",
+  "name_i18n": { "es": "Validar caso de postventa", "en": "Validate after-sales case" },
+  "description_i18n": { "es": "Valida la integridad del caso al completar el registro: cliente + tipo de caso valido + una descripcion no vacia.", "en": "Validates the case integrity when completing the log step: customer + valid case type + a non-empty description." },
+  "sector_tags": ["crm", "service"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": { "type": "object", "required": [], "properties": {} },
+  "config_template_json": { "plugin": "validate_crm_case" },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-shield"
+}

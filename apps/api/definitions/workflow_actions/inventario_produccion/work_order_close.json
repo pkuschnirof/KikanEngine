@@ -1,0 +1,46 @@
+{
+  "slug": "work_order_close",
+  "name_i18n": {
+    "es": "Cerrar OT",
+    "en": "Close work order",
+    "pt": "Close work order",
+    "fr": "Close work order",
+    "ja": "Close work order",
+    "zh": "Close work order",
+    "hi": "Close work order",
+    "ar": "Close work order",
+    "de": "Close work order",
+    "it": "Close work order"
+  },
+  "description_i18n": {
+    "es": "Cerrar OT",
+    "en": "Close work order",
+    "pt": "Close work order",
+    "fr": "Close work order",
+    "ja": "Close work order",
+    "zh": "Close work order",
+    "hi": "Close work order",
+    "ar": "Close work order",
+    "de": "Close work order",
+    "it": "Close work order"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-check-square"
+}

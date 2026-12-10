@@ -1,0 +1,60 @@
+{
+  "slug": "bom_impact",
+  "name_i18n": {
+    "es": "Impacto de cambio de receta",
+    "en": "BOM impact",
+    "pt": "BOM impact",
+    "fr": "BOM impact",
+    "ja": "BOM impact",
+    "zh": "BOM impact",
+    "hi": "BOM impact",
+    "ar": "BOM impact",
+    "de": "BOM impact",
+    "it": "BOM impact"
+  },
+  "description_i18n": {
+    "es": "Impacto de cambio de receta",
+    "en": "BOM impact",
+    "pt": "BOM impact",
+    "fr": "BOM impact",
+    "ja": "BOM impact",
+    "zh": "BOM impact",
+    "hi": "BOM impact",
+    "ar": "BOM impact",
+    "de": "BOM impact",
+    "it": "BOM impact"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": [
+      "recipe_id"
+    ],
+    "properties": {
+      "recipe_id": {
+        "type": "integer",
+        "title": "Receta (id)"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "bom_impact"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-git-branch"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "crm_open_case",
+  "name_i18n": { "es": "Abrir caso de postventa", "en": "Open after-sales case" },
+  "description_i18n": { "es": "Abre el caso de postventa (cliente + tipo + descripcion + reembolso) y deja las banderas de aprobacion en el contexto.", "en": "Opens the after-sales case (customer + type + description + refund) and leaves approval flags in the context." },
+  "sector_tags": ["crm", "service"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "customer_id": { "type": "integer", "title": "Cliente (id)" },
+      "case_type": { "type": "string", "title": "Tipo de caso", "enum": ["reclamo", "garantia", "devolucion", "consulta"] },
+      "refund_amount": { "type": "number", "title": "Monto de reembolso" },
+      "description": { "type": "string", "title": "Descripcion" },
+      "order_id": { "type": "integer", "title": "Pedido relacionado (id)" },
+      "max_refund_auto": { "type": "number", "title": "Reembolso maximo sin aprobacion" }
+    }
+  },
+  "config_template_json": { "plugin": "crm_open_case", "max_refund_auto": 0 },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "icon-lifebuoy"
+}

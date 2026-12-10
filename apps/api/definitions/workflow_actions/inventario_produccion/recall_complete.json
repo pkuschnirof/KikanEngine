@@ -1,0 +1,46 @@
+{
+  "slug": "recall_complete",
+  "name_i18n": {
+    "es": "Completar recall de lote",
+    "en": "Complete recall",
+    "pt": "Complete recall",
+    "fr": "Complete recall",
+    "ja": "Complete recall",
+    "zh": "Complete recall",
+    "hi": "Complete recall",
+    "ar": "Complete recall",
+    "de": "Complete recall",
+    "it": "Complete recall"
+  },
+  "description_i18n": {
+    "es": "Completar recall de lote",
+    "en": "Complete recall",
+    "pt": "Complete recall",
+    "fr": "Complete recall",
+    "ja": "Complete recall",
+    "zh": "Complete recall",
+    "hi": "Complete recall",
+    "ar": "Complete recall",
+    "de": "Complete recall",
+    "it": "Complete recall"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-shield-check"
+}

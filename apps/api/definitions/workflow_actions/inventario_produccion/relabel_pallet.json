@@ -1,0 +1,46 @@
+{
+  "slug": "relabel_pallet",
+  "name_i18n": {
+    "es": "Re-etiquetar pallet",
+    "en": "Relabel pallet",
+    "pt": "Relabel pallet",
+    "fr": "Relabel pallet",
+    "ja": "Relabel pallet",
+    "zh": "Relabel pallet",
+    "hi": "Relabel pallet",
+    "ar": "Relabel pallet",
+    "de": "Relabel pallet",
+    "it": "Relabel pallet"
+  },
+  "description_i18n": {
+    "es": "Re-etiquetar pallet",
+    "en": "Relabel pallet",
+    "pt": "Relabel pallet",
+    "fr": "Relabel pallet",
+    "ja": "Relabel pallet",
+    "zh": "Relabel pallet",
+    "hi": "Relabel pallet",
+    "ar": "Relabel pallet",
+    "de": "Relabel pallet",
+    "it": "Relabel pallet"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "scan_barcode",
+  "config_schema_json": [],
+  "config_template_json": {},
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-tag"
+}

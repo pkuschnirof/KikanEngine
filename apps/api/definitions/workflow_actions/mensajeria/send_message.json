@@ -1,0 +1,77 @@
+{
+  "slug": "send_message",
+  "name_i18n": {
+    "es": "Enviar mensaje (email/WhatsApp)",
+    "en": "Send message (email/WhatsApp)",
+    "pt": "Enviar mensagem (email/WhatsApp)",
+    "fr": "Envoyer un message (email/WhatsApp)",
+    "it": "Invia messaggio (email/WhatsApp)",
+    "de": "Nachricht senden (E-Mail/WhatsApp)",
+    "zh": "send message",
+    "ja": "send message",
+    "ar": "send message",
+    "hi": "send message"
+  },
+  "description_i18n": {
+    "es": "Envia un mensaje a una lista de afiliados por un canal (email/WhatsApp/simulacion), con adjuntos opcionales. Encadenable en kawas y sazanamis. dry_run previsualiza sin enviar. WhatsApp fuera de la ventana de 24hs requiere plantilla.",
+    "en": "Send a message to a list of recipients over a channel (email/WhatsApp/simulation), with optional attachments. Chainable in kawas and sazanamis. dry_run previews without sending. WhatsApp outside the 24h window requires a template."
+  },
+  "sector_tags": ["crm", "operations", "integration"],
+  "country_tags": ["*"],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "required": ["channel"],
+    "properties": {
+      "channel": {
+        "type": "string",
+        "title": "Canal",
+        "enum": ["email", "whatsapp_waba", "simulacion"],
+        "default": "simulacion"
+      },
+      "recipients": {
+        "type": "array",
+        "title": "Afiliados (email/telefono)",
+        "items": { "type": "string" }
+      },
+      "recipients_from": {
+        "type": "string",
+        "title": "Lista desde el contexto (clave)"
+      },
+      "subject": {
+        "type": "string",
+        "title": "Asunto (solo email)"
+      },
+      "text": {
+        "type": "string",
+        "title": "Mensaje (usa {name} para personalizar)"
+      },
+      "template": {
+        "type": "object",
+        "title": "Plantilla WhatsApp (fuera de 24hs)",
+        "properties": {
+          "name": { "type": "string", "title": "Nombre de plantilla" },
+          "language": { "type": "string", "title": "Idioma", "default": "es_AR" }
+        }
+      },
+      "max_recipients": {
+        "type": "number",
+        "title": "Tope de destinatarios por corrida",
+        "default": 500
+      },
+      "dry_run": {
+        "type": "boolean",
+        "title": "Previsualizar sin enviar"
+      }
+    }
+  },
+  "config_template_json": {
+    "plugin": "send_message",
+    "channel": "simulacion"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": ["*"],
+  "supported_tasks": ["*"],
+  "default_event": "on_complete",
+  "icon_slug": "icon-send"
+}

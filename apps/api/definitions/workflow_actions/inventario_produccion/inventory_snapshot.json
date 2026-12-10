@@ -1,0 +1,51 @@
+{
+  "slug": "inventory_snapshot",
+  "name_i18n": {
+    "es": "Snapshot de inventario",
+    "en": "Inventory snapshot",
+    "pt": "Inventory snapshot",
+    "fr": "Inventory snapshot",
+    "ja": "Inventory snapshot",
+    "zh": "Inventory snapshot",
+    "hi": "Inventory snapshot",
+    "ar": "Inventory snapshot",
+    "de": "Inventory snapshot",
+    "it": "Inventory snapshot"
+  },
+  "description_i18n": {
+    "es": "Snapshot de inventario",
+    "en": "Inventory snapshot",
+    "pt": "Inventory snapshot",
+    "fr": "Inventory snapshot",
+    "ja": "Inventory snapshot",
+    "zh": "Inventory snapshot",
+    "hi": "Inventory snapshot",
+    "ar": "Inventory snapshot",
+    "de": "Inventory snapshot",
+    "it": "Inventory snapshot"
+  },
+  "sector_tags": [
+    "manufacturing",
+    "operations"
+  ],
+  "country_tags": [
+    "*"
+  ],
+  "action_type": "plugin",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {}
+  },
+  "config_template_json": {
+    "plugin": "inventory_snapshot"
+  },
+  "requires_integration_slug": null,
+  "supported_phases": [
+    "*"
+  ],
+  "supported_tasks": [
+    "*"
+  ],
+  "default_event": "on_complete",
+  "icon_slug": "icon-camera"
+}

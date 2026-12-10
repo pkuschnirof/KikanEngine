@@ -1,0 +1,59 @@
+{
+  "slug": "inventory_count_by_location",
+  "version": 1,
+  "name_i18n": {
+    "es": "Conteo de inventario por ubicacion",
+    "en": "Inventory count by location",
+    "pt": "Inventory count by location",
+    "fr": "Inventory count by location",
+    "ja": "Inventory count by location",
+    "zh": "Inventory count by location",
+    "hi": "Inventory count by location",
+    "ar": "Inventory count by location",
+    "de": "Inventory count by location",
+    "it": "Inventory count by location"
+  },
+  "description_i18n": {
+    "es": "Captura el conteo fisico para una ubicacion del deposito.",
+    "en": "Captures the physical count for one warehouse location.",
+    "pt": "Captures the physical count for one warehouse location.",
+    "fr": "Captures the physical count for one warehouse location.",
+    "ja": "Captures the physical count for one warehouse location.",
+    "zh": "Captures the physical count for one warehouse location.",
+    "hi": "Captures the physical count for one warehouse location.",
+    "ar": "Captures the physical count for one warehouse location.",
+    "de": "Captures the physical count for one warehouse location.",
+    "it": "Captures the physical count for one warehouse location."
+  },
+  "sector_tags": [
+    "inventory",
+    "operations"
+  ],
+  "country_tags": [],
+  "action_type": "ask_question",
+  "config_schema_json": {
+    "type": "object",
+    "properties": {
+      "warehouse_location_id": {
+        "type": "integer"
+      },
+      "expected_qty": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "warehouse_location_id"
+    ]
+  },
+  "config_template_json": {},
+  "supported_phases": [
+    "any"
+  ],
+  "supported_tasks": [
+    "any"
+  ],
+  "default_event": "on_complete",
+  "assign_mode_default": "automatic",
+  "icon_slug": "boxes",
+  "active": 1
+}
