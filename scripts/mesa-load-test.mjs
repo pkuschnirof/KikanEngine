@@ -105,7 +105,7 @@ async function respondAllHitl(token, label) {
 }
 
 async function main() {
-  console.log('Login admin (pablo)...');
+  console.log('Login admin...');
   const token = await login('admin', 'admin');
 
   // --- Ronda multicanal ---

@@ -97,7 +97,7 @@ test('WABA: fuera de la ventana de 24hs -> E_WABA_OUT_OF_WINDOW accionable', asy
 });
 
 test('WABA normalize entiende el webhook real de Meta', () => {
-  const payload = { entry: [{ changes: [{ value: { contacts: [{ profile: { name: 'Pablo' } }], messages: [{ from: '5550047', id: 'wamid.X', text: { body: 'hola' } }] } }] }] };
+  const payload = { entry: [{ changes: [{ value: { contacts: [{ profile: { name: 'Contacto Uno' } }], messages: [{ from: '5550047', id: 'wamid.X', text: { body: 'hola' } }] } }] }] };
   const m = waba.normalize(payload);
-  assert.ok(m && m.from === '5550047' && m.text === 'hola' && m.from_display === 'Pablo');
+  assert.ok(m && m.from === '5550047' && m.text === 'hola' && m.from_display === 'Contacto Uno');
 });

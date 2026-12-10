@@ -29,19 +29,19 @@ async function startTestServer() {
   return { system, call, close: () => new Promise((r) => srv.close(r)) };
 }
 
-test('seed de identidad: existe el rol administrador y el usuario pablo', () => {
+test('seed de identidad: existe el rol administrador y el usuario semilla', () => {
   const { store } = buildSystem();
   const admin = store.findOne('profiles', (p) => p.slug === 'administrador');
   assert.ok(admin, 'debe existir el perfil administrador');
   assert.equal(admin.location_scope, 'global');
 
-  const pablo = store.findOne('users', (u) => u.email === 'admin@example.com');
-  assert.ok(pablo, 'debe existir el usuario semilla admin@example.com');
-  assert.equal(pablo.username, 'admin');
+  const seedUser = store.findOne('users', (u) => u.email === 'admin@example.com');
+  assert.ok(seedUser, 'debe existir el usuario semilla admin@example.com');
+  assert.equal(seedUser.username, 'admin');
 
-  // vinculo pablo <-> administrador
-  const link = store.findOne('user_profiles', (l) => l.user_id === pablo.id && l.profile_id === admin.id);
-  assert.ok(link, 'pablo debe estar vinculado al rol administrador');
+  // vinculo usuario semilla <-> administrador
+  const link = store.findOne('user_profiles', (l) => l.user_id === seedUser.id && l.profile_id === admin.id);
+  assert.ok(link, 'el usuario semilla debe estar vinculado al rol administrador');
 });
 
 test('seed idempotente: dos arranques no duplican perfiles ni usuarios', () => {
