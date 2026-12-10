@@ -19,7 +19,7 @@ INSERT IGNORE INTO profiles (slug, name, location_scope, permissions_json) VALUE
 -- Dos operarios comparten el perfil Encargado de Deposito (deposito + deposito2): la tarea se
 -- ofrece a ambos y el primero que la toma manda (adjudicacion first-come-first-served).
 -- Las filas de siembra de `users` se retiraron de esta distribucion.
--- Estan guardadas en yujin-kikan-seed-extraido/ (ver RESTORE.md).
+-- No se distribuyen aqui; se reponen cargando filas propias.
 -- El esquema no cambia; lo unico que falta son las filas de ejemplo.
 
 -- ============ Vinculo usuario <-> perfil ============

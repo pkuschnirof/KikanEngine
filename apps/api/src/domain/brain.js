@@ -9,10 +9,9 @@
 // Intenciones: 'saludo' | 'info' (catalogo/precios/politicas -> RAG) | 'cuenta' (datos propios
 // del cliente -> BD, scope por contacto) | 'transaccion' (comprar/reclamar/devolver -> dispara
 // kawa) | 'handoff' (hablar con una persona / no entendido -> HITL). ASCII puro.
-import { DomainError } from './errors.js';
 
 // Esta build no incluye proveedores de modelo: la mitad que los llamaba fue extraida
-// (ver yujin-kikan-ai-extraido/). El contrato publico no cambia -- lo que cambia es que
+// y no se distribuye aqui. El contrato publico no cambia -- lo que cambia es que
 // la lista de proveedores esta vacia, de modo que todo cae al clasificador deterministico.
 export const BRAINS = [];
 export const INTENTS = ['saludo', 'info', 'cuenta', 'transaccion', 'handoff'];

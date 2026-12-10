@@ -14,7 +14,7 @@ INSERT IGNORE INTO profiles (slug, name, location_scope, permissions_json) VALUE
 
 -- ============ Usuarios de la Mesa (dos REPs comparten el perfil -> cartera por REP) ============
 -- Las filas de siembra de `users` se retiraron de esta distribucion.
--- Estan guardadas en yujin-kikan-seed-extraido/ (ver RESTORE.md).
+-- No se distribuyen aqui; se reponen cargando filas propias.
 -- El esquema no cambia; lo unico que falta son las filas de ejemplo.
 
 INSERT IGNORE INTO user_profiles (user_id, profile_id)

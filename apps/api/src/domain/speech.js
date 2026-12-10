@@ -1,6 +1,6 @@
 // Voz de la Mesa de Atencion: abstraccion AGNOSTICA de proveedor para transcribir audio
 // entrante (STT) y sintetizar una respuesta en voz (TTS). Esta build no incluye ningun
-// proveedor cableado: los transportes fueron extraidos (ver yujin-kikan-ai-extraido/).
+// proveedor cableado: los transportes no se distribuyen aqui.
 // El contrato no cambia y el comportamiento sin proveedor es el que ya estaba previsto:
 // transcribeAudio / synthesizeSpeech tiran E_STT_NOT_CONFIGURED / E_TTS_NOT_CONFIGURED y el
 // llamador decide el fallback (deriva a un humano, nunca finge). ASCII puro.

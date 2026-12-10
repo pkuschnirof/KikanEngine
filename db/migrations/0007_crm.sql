@@ -92,7 +92,7 @@ INSERT IGNORE INTO profiles (slug, name, location_scope, permissions_json) VALUE
 
 -- ============ Usuarios CRM ============
 -- Las filas de siembra de `users` se retiraron de esta distribucion.
--- Estan guardadas en yujin-kikan-seed-extraido/ (ver RESTORE.md).
+-- No se distribuyen aqui; se reponen cargando filas propias.
 -- El esquema no cambia; lo unico que falta son las filas de ejemplo.
 
 -- ============ Vinculo usuario <-> perfil ============
@@ -105,5 +105,5 @@ SELECT u.id, p.id FROM users u JOIN profiles p ON (
 
 -- ============ Clientes CRM demo (idempotente por code) ============
 -- Las filas de siembra de `crm_customers` se retiraron de esta distribucion.
--- Estan guardadas en yujin-kikan-seed-extraido/ (ver RESTORE.md).
+-- No se distribuyen aqui; se reponen cargando filas propias.
 -- El esquema no cambia; lo unico que falta son las filas de ejemplo.
