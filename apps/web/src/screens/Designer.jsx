@@ -856,9 +856,11 @@ export function KawaDesigner({ slug, onClose }) {
   const findTask = (k) => tasks.find((x) => (x.key || x.slug) === k);
   function selectNode(id) {
     if (id.startsWith('task:')) {
-      const taskKey = id.slice(5);
-      const t = findTask(taskKey);
-      setSel({ type: 'task', id: taskKey, stageSlug: t?.stage_slug });
+      // El id del nodo es `task:<identificador>` (ver canvasNodes): esto es la inversa,
+      // recupera el identificador de la tarea para seleccionarla en el inspector.
+      const picked = id.slice(5);
+      const t = findTask(picked);
+      setSel({ type: 'task', id: picked, stageSlug: t?.stage_slug });
     }
     else if (id.startsWith('wa:')) { const i = Number(id.slice(3)); setSel({ type: 'wa', id: i, stageSlug: was[i]?.phase_key }); cat.ensureSchema(cat.slugFor(was[i])); }
     else if (id.startsWith('stage:')) { const sl = id.slice(6); setSel({ type: 'stage', id: sl, stageSlug: sl }); }
