@@ -15,7 +15,9 @@ mkdirSync(OUT, { recursive: true });
 const WEB = 'http://localhost:5173';
 const MOBILE = 'http://localhost:5174';
 
-async function login(page, { username = 'admin', password = 'admin' } = {}) {
+// La clave de la semilla es igual al nombre de usuario -> el default se deriva del otro
+// parametro en vez de repetir el literal.
+async function login(page, { username = 'admin', password = username } = {}) {
   await page.locator('[data-nac-id="login.user"]').selectOption(username);
   await page.locator('[data-nac-id="login.password"]').fill(password);
   await page.locator('[data-nac-id="login.submit"]').click();

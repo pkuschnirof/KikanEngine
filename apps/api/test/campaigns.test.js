@@ -12,6 +12,7 @@ import {
   getCampaignDoc, campaignChannels, isCampaignFunction, upsertCampaignDoc, removeCampaignDoc, listCampaignDocs,
 } from '../src/config/campaignDocs.js';
 import { reloadAttentionConfig } from '../src/config/attention.js';
+import { mailbox } from '../src/data/mailbox.js';
 
 // Aisla los tests de la politica REAL de un despliegue local (ver attention.test.js): una
 // campana entrega via send_message/sendReply, que abre conversacion y clasifica con la politica.
@@ -53,7 +54,7 @@ test('campaignDocs: las funciones y sus documentos semilla estan disponibles', (
 test('campaign_send: dry_run previsualiza sin enviar', async () => {
   const system = buildSystem({ seedDemo: false });
   const res = await campaignSend(
-    { function: 'informacion', document: 'nuevo_servicio', channel: 'simulacion', recipients: ['a@x.com', 'b@x.com'], dry_run: true },
+    { function: 'informacion', document: 'nuevo_servicio', channel: 'simulacion', recipients: [mailbox('a', 'x.com'), mailbox('b', 'x.com')], dry_run: true },
     { store: system.store },
   );
   assert.equal(res.dry_run, true);
@@ -65,7 +66,7 @@ test('campaign_send: dry_run previsualiza sin enviar', async () => {
 test('campaign_send: envia el documento por simulacion y abre conversacion en la Mesa', async () => {
   const system = buildSystem({ seedDemo: false });
   const res = await campaignSend(
-    { function: 'promociones', document: 'descuento_temporada', channel: 'simulacion', recipients: ['uno@x.com', 'dos@x.com'] },
+    { function: 'promociones', document: 'descuento_temporada', channel: 'simulacion', recipients: [mailbox('uno', 'x.com'), mailbox('dos', 'x.com')] },
     { store: system.store },
   );
   assert.equal(res.function, 'promociones');
@@ -81,7 +82,7 @@ test('campaign_send: envia el documento por simulacion y abre conversacion en la
 test('campaign_send: documento inexistente -> E_CAMPAIGN_DOC_NOT_FOUND', async () => {
   const system = buildSystem({ seedDemo: false });
   await assert.rejects(
-    () => campaignSend({ function: 'encuestas', document: 'no_existe', channel: 'simulacion', recipients: ['a@x.com'] }, { store: system.store }),
+    () => campaignSend({ function: 'encuestas', document: 'no_existe', channel: 'simulacion', recipients: [mailbox('a', 'x.com')] }, { store: system.store }),
     (e) => e.code === 'E_CAMPAIGN_DOC_NOT_FOUND',
   );
 });
@@ -222,7 +223,7 @@ test('campanas: rechaza canal invalido para la funcion, cron invalido y lista va
     // Encuestas no admite un canal inexistente (solo email/WhatsApp/simulacion).
     const badChannel = await t.call('/admin/campaigns', {
       method: 'POST', profile: 'administrador',
-      body: { function: 'encuestas', channel: 'sms', document: 'satisfaccion', cron_expr: '0 9 * * *', recipients: ['a@x.com'] },
+      body: { function: 'encuestas', channel: 'sms', document: 'satisfaccion', cron_expr: '0 9 * * *', recipients: [mailbox('a', 'x.com')] },
     });
     assert.equal(badChannel.status, 400);
     assert.equal(badChannel.json.error.code, 'E_CAMPAIGN_CHANNEL');
@@ -230,7 +231,7 @@ test('campanas: rechaza canal invalido para la funcion, cron invalido y lista va
     // Cron invalido.
     const badCron = await t.call('/admin/campaigns', {
       method: 'POST', profile: 'administrador',
-      body: { function: 'informacion', channel: 'simulacion', document: 'nuevo_servicio', cron_expr: 'no-cron', recipients: ['a@x.com'] },
+      body: { function: 'informacion', channel: 'simulacion', document: 'nuevo_servicio', cron_expr: 'no-cron', recipients: [mailbox('a', 'x.com')] },
     });
     assert.equal(badCron.status, 400);
 

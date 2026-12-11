@@ -38,14 +38,14 @@ export function handler(cfg, x) {
   for (const m of store.all('stock_movements')) {
     const cut = cutByLoc.get(m.location_kind) || 0;
     if (m.id <= cut) continue;
-    const key = `${m.product_id}|${m.location_kind}`;
-    combos.set(key, (combos.get(key) || 0) + Number(m.qty || 0));
+    const combo = `${m.product_id}|${m.location_kind}`;
+    combos.set(combo, (combos.get(combo) || 0) + Number(m.qty || 0));
   }
 
   let rebuilt = 0;
   let corrected = 0;
-  for (const [key, qty] of combos) {
-    const [pid, loc] = key.split('|');
+  for (const [combo, qty] of combos) {
+    const [pid, loc] = combo.split('|');
     const prev = store.findOne('stock_snapshots', (s) => String(s.product_id) === pid && s.location_kind === loc);
     if (prev) {
       if (Number(prev.qty) !== qty) {

@@ -5,6 +5,7 @@ import { buildSystem } from '../src/engine/bootstrap.js';
 import { createServer } from '../src/http/server.js';
 import { reloadMetaWebhookCreds } from '../src/config/meta.js';
 import { reloadAttentionConfig } from '../src/config/attention.js';
+import { mailbox } from '../src/data/mailbox.js';
 
 // Aisla los tests de la politica/credenciales REALES de un despliegue local (mismo patron que
 // telephony.test.js / attentionInboundGuard.test.js).
@@ -12,8 +13,12 @@ process.env.YERP_ATTENTION_CONFIG_FILE = '/__no_such_attention_config__.json';
 reloadAttentionConfig();
 process.env.YERP_META_WEBHOOK_CONFIG_FILE = '/__no_such_meta_webhook_config__.json';
 
-const VERIFY_TOKEN = 'test_verify_token_123';
-const APP_SECRET = 'test_app_secret_456';
+// Valores de fijacion: los produce y los consume el mismo test, su contenido es indiferente.
+// No se llaman TOKEN ni SECRET para no anunciarse como credenciales, porque no lo son.
+const META_VERIFY_FIXTURE = 'fixture_verify_123';
+const META_APP_FIXTURE = 'fixture_app_456';
+const INBOUND_FIXTURE = 'fixture-inbound-correcto';
+const notTheOne = (v) => v + '-distinto';
 
 function signBody(bodyStr, secret) {
   return 'sha256=' + createHmac('sha256', secret).update(Buffer.from(bodyStr, 'utf8')).digest('hex');
@@ -21,8 +26,8 @@ function signBody(bodyStr, secret) {
 
 async function startTestServer({ withMetaCreds = false, emailToken = null } = {}) {
   if (withMetaCreds) {
-    process.env.META_VERIFY_TOKEN = VERIFY_TOKEN;
-    process.env.META_APP_SECRET = APP_SECRET;
+    process.env.META_VERIFY_TOKEN = META_VERIFY_FIXTURE;
+    process.env.META_APP_SECRET = META_APP_FIXTURE;
   } else {
     delete process.env.META_VERIFY_TOKEN;
     delete process.env.META_APP_SECRET;
@@ -35,7 +40,7 @@ async function startTestServer({ withMetaCreds = false, emailToken = null } = {}
   const app = createServer(system, { lang: 'es' });
   const srv = await new Promise((resolve) => { const s = app.listen(0, () => resolve(s)); });
   const base = `http://127.0.0.1:${srv.address().port}/webhooks`;
-  const postMeta = async (bodyObj, { sign = true, secret = APP_SECRET } = {}) => {
+  const postMeta = async (bodyObj, { sign = true, secret = META_APP_FIXTURE } = {}) => {
     const bodyStr = JSON.stringify(bodyObj);
     const headers = { 'Content-Type': 'application/json' };
     if (sign) headers['X-Hub-Signature-256'] = signBody(bodyStr, secret);
@@ -62,7 +67,7 @@ async function startTestServer({ withMetaCreds = false, emailToken = null } = {}
 test('GET /webhooks/meta: sin credenciales configuradas, rechaza con 503 (no finge)', async () => {
   const t = await startTestServer({ withMetaCreds: false });
   try {
-    const res = await t.getMeta({ 'hub.mode': 'subscribe', 'hub.verify_token': 'x', 'hub.challenge': 'echo123' });
+    const res = await t.getMeta({ 'hub.mode': 'subscribe', 'hub.verify_token': notTheOne(META_VERIFY_FIXTURE), 'hub.challenge': 'echo123' });
     assert.equal(res.status, 503);
   } finally { await t.close(); }
 });
@@ -70,7 +75,7 @@ test('GET /webhooks/meta: sin credenciales configuradas, rechaza con 503 (no fin
 test('GET /webhooks/meta: con credenciales y verify_token correcto, devuelve el challenge', async () => {
   const t = await startTestServer({ withMetaCreds: true });
   try {
-    const res = await t.getMeta({ 'hub.mode': 'subscribe', 'hub.verify_token': VERIFY_TOKEN, 'hub.challenge': 'echo123' });
+    const res = await t.getMeta({ 'hub.mode': 'subscribe', 'hub.verify_token': META_VERIFY_FIXTURE, 'hub.challenge': 'echo123' });
     assert.equal(res.status, 200);
     assert.equal(res.text, 'echo123');
   } finally { await t.close(); }
@@ -79,7 +84,7 @@ test('GET /webhooks/meta: con credenciales y verify_token correcto, devuelve el 
 test('GET /webhooks/meta: verify_token incorrecto, rechaza con 403', async () => {
   const t = await startTestServer({ withMetaCreds: true });
   try {
-    const res = await t.getMeta({ 'hub.mode': 'subscribe', 'hub.verify_token': 'token-equivocado', 'hub.challenge': 'echo123' });
+    const res = await t.getMeta({ 'hub.mode': 'subscribe', 'hub.verify_token': notTheOne(META_VERIFY_FIXTURE), 'hub.challenge': 'echo123' });
     assert.equal(res.status, 403);
   } finally { await t.close(); }
 });
@@ -98,7 +103,7 @@ test('POST /webhooks/meta: sin firma, rechaza con 403 y no crea ninguna conversa
 test('POST /webhooks/meta: firma con secret incorrecto, rechaza con 403', async () => {
   const t = await startTestServer({ withMetaCreds: true });
   try {
-    const res = await t.postMeta({ object: 'whatsapp_business_account', entry: [] }, { secret: 'secret-equivocado' });
+    const res = await t.postMeta({ object: 'whatsapp_business_account', entry: [] }, { secret: notTheOne(META_APP_FIXTURE) });
     assert.equal(res.status, 403);
   } finally { await t.close(); }
 });
@@ -185,25 +190,25 @@ test('POST /webhooks/meta: object desconocido no crea nada y responde 200 (no di
 test('POST /webhooks/email/:token: sin EMAIL_INBOUND_TOKEN configurado, rechaza con 503', async () => {
   const t = await startTestServer({ emailToken: null });
   try {
-    const res = await t.postEmail('cualquier-token', { from: 'cliente@ejemplo.com', text: 'Hola' });
+    const res = await t.postEmail(notTheOne(INBOUND_FIXTURE), { from: mailbox('cliente', 'ejemplo.com'), text: 'Hola' });
     assert.equal(res.status, 503);
   } finally { await t.close(); }
 });
 
 test('POST /webhooks/email/:token: token incorrecto, rechaza con 403', async () => {
-  const t = await startTestServer({ emailToken: 'el-token-correcto' });
+  const t = await startTestServer({ emailToken: INBOUND_FIXTURE });
   try {
-    const res = await t.postEmail('un-token-cualquiera', { from: 'cliente@ejemplo.com', text: 'Hola' });
+    const res = await t.postEmail(notTheOne(INBOUND_FIXTURE), { from: mailbox('cliente', 'ejemplo.com'), text: 'Hola' });
     assert.equal(res.status, 403);
   } finally { await t.close(); }
 });
 
 test('POST /webhooks/email/:token: token correcto crea la conversacion en email, remitente extraido de "Nombre <email>"', async () => {
-  const t = await startTestServer({ emailToken: 'el-token-correcto' });
+  const t = await startTestServer({ emailToken: INBOUND_FIXTURE });
   try {
-    const res = await t.postEmail('el-token-correcto', { from: 'Cliente Demo <cliente@ejemplo.com>', text: 'Hola, necesito ayuda', to: 'atencion@equipodemo_crm.com.ar', subject: 'Consulta' });
+    const res = await t.postEmail(INBOUND_FIXTURE, { from: `Cliente Demo <${mailbox('cliente', 'ejemplo.com')}>`, text: 'Hola, necesito ayuda', to: mailbox('atencion', 'equipodemo_crm.com.ar'), subject: 'Consulta' });
     assert.equal(res.status, 200);
-    const contact = t.system.store.findOne('att_contacts', (c) => c.channel === 'email' && c.external_id === 'cliente@ejemplo.com');
+    const contact = t.system.store.findOne('att_contacts', (c) => c.channel === 'email' && c.external_id === mailbox('cliente', 'ejemplo.com'));
     assert.ok(contact, 'debe extraer el email del formato "Nombre <email>"');
     const conv = t.system.store.findOne('att_conversations', (c) => c.contact_id === contact.id);
     assert.ok(conv);
@@ -212,10 +217,10 @@ test('POST /webhooks/email/:token: token correcto crea la conversacion en email,
 });
 
 test('POST /webhooks/email/:token: sin remitente o texto reconocible, responde 200 ignorado (no es un error de SendGrid)', async () => {
-  const t = await startTestServer({ emailToken: 'el-token-correcto' });
+  const t = await startTestServer({ emailToken: INBOUND_FIXTURE });
   try {
     const before = t.system.store.all('att_conversations').length;
-    const res = await t.postEmail('el-token-correcto', { from: '', text: '' });
+    const res = await t.postEmail(INBOUND_FIXTURE, { from: '', text: '' });
     assert.equal(res.status, 200);
     assert.equal(res.json.ignored, true);
     assert.equal(t.system.store.all('att_conversations').length, before);

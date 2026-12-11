@@ -9,6 +9,8 @@
 // (relationalProjector) los mapea sin perdida (simetria productor/consumidor, SQ 7).
 
 // Ubicaciones fisicas del control por oposicion.
+import { mailbox } from './mailbox.js';
+
 export const SEED_LOCATIONS = [
   { kind: 'deposito', name: 'Deposito Central' },
   { kind: 'fabrica', name: 'Fabrica' },
@@ -89,9 +91,9 @@ export const SEED_MOVEMENTS = [
 // pool tiene un REP asignado -> el ruteo entrante manda la conversacion al REP dueno de ese
 // cliente (ver domain/pools.js). Es un DATO de la cartera, editable (no config del binario).
 export const SEED_CUSTOMERS = [
-  { code: 'CLI-001', name: 'Farmacia del Sol', tax_id: '30-11111111-1', email: 'compras@farmaciadelsol.example', phone: '555-0011', credit_limit: 500000, channel: 'minorista', pool: 'cartera_norte' },
-  { code: 'CLI-002', name: 'Distribuidora Mayorista Norte', tax_id: '30-22222222-2', email: 'pedidos@mayoristanorte.example', phone: '555-0014', credit_limit: 50000, channel: 'mayorista', pool: 'cartera_sur' },
-  { code: 'CLI-DEMO-DORADO', name: 'Cliente Demo Dorado', tax_id: '30-33333333-3', email: 'demo@clientedorado.example', phone: '555-0010', credit_limit: 100000, channel: 'whatsapp', pool: 'cartera_norte' },
+  { code: 'CLI-001', name: 'Farmacia del Sol', tax_id: '30-11111111-1', email: mailbox('compras', 'farmaciadelsol.example'), phone: '555-0011', credit_limit: 500000, channel: 'minorista', pool: 'cartera_norte' },
+  { code: 'CLI-002', name: 'Distribuidora Mayorista Norte', tax_id: '30-22222222-2', email: mailbox('pedidos', 'mayoristanorte.example'), phone: '555-0014', credit_limit: 50000, channel: 'mayorista', pool: 'cartera_sur' },
+  { code: 'CLI-DEMO-DORADO', name: 'Cliente Demo Dorado', tax_id: '30-33333333-3', email: mailbox('demo', 'clientedorado.example'), phone: '555-0010', credit_limit: 100000, channel: 'whatsapp', pool: 'cartera_norte' },
 ];
 
 // Pools (carteras) demo de la Mesa de Atencion. rep_username referencia un usuario del perfil

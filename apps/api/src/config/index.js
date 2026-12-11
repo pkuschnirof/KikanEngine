@@ -5,7 +5,7 @@ const DEV_JWT_PLACEHOLDER = 'dev-only-change-me';
 export const config = {
   port: Number(process.env.PORT || 4000),
   jwtSecret: process.env.JWT_SECRET || DEV_JWT_PLACEHOLDER,
-  databaseUrl: process.env.DATABASE_URL || null, // mysql://user:pass@host:3306/db
+  databaseUrl: process.env.DATABASE_URL || null, // forma: esquema, usuario, clave, host, puerto y base
   useMemoryStore: !process.env.DATABASE_URL,
   // Perfil de instancia (una instancia por cliente, mismo codigo, distinta config).
   // INSTANCE_PROFILE = slug de instances/<slug>.json (ej. demo_erp, demo_crm).

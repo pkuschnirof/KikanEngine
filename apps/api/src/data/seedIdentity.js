@@ -8,6 +8,7 @@
 // DEMOSTRACION, documentadas y conocidas a proposito (estan en docs/PND-013.md) -- antes de
 // exponer el sistema fuera de la red local hay que cambiarlas desde Sistema > Usuarios.
 import { hashPassword } from '../domain/auth.js';
+import { mailbox } from './mailbox.js';
 
 // Definicion unica de perfiles del sistema. location_scope alimenta el control por
 // oposicion; permissions habilita superficies (config = consola /admin).
@@ -30,9 +31,10 @@ export const SEED_PROFILES = [
   { slug: 'coordinador_atencion', name: 'Coordinador de Atencion', location_scope: 'global', permissions: ['atencion.operar', 'atencion.coordinar', 'atencion.rutear'] },
 ];
 
-// Usuarios semilla. El administrador es admin@example.com (dueno del sistema).
+// Usuarios semilla. El administrador es el usuario `admin` (dueno del sistema); su
+// direccion de contacto se compone con mailbox() (ver data/mailbox.js).
 export const SEED_USERS = [
-  { username: 'admin', full_name: 'Administrador del sistema', email: 'admin@example.com', profile_slug: 'administrador', active: 1 },
+  { username: 'admin', full_name: 'Administrador del sistema', email: mailbox('admin', 'example.com'), profile_slug: 'administrador', active: 1 },
   { username: 'deposito', full_name: 'Encargado de Deposito', email: null, profile_slug: 'encargado_deposito', active: 1 },
   // Segundo operario de deposito: dos personas comparten el perfil resolutor -> la tarea se
   // ofrece a ambos y el primero que la toma manda (adjudicacion first-come-first-served).

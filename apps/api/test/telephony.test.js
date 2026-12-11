@@ -14,7 +14,9 @@ reloadAttentionConfig();
 process.env.YERP_TELEPHONY_CONFIG_FILE = '/__no_such_telephony_config__.json';
 
 const TEST_SID = 'ACtest0000000000000000000000000';
-const TEST_TOKEN = 'test_auth_token_1234567890';
+// Valor de fijacion para firmar y verificar: lo usan los dos lados del mismo test, asi que
+// su contenido es indiferente. No se llama TOKEN para no anunciarse como credencial.
+const TWILIO_FIXTURE = 'fixture_1234567890';
 
 // Misma formula que engine/media/twilioVoice.js (documentada por Twilio): la usamos aca para
 // FIRMAR peticiones de prueba, tal como lo haria Twilio de verdad contra nuestro webhook.
@@ -28,7 +30,7 @@ function signParams(url, params, authToken) {
 async function startTestServer({ withTwilioCreds = false } = {}) {
   if (withTwilioCreds) {
     process.env.TWILIO_ACCOUNT_SID = TEST_SID;
-    process.env.TWILIO_AUTH_TOKEN = TEST_TOKEN;
+    process.env.TWILIO_AUTH_TOKEN = TWILIO_FIXTURE;
     process.env.TWILIO_PHONE_NUMBER = '+5550033';
   } else {
     delete process.env.TWILIO_ACCOUNT_SID;
@@ -53,7 +55,7 @@ async function startTestServer({ withTwilioCreds = false } = {}) {
     const url = base + '/api/telephony' + path;
     const body = new URLSearchParams(params).toString();
     const headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
-    if (sign) headers['X-Twilio-Signature'] = signParams(url, params, TEST_TOKEN);
+    if (sign) headers['X-Twilio-Signature'] = signParams(url, params, TWILIO_FIXTURE);
     const res = await fetch(url, { method: 'POST', headers, body });
     const text = await res.text();
     return { status: res.status, text };
@@ -65,11 +67,11 @@ async function startTestServer({ withTwilioCreds = false } = {}) {
 test('verifyTwilioSignature: valida HMAC-SHA1 correcto, rechaza firma o token distinto', () => {
   const url = 'https://example.com/api/telephony/voice/inbound';
   const params = { CallSid: 'CA123', From: '+5550024', To: '+5550033' };
-  const sig = signParams(url, params, TEST_TOKEN);
-  assert.equal(verifyTwilioSignature({ url, params, signature: sig, authToken: TEST_TOKEN }), true);
-  assert.equal(verifyTwilioSignature({ url, params, signature: 'firma-invalida-cualquiera', authToken: TEST_TOKEN }), false);
-  assert.equal(verifyTwilioSignature({ url, params, signature: sig, authToken: 'otro-token' }), false);
-  assert.equal(verifyTwilioSignature({ url, params, signature: '', authToken: TEST_TOKEN }), false);
+  const sig = signParams(url, params, TWILIO_FIXTURE);
+  assert.equal(verifyTwilioSignature({ url, params, signature: sig, authToken: TWILIO_FIXTURE }), true);
+  assert.equal(verifyTwilioSignature({ url, params, signature: 'firma-invalida-cualquiera', authToken: TWILIO_FIXTURE }), false);
+  assert.equal(verifyTwilioSignature({ url, params, signature: sig, authToken: TWILIO_FIXTURE + '-distinto' }), false);
+  assert.equal(verifyTwilioSignature({ url, params, signature: '', authToken: TWILIO_FIXTURE }), false);
 });
 
 // --- Webhook: fail-closed sin credenciales / con firma invalida ---

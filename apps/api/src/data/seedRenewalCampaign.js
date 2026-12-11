@@ -13,18 +13,19 @@
 // cada mensaje entrante nuevo que llega a la Mesa.
 import { createCampaign, listCampaigns } from '../domain/campaigns.js';
 import { campaignChannels } from '../config/campaignDocs.js';
+import { mailbox } from './mailbox.js';
 
 const MIN = 60 * 1000;
 const DAY = 24 * 60 * MIN;
 
 const AFFILIATES = [
-  { code: 'AFI-001', name: 'Contacto 001', email: 'contacto001@mail.example', phone: '555-0004', pool: 'cartera_norte' },
-  { code: 'AFI-002', name: 'Contacto 002', email: 'contacto002@mail.example', phone: '555-0006', pool: 'cartera_sur' },
-  { code: 'AFI-003', name: 'Contacto 003', email: 'contacto003@mail.example', phone: '555-0007', pool: 'cartera_norte' },
-  { code: 'AFI-004', name: 'Contacto 004', email: 'contacto004@mail.example', phone: '555-0002', pool: 'cartera_sur' },
-  { code: 'AFI-005', name: 'Contacto 005', email: 'contacto005@mail.example', phone: '555-0003', pool: 'cartera_norte' },
-  { code: 'AFI-006', name: 'Contacto 006', email: 'contacto006@mail.example', phone: '555-0005', pool: 'cartera_sur' },
-  { code: 'AFI-007', name: 'Contacto 007', email: 'contacto007@mail.example', phone: '555-0001', pool: null },
+  { code: 'AFI-001', name: 'Contacto 001', email: mailbox('contacto001', 'mail.example'), phone: '555-0004', pool: 'cartera_norte' },
+  { code: 'AFI-002', name: 'Contacto 002', email: mailbox('contacto002', 'mail.example'), phone: '555-0006', pool: 'cartera_sur' },
+  { code: 'AFI-003', name: 'Contacto 003', email: mailbox('contacto003', 'mail.example'), phone: '555-0007', pool: 'cartera_norte' },
+  { code: 'AFI-004', name: 'Contacto 004', email: mailbox('contacto004', 'mail.example'), phone: '555-0002', pool: 'cartera_sur' },
+  { code: 'AFI-005', name: 'Contacto 005', email: mailbox('contacto005', 'mail.example'), phone: '555-0003', pool: 'cartera_norte' },
+  { code: 'AFI-006', name: 'Contacto 006', email: mailbox('contacto006', 'mail.example'), phone: '555-0005', pool: 'cartera_sur' },
+  { code: 'AFI-007', name: 'Contacto 007', email: mailbox('contacto007', 'mail.example'), phone: '555-0001', pool: null },
 ];
 
 const CHANNELS = {

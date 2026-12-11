@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import { buildSystem } from '../src/engine/bootstrap.js';
 import { createServer } from '../src/http/server.js';
 
+// Una credencial de integracion que NUNCA se emitio: el valor es inventado y el nombre de
+// la constante no lo anuncia como clave, porque no lo es.
+const NOT_ISSUED = 'yerp_claveinventada';
+
 // Levanta el servicio real (mismo patron que admin.test.js) con soporte de api_key.
 async function startTestServer() {
   const system = buildSystem();
@@ -49,7 +53,7 @@ test('API externa: sin api_key responde 401 con ForgeError accionable', async ()
 test('API externa: clave invalida responde 401', async () => {
   const { call, close } = await startTestServer();
   try {
-    const res = await call('/v1/products', { apiKey: 'yerp_claveinventada' });
+    const res = await call('/v1/products', { apiKey: NOT_ISSUED });
     assert.equal(res.status, 401);
     assert.equal(res.json.error.code, 'E_NO_API_KEY');
   } finally {

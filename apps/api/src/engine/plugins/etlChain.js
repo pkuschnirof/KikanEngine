@@ -9,22 +9,22 @@
 // bajo cfg.from (o defaultKey). Devuelve SIEMPRE un arreglo.
 export function readChainRows(cfg = {}, x = {}, defaultKey = 'etl_rows') {
   if (Array.isArray(cfg.rows)) return cfg.rows;
-  const key = cfg.from || defaultKey;
+  const ctxKey = cfg.from || defaultKey;
   let ctx = null;
   if (x?.run?.id != null && typeof x.store?.get === 'function') {
     ctx = x.store.get('pipeline_runs', x.run.id)?.context || null;
   } else if (x?.run?.context) {
     ctx = x.run.context;
   }
-  const v = ctx ? ctx[key] : null;
+  const v = ctx ? ctx[ctxKey] : null;
   return Array.isArray(v) ? v : [];
 }
 
-// Deja el lote de salida en el contexto de la corrida bajo `key` (para el paso siguiente).
+// Deja el lote de salida en el contexto de la corrida bajo `ctxKey` (para el paso siguiente).
 // Sin corrida (uso directo del plugin / test) no persiste: el llamador usa el return.
-export function writeChainRows(x = {}, key = 'etl_rows', rows = []) {
+export function writeChainRows(x = {}, ctxKey = 'etl_rows', rows = []) {
   if (x?.run?.id != null && typeof x.store?.update === 'function') {
     const run = x.store.get('pipeline_runs', x.run.id) || x.run;
-    x.store.update('pipeline_runs', x.run.id, { context: { ...(run.context || {}), [key]: rows } });
+    x.store.update('pipeline_runs', x.run.id, { context: { ...(run.context || {}), [ctxKey]: rows } });
   }
 }

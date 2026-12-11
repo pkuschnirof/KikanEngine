@@ -15,7 +15,7 @@ INSERT IGNORE INTO profiles (slug, name, location_scope, permissions_json) VALUE
   ('administrador',      'Administrador',         'global',   JSON_ARRAY('config.*','kawas.*','sazanamis.*','acciones.*','roles.*','usuarios.*','branding.*','abm.*'));
 
 -- ============ Usuarios ============
--- El administrador es admin@example.com (dueno del sistema).
+-- El administrador es el usuario `admin` (dueno del sistema).
 -- Dos operarios comparten el perfil Encargado de Deposito (deposito + deposito2): la tarea se
 -- ofrece a ambos y el primero que la toma manda (adjudicacion first-come-first-served).
 -- Las filas de siembra de `users` se retiraron de esta distribucion.

@@ -228,7 +228,7 @@ export default function Campanias() {
             </div>
             <div className="field" style={{ flex: '1 1 240px' }}>
               <label className="field-label">{t('Manual (uno por linea)')}</label>
-              <textarea className="input" value={manual} onChange={(e) => setManual(e.target.value)} rows={5} placeholder={t('afiliado@correo.com')} {...nac('campanias.field.manual', 'field')} />
+              <textarea className="input" value={manual} onChange={(e) => setManual(e.target.value)} rows={5} placeholder={t('un correo por linea')} {...nac('campanias.field.manual', 'field')} />
             </div>
           </div>
         </div>

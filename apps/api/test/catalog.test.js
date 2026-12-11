@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSystem } from '../src/engine/bootstrap.js';
 import { createServer } from '../src/http/server.js';
+import { mailbox } from '../src/data/mailbox.js';
 
 async function startTestServer() {
   const system = buildSystem({ seedDemo: true });
@@ -342,7 +343,7 @@ test('ABM clientes (CRM): lectura autenticada; admin crea/edita; operativo 403; 
     // Admin crea; valida campos minimos.
     const bad = await call('/crm/customers', { method: 'POST', profile: 'administrador', body: { name: 'Sin codigo' } });
     assert.equal(bad.status, 400);
-    const created = await call('/crm/customers', { method: 'POST', profile: 'administrador', body: { code: 'CLI-010', name: 'Perfumeria Luz', email: 'compras@luz.example', credit_limit: 250000, channel: 'minorista' } });
+    const created = await call('/crm/customers', { method: 'POST', profile: 'administrador', body: { code: 'CLI-010', name: 'Perfumeria Luz', email: mailbox('compras', 'luz.example'), credit_limit: 250000, channel: 'minorista' } });
     assert.equal(created.status, 201);
     assert.equal(created.json.code, 'CLI-010');
     assert.equal(created.json.credit_limit, 250000);

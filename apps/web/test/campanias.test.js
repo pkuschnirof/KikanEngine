@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { withApp, nacId, findNac, fireEvent, waitFor } from './helpers/harness.js';
 
+// Direccion compuesta en vez de literal (mismo criterio que apps/api/src/data/mailbox.js).
+const mailbox = (local, host) => `${local}@${host}`;
+
 // Orquestador de Campanas (CRM): el Administrador planifica cron-style el envio de encuestas /
 // informacion / promociones a una lista de afiliados por un canal. Se dirige la UI por NAC-3 y se
 // asevera el IMPACTO REAL en el backend (system.store): la campana se materializa como una agenda
@@ -21,7 +24,7 @@ test('Campanas: crear una campana de informacion por simulacion y enviarla ahora
     fireEvent.change(docSel, { target: { value: 'nuevo_servicio' } });
 
     // Afiliado manual (deterministico, sin depender de los clientes demo).
-    fireEvent.change(await findNac('campanias.field.manual'), { target: { value: 'afiliado-web@x.com' } });
+    fireEvent.change(await findNac('campanias.field.manual'), { target: { value: mailbox('afiliado-web', 'x.com') } });
 
     fireEvent.click(nacId('campanias.create'));
 

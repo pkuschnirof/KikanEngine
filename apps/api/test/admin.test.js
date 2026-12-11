@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { buildSystem } from '../src/engine/bootstrap.js';
 import { createServer } from '../src/http/server.js';
 import { DEFS_ROOT } from '../src/catalog/loader.js';
+import { mailbox } from '../src/data/mailbox.js';
 
 // Levanta el servicio real y devuelve un helper HTTP (mismo patron que engine.test.js).
 async function startTestServer() {
@@ -35,8 +36,8 @@ test('seed de identidad: existe el rol administrador y el usuario semilla', () =
   assert.ok(admin, 'debe existir el perfil administrador');
   assert.equal(admin.location_scope, 'global');
 
-  const seedUser = store.findOne('users', (u) => u.email === 'admin@example.com');
-  assert.ok(seedUser, 'debe existir el usuario semilla admin@example.com');
+  const seedUser = store.findOne('users', (u) => u.email === mailbox('admin', 'example.com'));
+  assert.ok(seedUser, 'debe existir el usuario semilla administrador');
   assert.equal(seedUser.username, 'admin');
 
   // vinculo usuario semilla <-> administrador
@@ -129,13 +130,13 @@ test('ABM de roles: crear un rol nuevo y rechazar el duplicado', async () => {
 test('ABM de usuarios: crear un usuario con rol y verlo en la lista', async () => {
   const { call, close } = await startTestServer();
   try {
-    const created = await call('/admin/users', { method: 'POST', profile: 'administrador', body: { username: 'jperez', full_name: 'Juan Perez', email: 'j@demo_erp.com', profile_slug: 'encargado_reparto' } });
+    const created = await call('/admin/users', { method: 'POST', profile: 'administrador', body: { username: 'jperez', full_name: 'Juan Perez', email: mailbox('j', 'demo_erp.com'), profile_slug: 'encargado_reparto' } });
     assert.equal(created.status, 201);
     assert.ok(created.json.roles.includes('encargado_reparto'));
 
     const list = await call('/admin/users', { profile: 'administrador' });
     assert.ok(list.json.some((u) => u.username === 'jperez'));
-    assert.ok(list.json.some((u) => u.email === 'admin@example.com'));
+    assert.ok(list.json.some((u) => u.email === mailbox('admin', 'example.com')));
   } finally {
     await close();
   }

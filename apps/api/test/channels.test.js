@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import * as email from '../src/engine/channels/email.channel.js';
 import * as waba from '../src/engine/channels/whatsapp_waba.channel.js';
 import { reloadChannelCreds } from '../src/config/channels.js';
+import { mailbox } from '../src/data/mailbox.js';
 
 // Aisla los tests del channels_config.json local: apunta a un archivo inexistente para que la
 // unica fuente de credenciales sea el env que cada test setea (gated cuando no lo setea).
@@ -28,35 +29,35 @@ function withFetch(impl, fn) {
 test('email: sin credenciales -> E_CHANNEL_NOT_CONFIGURED (no finge)', async () => {
   delete process.env.SENDGRID_KEY; delete process.env.EMAIL_FROM;
   await assert.rejects(
-    () => email.send(conv('email', 'x@y.com'), 'hola', { store: makeStore() }),
+    () => email.send(conv('email', mailbox('x', 'y.com')), 'hola', { store: makeStore() }),
     (e) => e.code === 'E_CHANNEL_NOT_CONFIGURED',
   );
 });
 
 test('email: con credenciales envia por SendGrid y deja prueba en att_outbox', async () => {
-  process.env.SENDGRID_KEY = 'SG.test'; process.env.EMAIL_FROM = 'no-reply@test.com';
+  process.env.SENDGRID_KEY = 'SG.test'; process.env.EMAIL_FROM = mailbox('no-reply', 'test.com');
   const store = makeStore();
   let captured = null;
   await withFetch(async (url, opts) => {
     captured = { url, body: JSON.parse(opts.body) };
     return { status: 202, headers: new Map([['x-message-id', 'msg-123']]), text: async () => '' };
   }, async () => {
-    const res = await email.send(conv('email', 'dest@test.com'), 'Hola mundo', { store, subject: 'Asunto' });
+    const res = await email.send(conv('email', mailbox('dest', 'test.com')), 'Hola mundo', { store, subject: 'Asunto' });
     assert.equal(res.ok, true);
     assert.equal(res.external_id, 'msg-123');
   });
   assert.ok(String(captured.url).includes('sendgrid.com'));
-  assert.equal(captured.body.personalizations[0].to[0].email, 'dest@test.com');
+  assert.equal(captured.body.personalizations[0].to[0].email, mailbox('dest', 'test.com'));
   const out = store.rows.find((r) => r.table === 'att_outbox');
   assert.ok(out && out.channel === 'email' && out.external_id === 'msg-123', 'quedo la prueba de envio');
   delete process.env.SENDGRID_KEY; delete process.env.EMAIL_FROM;
 });
 
 test('email: SendGrid rechaza -> E_EMAIL_SEND_FAILED y NO deja outbox (no finge)', async () => {
-  process.env.SENDGRID_KEY = 'SG.test'; process.env.EMAIL_FROM = 'no-reply@test.com';
+  process.env.SENDGRID_KEY = 'SG.test'; process.env.EMAIL_FROM = mailbox('no-reply', 'test.com');
   const store = makeStore();
   await withFetch(async () => ({ status: 403, headers: new Map(), text: async () => '{"errors":[{"message":"sender not verified"}]}' }), async () => {
-    await assert.rejects(() => email.send(conv('email', 'd@test.com'), 'hola', { store }), (e) => e.code === 'E_EMAIL_SEND_FAILED');
+    await assert.rejects(() => email.send(conv('email', mailbox('d', 'test.com')), 'hola', { store }), (e) => e.code === 'E_EMAIL_SEND_FAILED');
   });
   assert.equal(store.rows.filter((r) => r.table === 'att_outbox').length, 0, 'no registra saliente si fallo');
   delete process.env.SENDGRID_KEY; delete process.env.EMAIL_FROM;

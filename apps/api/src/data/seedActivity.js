@@ -15,6 +15,7 @@
 // conversaciones con seed_activity y no vuelve a sembrar si ya existen. ASCII puro (SQ 3). Los
 // timestamps se derivan de Date.now() al arrancar (dato demo, no un fixture de test).
 import { createCampaign, listCampaigns } from '../domain/campaigns.js';
+import { mailbox } from './mailbox.js';
 
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
@@ -23,14 +24,14 @@ const DAY = 24 * HOUR;
 // Clientes extra para dar volumen a la cartera. Idempotente por code. pool null -> cae al
 // Coordinador (genera backlog sin asignar, util para el tablero de anormalidades).
 const EXTRA_CUSTOMERS = [
-  { code: 'CLI-003', name: 'Perfumeria Belle', tax_id: '30-33333333-3', email: 'ventas@belle.example', phone: '555-0010', credit_limit: 300000, channel: 'minorista', pool: 'cartera_norte' },
-  { code: 'CLI-004', name: 'Cadena Salud SA', tax_id: '30-44444444-4', email: 'compras@cadenasalud.example', phone: '555-0018', credit_limit: 800000, channel: 'mayorista', pool: 'cartera_sur' },
-  { code: 'CLI-005', name: 'Kiosco Central', tax_id: '30-55555555-5', email: 'central@kiosco.example', phone: '555-0009', credit_limit: 120000, channel: 'minorista', pool: 'cartera_norte' },
-  { code: 'CLI-006', name: 'Drogueria del Este', tax_id: '30-66666666-6', email: 'pedidos@drogueste.example', phone: '555-0015', credit_limit: 600000, channel: 'mayorista', pool: 'cartera_sur' },
-  { code: 'CLI-007', name: 'Farmacia Norte', tax_id: '30-77777777-7', email: 'info@farmanorte.example', phone: '555-0017', credit_limit: 250000, channel: 'minorista', pool: 'cartera_norte' },
-  { code: 'CLI-008', name: 'Mayorista Sur SRL', tax_id: '30-88888888-8', email: 'compras@maysur.example', phone: '555-0012', credit_limit: 70000, channel: 'mayorista', pool: 'cartera_sur' },
-  { code: 'CLI-009', name: 'Cosmetica Luna', tax_id: '30-99999999-9', email: 'hola@luna.example', phone: '555-0013', credit_limit: 180000, channel: 'minorista', pool: null },
-  { code: 'CLI-010', name: 'Distribuidora Andina', tax_id: '30-00000000-0', email: 'ventas@andina.example', phone: '555-0016', credit_limit: 900000, channel: 'mayorista', pool: null },
+  { code: 'CLI-003', name: 'Perfumeria Belle', tax_id: '30-33333333-3', email: mailbox('ventas', 'belle.example'), phone: '555-0010', credit_limit: 300000, channel: 'minorista', pool: 'cartera_norte' },
+  { code: 'CLI-004', name: 'Cadena Salud SA', tax_id: '30-44444444-4', email: mailbox('compras', 'cadenasalud.example'), phone: '555-0018', credit_limit: 800000, channel: 'mayorista', pool: 'cartera_sur' },
+  { code: 'CLI-005', name: 'Kiosco Central', tax_id: '30-55555555-5', email: mailbox('central', 'kiosco.example'), phone: '555-0009', credit_limit: 120000, channel: 'minorista', pool: 'cartera_norte' },
+  { code: 'CLI-006', name: 'Drogueria del Este', tax_id: '30-66666666-6', email: mailbox('pedidos', 'drogueste.example'), phone: '555-0015', credit_limit: 600000, channel: 'mayorista', pool: 'cartera_sur' },
+  { code: 'CLI-007', name: 'Farmacia Norte', tax_id: '30-77777777-7', email: mailbox('info', 'farmanorte.example'), phone: '555-0017', credit_limit: 250000, channel: 'minorista', pool: 'cartera_norte' },
+  { code: 'CLI-008', name: 'Mayorista Sur SRL', tax_id: '30-88888888-8', email: mailbox('compras', 'maysur.example'), phone: '555-0012', credit_limit: 70000, channel: 'mayorista', pool: 'cartera_sur' },
+  { code: 'CLI-009', name: 'Cosmetica Luna', tax_id: '30-99999999-9', email: mailbox('hola', 'luna.example'), phone: '555-0013', credit_limit: 180000, channel: 'minorista', pool: null },
+  { code: 'CLI-010', name: 'Distribuidora Andina', tax_id: '30-00000000-0', email: mailbox('ventas', 'andina.example'), phone: '555-0016', credit_limit: 900000, channel: 'mayorista', pool: null },
 ];
 
 // Pedidos de venta demo: [code cliente, estado, cantidad, precio unitario, dias atras].

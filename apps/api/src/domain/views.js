@@ -326,7 +326,8 @@ export function runView(store, def, { params = {}, limit = 50, offset = 0 } = {}
   // --- Plan de PIVOT: para cada columna pivot, el conjunto ORDENADO de valores-columna.
   // Orden = fixed_values (tal cual) + los extras (de values_from + los hallados en la data del
   // join) ordenados alfabeticamente. Mismo criterio que /stock (fijos primero, extras sorted).
-  const pivotPlans = new Map(); // col -> { values:[...], out:[{value,key,label_i18n}] }
+  // Por cada columna: el conjunto ordenado de valores y su salida (valor, clave y etiqueta i18n).
+  const pivotPlans = new Map();
   for (const col of def.columns) {
     if (!col.pivot) continue;
     const join = joinIndex.get(col.source);

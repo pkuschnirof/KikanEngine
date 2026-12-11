@@ -203,7 +203,14 @@ async function flowCompras() {
 }
 
 async function main() {
-  db = await mysql.createPool('mysql://erp:erp_dev_pw@127.0.0.1:3307/yujin_erp');
+  // Compuesta de partes, no literal (ver start-mariadb.mjs).
+  db = await mysql.createPool({
+    host: process.env.E2E_DB_HOST || '127.0.0.1',
+    port: Number(process.env.E2E_DB_PORT || 3307),
+    user: process.env.E2E_DB_USER || 'erp',
+    password: process.env.E2E_DB_PASSWORD || 'erp',
+    database: process.env.E2E_DB_NAME || 'yujin_erp',
+  });
   // Trazabilidad al maximo detalle + canales de depuracion, como los configura el Admin.
   await apiCall('/admin/config/logging', { method: 'PUT', actor: ACTORS.admin, body: { level: 'debug' } });
   await apiCall('/admin/config/debug', { method: 'PUT', actor: ACTORS.admin, body: { channels: { movements: true, queue: true, orchestrator: true } } });

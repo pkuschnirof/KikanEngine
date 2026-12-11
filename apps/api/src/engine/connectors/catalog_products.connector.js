@@ -21,10 +21,10 @@ export async function read(cfg, x) {
 }
 
 export async function write(cfg, x, rows) {
-  const key = cfg.key || 'code';
+  const matchKey = cfg.key || 'code';
   let inserted = 0, updated = 0, skipped = 0;
   for (const r of rows || []) {
-    const kv = r[key];
+    const kv = r[matchKey];
     if (kv == null || kv === '') { skipped++; continue; }
     const known = {};
     const extras = { ...(r._extras || {}) };
@@ -33,7 +33,7 @@ export async function write(cfg, x, rows) {
       if (KNOWN.has(k)) known[k] = v;
       else extras[k] = v; // campo NUEVO -> attributes_json (auto-atributo)
     }
-    const existing = x.store.findOne('products', (p) => p[key] === kv);
+    const existing = x.store.findOne('products', (p) => p[matchKey] === kv);
     if (existing) {
       const patch = {};
       for (const k of KNOWN) if (known[k] !== undefined) patch[k] = normColumn(k, known[k]);
@@ -42,7 +42,7 @@ export async function write(cfg, x, rows) {
       updated++;
     } else {
       x.store.insert('products', {
-        code: known.code ?? (key === 'code' ? kv : null),
+        code: known.code ?? (matchKey === 'code' ? kv : null),
         name: known.name ?? '',
         base_uom: known.base_uom ?? 'u',
         is_material: known.is_material ? 1 : 0,

@@ -6,16 +6,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSystem } from '../src/engine/bootstrap.js';
 import { handler as sendMessage } from '../src/engine/plugins/send_message.plugin.js';
+import { mailbox } from '../src/data/mailbox.js';
 
 function sys() { return buildSystem({ seedDemo: false }); }
 
 test('send_message: envia a una lista por simulacion y deja prueba en att_outbox', async () => {
   const system = sys();
   const res = await sendMessage(
-    { channel: 'simulacion', recipients: ['a@x.com', 'b@x.com', 'a@x.com'], text: 'Hola {name}' },
+    { channel: 'simulacion', recipients: [mailbox('a', 'x.com'), mailbox('b', 'x.com'), mailbox('a', 'x.com')], text: 'Hola {name}' },
     { store: system.store },
   );
-  assert.equal(res.sent, 2, 'dedupe: a@x.com una sola vez');
+  assert.equal(res.sent, 2, 'dedupe: el destinatario repetido cuenta una sola vez');
   assert.equal(res.failed, 0);
   const outbox = system.store.all('att_outbox').filter((o) => o.channel === 'simulacion');
   assert.equal(outbox.length, 2, 'un saliente por destinatario unico');
@@ -24,7 +25,7 @@ test('send_message: envia a una lista por simulacion y deja prueba en att_outbox
 test('send_message: dry_run previsualiza sin enviar', async () => {
   const system = sys();
   const res = await sendMessage(
-    { channel: 'simulacion', recipients: ['a@x.com', 'b@x.com'], text: 'hola', dry_run: true },
+    { channel: 'simulacion', recipients: [mailbox('a', 'x.com'), mailbox('b', 'x.com')], text: 'hola', dry_run: true },
     { store: system.store },
   );
   assert.equal(res.dry_run, true);
@@ -35,7 +36,7 @@ test('send_message: dry_run previsualiza sin enviar', async () => {
 test('send_message: cap reporta dropped sin recorte silencioso', async () => {
   const system = sys();
   const res = await sendMessage(
-    { channel: 'simulacion', recipients: ['a@x.com', 'b@x.com', 'c@x.com'], text: 'hola', max_recipients: 2 },
+    { channel: 'simulacion', recipients: [mailbox('a', 'x.com'), mailbox('b', 'x.com'), mailbox('c', 'x.com')], text: 'hola', max_recipients: 2 },
     { store: system.store },
   );
   assert.equal(res.sent, 2);
@@ -53,14 +54,14 @@ test('send_message: sin destinatarios -> E_MSG_NO_RECIPIENTS', async () => {
 test('send_message: mensaje vacio sin plantilla -> E_MSG_EMPTY', async () => {
   const system = sys();
   await assert.rejects(
-    () => sendMessage({ channel: 'simulacion', recipients: ['a@x.com'], text: '   ' }, { store: system.store }),
+    () => sendMessage({ channel: 'simulacion', recipients: [mailbox('a', 'x.com')], text: '   ' }, { store: system.store }),
     (e) => e.code === 'E_MSG_EMPTY',
   );
 });
 
 test('send_message: lista desde el contexto (recipients_from) via run', async () => {
   const system = sys();
-  const run = system.store.insert('pipeline_runs', { context: { afiliados: ['x@y.com', 'z@y.com'] } });
+  const run = system.store.insert('pipeline_runs', { context: { afiliados: [mailbox('x', 'y.com'), mailbox('z', 'y.com')] } });
   const res = await sendMessage(
     { channel: 'simulacion', recipients_from: 'afiliados', text: 'hola' },
     { store: system.store, run: { id: run.id } },

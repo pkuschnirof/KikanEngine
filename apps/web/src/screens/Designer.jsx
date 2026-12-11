@@ -721,14 +721,14 @@ export function KawaDesigner({ slug, onClose }) {
   function addTaskToStage(stageSlug) {
     const keys = new Set(tasks.map((t) => t.key || t.slug));
     let n = tasks.length + 1;
-    let key = 'tarea_' + n;
-    while (keys.has(key)) { n += 1; key = 'tarea_' + n; }
+    let taskKey = 'tarea_' + n;
+    while (keys.has(taskKey)) { n += 1; taskKey = 'tarea_' + n; }
     const task = {
-      key, stage_slug: stageSlug, sort_order: tasks.filter((t) => t.stage_slug === stageSlug).length + 1,
+      key: taskKey, stage_slug: stageSlug, sort_order: tasks.filter((t) => t.stage_slug === stageSlug).length + 1,
       required: true, assign_mode: 'profile', name_i18n: { es: 'Nueva tarea' }, guards: [],
     };
     mutate({ tasks: [...tasks, task] });
-    setSel({ type: 'task', id: key, stageSlug });
+    setSel({ type: 'task', id: taskKey, stageSlug });
     setHint(t('Tarea agregada a "{slug}". Renombrala en el inspector.', { slug: stageSlug }));
   }
   function renameTask(taskKey, name) {
@@ -852,7 +852,7 @@ export function KawaDesigner({ slug, onClose }) {
   //     memorizan arriba, antes de los early-return, para preservar el orden de hooks). ---
   function moveNode(id, x, y) { mutate({ ui_layout: { ...(def.ui_layout || {}), [id]: { x, y } } }); }
   function selectNode(id) {
-    if (id.startsWith('task:')) { const key = id.slice(5); const t = tasks.find((x) => (x.key || x.slug) === key); setSel({ type: 'task', id: key, stageSlug: t?.stage_slug }); }
+    if (id.startsWith('task:')) { const taskKey = id.slice(5); const t = tasks.find((x) => (x.key || x.slug) === taskKey); setSel({ type: 'task', id: taskKey, stageSlug: t?.stage_slug }); }
     else if (id.startsWith('wa:')) { const i = Number(id.slice(3)); setSel({ type: 'wa', id: i, stageSlug: was[i]?.phase_key }); cat.ensureSchema(cat.slugFor(was[i])); }
     else if (id.startsWith('stage:')) { const sl = id.slice(6); setSel({ type: 'stage', id: sl, stageSlug: sl }); }
   }

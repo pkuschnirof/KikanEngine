@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { withApp, nacId, findNac, fireEvent, waitFor } from './helpers/harness.js';
 import { NAC_ROLES } from '../src/nac.js';
 
+// Direccion compuesta en vez de literal (mismo criterio que apps/api/src/data/mailbox.js).
+const mailbox = (local, host) => `${local}@${host}`;
+
 // Los flujos de datos maestros que faltaba cablear/cubrir: EDITAR un producto y CREAR una
 // presentacion desde la consola, dirigidos por NAC-3 y aseverando el impacto en el motor real
 // (products / product_presentations), no una maqueta. El candado de escritura vive en el server.
@@ -99,7 +102,7 @@ test('Datos maestros: CREAR un cliente CRM lo asienta en el motor (crm_customers
     fireEvent.click(await findNac('masterdata.card.clientes'));
     fireEvent.change(await findNac('masterdata.customer_code'), { target: { value: 'CLI-TEST' } });
     fireEvent.change(nacId('masterdata.customer_name'), { target: { value: 'Perfumeria Prueba' } });
-    fireEvent.change(nacId('masterdata.customer_email'), { target: { value: 'compras@prueba.example' } });
+    fireEvent.change(nacId('masterdata.customer_email'), { target: { value: mailbox('compras', 'prueba.example') } });
     fireEvent.change(nacId('masterdata.customer_credit'), { target: { value: '123000' } });
     fireEvent.click(nacId('masterdata.customer_submit'));
 

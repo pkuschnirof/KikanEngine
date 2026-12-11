@@ -68,7 +68,7 @@ npm run build:mobile           # build de la mobile
 ```
 
 Sin `DATABASE_URL` la API corre con un **store en memoria** (demo y tests). Con MariaDB
-(`DATABASE_URL=mysql://user:pass@host:3306/yujin_erp`) persiste: cada cambio se escribe en
+(`DATABASE_URL`, que combina esquema, usuario, clave, host, puerto y base) persiste: cada cambio se escribe en
 `engine_rows` (JSON por fila, **fuente de la verdad fiel al 100%**) y el backend rehidrata todo
 al arrancar (apagar y prender conserva el estado).
 

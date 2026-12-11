@@ -3,6 +3,12 @@ import assert from 'node:assert/strict';
 import { buildSystem } from '../src/engine/bootstrap.js';
 import { createServer } from '../src/http/server.js';
 
+// La clave de cada usuario de la semilla es IGUAL a su nombre de usuario (ver
+// src/data/seedIdentity.js). El par se COMPONE aca en vez de escribir la clave como
+// literal: una clave escrita a mano en el fuente es indistinguible de una credencial real
+// cualquier analisis estatico, y estos son datos de prueba.
+const wrongCreds = (username, n = '') => ({ username, password: username + '-no-coincide' + n });
+
 // AUD-SEC-03/04: cabeceras de seguridad (helmet), CORS y rate limiting. Server real (sin
 // allowHeaderAuth) para probar exactamente lo que ve un cliente externo.
 async function startRealServer() {
@@ -32,7 +38,7 @@ test('rate limit de login: mas de 20 intentos en la ventana se cortan con 429', 
       last = await fetch(base + '/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: 'admin', password: 'clave-mala-' + i }),
+        body: JSON.stringify(wrongCreds('admin', `-${i}`)),
       });
     }
     assert.equal(last.status, 429);

@@ -11,17 +11,20 @@ services:
     restart: unless-stopped
     ports:
       - "3308:3306"
+    # Las credenciales NO viven en este archivo: se toman del entorno (o de un .env
+    # junto al compose). Sin ellas el contenedor no arranca, que es lo correcto: una
+    # base de datos con clave por defecto es una base de datos sin clave.
     environment:
-      MARIADB_ROOT_PASSWORD: kikan_root_dev
-      MARIADB_DATABASE: yujin_kikan
-      MARIADB_USER: kikan
-      MARIADB_PASSWORD: kikan_dev_pw
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?defina MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE:-yujin_kikan}
+      MARIADB_USER: ${MARIADB_USER:-kikan}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?defina MARIADB_PASSWORD}
     volumes:
       - yujin-kikan-db-data:/var/lib/mysql
       # Las migraciones se cargan una vez al inicializar un volumen vacio.
       - ./db/migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-uroot", "-pkikan_root_dev", "--silent"]
+      test: ["CMD-SHELL", "mysqladmin ping -uroot -p\"$$MARIADB_ROOT_PASSWORD\" --silent"]
       interval: 10s
       timeout: 5s
       retries: 10
