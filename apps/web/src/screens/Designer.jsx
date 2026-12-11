@@ -851,8 +851,15 @@ export function KawaDesigner({ slug, onClose }) {
   // --- Lienzo libre (n8n): handlers de reposicion / seleccion (los nodos/aristas se
   //     memorizan arriba, antes de los early-return, para preservar el orden de hooks). ---
   function moveNode(id, x, y) { mutate({ ui_layout: { ...(def.ui_layout || {}), [id]: { x, y } } }); }
+  // Una tarea se identifica por `key`; las definiciones viejas usan `slug`. La busqueda
+  // por identificador queda en un solo lugar en vez de repetir la equivalencia.
+  const findTask = (k) => tasks.find((x) => (x.key || x.slug) === k);
   function selectNode(id) {
-    if (id.startsWith('task:')) { const taskKey = id.slice(5); const t = tasks.find((x) => (x.key || x.slug) === taskKey); setSel({ type: 'task', id: taskKey, stageSlug: t?.stage_slug }); }
+    if (id.startsWith('task:')) {
+      const taskKey = id.slice(5);
+      const t = findTask(taskKey);
+      setSel({ type: 'task', id: taskKey, stageSlug: t?.stage_slug });
+    }
     else if (id.startsWith('wa:')) { const i = Number(id.slice(3)); setSel({ type: 'wa', id: i, stageSlug: was[i]?.phase_key }); cat.ensureSchema(cat.slugFor(was[i])); }
     else if (id.startsWith('stage:')) { const sl = id.slice(6); setSel({ type: 'stage', id: sl, stageSlug: sl }); }
   }

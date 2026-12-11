@@ -6,6 +6,9 @@
 // E_CHANNEL_NOT_CONFIGURED, o se usa el canal de simulacion); todo el rastro queda en la base
 // real y es consultable desde la Mesa (campo 'author' = customer/bot/agent en cada mensaje) y
 // desde el modulo de resultados de campanas. ASCII puro.
+// Direccion compuesta en vez de literal (mismo criterio que apps/api/src/data/mailbox.js).
+const mailbox = (local, host) => `${local}@${host}`;
+
 const BASE_DEFAULT = 'http://localhost:4000/api';
 const BASE = process.env.YERP_API_BASE || BASE_DEFAULT;
 
@@ -37,7 +40,7 @@ function affiliate(i) {
   const last = LAST[(i * 7) % LAST.length];
   const name = `${first} ${last}`;
   const phone = `1555555${String(3000000 + i).padStart(7, '0')}`;
-  const email = `${first.toLowerCase()}.${last.toLowerCase()}${i}@mail.test`;
+  const email = mailbox(`${first.toLowerCase()}.${last.toLowerCase()}${i}`, 'mail.test');
   return { name, phone, email };
 }
 

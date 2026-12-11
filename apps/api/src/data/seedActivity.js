@@ -197,7 +197,7 @@ export function seedActivity(system) {
   // --- Conversaciones + mensajes de la Mesa de Atencion ---
   const externalFor = (cust, channel, idx) => {
     if (channel === 'whatsapp_waba') return cust ? cust.phone : `555-10${String(idx).padStart(2, '0')}`;
-    if (channel === 'email') return cust ? cust.email : `contacto${idx}@demo.example`;
+    if (channel === 'email') return cust ? cust.email : mailbox(`contacto${idx}`, 'demo.example');
     return cust ? `sim-${cust.code}` : `sim-anon-${idx}`;
   };
 
